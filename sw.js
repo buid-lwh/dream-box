@@ -1,4 +1,4 @@
-const CACHE = "dreambox-v2";
+const CACHE = "dreambox-v3";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "hero.webp", "icon-192.png", "icon-512.png", "fonts/PretendardVariable.woff2"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener("activate", (e) => {

@@ -48,13 +48,16 @@
   .hero h2 { font-size:clamp(56px,7.6vw,104px); font-weight:680; letter-spacing:-.045em; line-height:1; white-space:nowrap; position:relative; z-index:1; margin-right:-160px; }
   .hero .say { font-size:clamp(19px,1.9vw,24px); line-height:1.45; font-weight:500; color:#c7c7cc; margin:24px 0 32px; }
   .hero .say span { display:block; }
-  .hero .txt > * { animation:rise .9s var(--ease) both; } .hero .txt > :nth-child(2) { animation-delay:.12s; } .hero .txt > :nth-child(3) { animation-delay:.22s; } .hero .txt > :nth-child(4) { animation-delay:.3s; }
+  .hero .txt > * { animation:rise .9s var(--ease) both; } .hero .txt > :nth-child(2) { animation-delay:.12s; } .hero .txt > :nth-child(3) { animation-delay:.22s; } .hero .txt > :nth-child(4),.hero .txt > :nth-child(5) { animation-delay:.3s; }
   .cta { display:flex; gap:12px; flex-wrap:wrap; }
   .pill { height:44px; padding:0 22px; border-radius:22px; font-weight:600; font-size:16px; white-space:nowrap; background:var(--text); color:#fff; transition:transform .2s var(--ease),background-color .2s; }
   .pill:hover { background:#3a3a3d; } .pill:active { transform:scale(.97); }
   .pill.wh { background:#f5f5f7; color:#1d1d1f; } .pill.wh:hover { background:#fff; } .pill.gh { background:#2c2c2e; color:#f5f5f7; } .pill.gh:hover { background:#3a3a3c; }
   .pill.lt { background:var(--fill); color:var(--text); } .pill.lt:hover { background:#e0e0e6; }
   .hero .meta { margin:36px 0 0; font-size:14px; color:#98989d; }
+  .gate { display:flex; gap:28px; margin-top:16px; flex-wrap:wrap; } .gate p { margin:0; display:flex; align-items:baseline; gap:8px; font-size:16px; } .gate b { font-weight:600; } .gate small { font-size:14px; color:#98989d; }
+  .gate span { font-weight:600; } .gate .lo { color:#7fb0ff; } .gate .hi { color:#ff8078; }
+  .rs { font-style:normal; font-size:13px; font-weight:600; line-height:1; white-space:nowrap; padding:6px 10px; border-radius:12px; background:var(--fill); color:#424245; }
   @keyframes rise { from { opacity:0; transform:translateY(18px); } }
 
   
@@ -73,7 +76,8 @@
   .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(272px,1fr)); gap:18px; }
   .card { background:var(--card); border-radius:24px; padding:22px 22px 20px; text-align:left; display:flex; flex-direction:column; min-width:0; transition:transform .35s var(--ease),box-shadow .35s var(--ease); }
   .card:hover { transform:translateY(-4px); box-shadow:0 16px 40px rgba(0,0,0,.09); }
-  .card .n { font-size:21px; font-weight:650; letter-spacing:-.025em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .card .p { font-size:16px; margin-top:2px; font-weight:500; }
+  .card .h { display:flex; align-items:center; gap:8px; } .card .h .rs { flex:none; margin-left:auto; }
+  .card .n { min-width:0; font-size:21px; font-weight:650; letter-spacing:-.025em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .card .p { font-size:16px; margin-top:2px; font-weight:500; }
   .card .g { height:104px; margin:18px 0 16px; } .card .g svg { height:104px; overflow:hidden; }
   .card .f { display:flex; justify-content:space-between; gap:8px; font-size:14px; color:var(--sub); } .card .w { font-size:14px; color:var(--sub); margin-top:4px; }
   .mkt { display:grid; grid-template-columns:1fr 1fr 1.7fr; gap:18px; } .tile { background:var(--card); border-radius:24px; padding:24px 26px; min-width:0; }
@@ -129,8 +133,8 @@
     nav svg { display:block; width:24px; height:24px; pointer-events:none; }
     header { -webkit-backdrop-filter:none; backdrop-filter:none; background:var(--bg); box-shadow:none; }
     body { padding-bottom:calc(env(safe-area-inset-bottom) + 62px); }
-    .hero > div { height:auto; min-height:0; max-height:none; display:block; text-align:center; padding:34px 20px 0; } .hero h2 { font-size:clamp(46px,14.4vw,64px); margin:0; } .hero .say { font-size:18px; margin:16px 0 24px; } .cta { justify-content:center; } .hero .meta { margin-top:18px; }
-    .hero img { height:auto; min-height:0; width:min(100%,420px); margin:-18px auto -44px; }
+    .hero > div { height:auto; min-height:0; max-height:none; display:block; text-align:center; padding:34px 20px 0; } .hero h2 { font-size:clamp(46px,14.4vw,64px); margin:0; } .hero .say { font-size:18px; margin:16px 0 24px; } .cta,.gate { justify-content:center; } .gate { flex-direction:column; align-items:center; gap:3px; margin-top:12px; position:relative; z-index:1; } .gate p { font-size:15px; gap:6px; } .hero .meta { margin-top:18px; }
+    .hero img { height:auto; min-height:0; width:min(100%,420px); margin:-6px auto -44px; }
     .wrap { padding:40px 16px 48px; } .ctl { flex-wrap:wrap; margin-bottom:20px; } .ctl h2 { flex:1 0 100%; font-size:34px; } .ctl select { flex:1; }
     .rest { padding:18px 20px; border-radius:22px; margin-bottom:28px; } .cards { grid-template-columns:1fr; gap:12px; } .mkt { grid-template-columns:1fr; gap:12px; } .tile { padding:22px; }
     .card .g { height:92px; margin:14px 0 12px; } .card .g svg { height:92px; }
@@ -145,7 +149,7 @@
     @page { size:A4; margin:14mm; }
     header,footer,.act,.ctl,.job,.hero { display:none !important; } html,body { background:#fff; } body { display:block; padding:0; } .wrap { padding:0 !important; max-width:none; }
     #report .panel { border-radius:0; padding:0; margin:0; } #report { max-width:none; } .brand { margin:0 0 16px; } .rh h2 { font-size:30px; } .lead { font-size:15px; margin-top:10px; } .panel > h3 { font-size:16px; margin:22px 0 6px; break-after:avoid; }
-    * { -webkit-print-color-adjust:exact; print-color-adjust:exact; } table { font-size:11.5px; } th { font-size:11px; } td .st { font-size:11.5px; } .st::before { width:6px; height:6px; margin-right:4px; } th,td { padding:6px 6px; } .tb { overflow:visible; } tr { break-inside:avoid; } #report p { font-size:12.5px; } #report .lead { font-size:15px; } #report .brand { font-size:13px; } #report .note { font-size:11.5px; margin-top:10px; break-after:avoid; } #report .verse { margin-top:14px; break-before:avoid; }
+    * { -webkit-print-color-adjust:exact; print-color-adjust:exact; } table { font-size:11.5px; } th { font-size:11px; } td .st { font-size:11.5px; } .rs { font-size:10px; padding:3px 6px; } .st::before { width:6px; height:6px; margin-right:4px; } th,td { padding:6px 6px; } .tb { overflow:visible; } tr { break-inside:avoid; } #report p { font-size:12.5px; } #report .lead { font-size:15px; } #report .brand { font-size:13px; } #report .note { font-size:11.5px; margin-top:10px; break-after:avoid; } #report .verse { margin-top:14px; break-before:avoid; }
   }
 </style>
 </head>
@@ -163,7 +167,7 @@
   <div class="txt"><h2>Dream Box 7.f</h2>
     <p class="say"><span id="say1">매일 장이 끝나면 매수 후보를 찾고,</span><span>추세가 꺾일 때까지 지켜봅니다.</span></p>
     <div class="cta"><button class="pill wh" id="see">오늘 후보 보기</button><button class="pill gh" id="read">리포트 보기</button></div>
-    <p class="meta" id="meta">불러오는 중…</p></div>
+    <p class="meta" id="meta">불러오는 중…</p><div class="gate" id="gate"></div></div>
   <img src="hero.webp" width="1420" height="1680" alt="뚜껑이 열린 검은 상자에서 다섯 가지 색의 선이 솟아오르는 모습">
 </div></section>
 <div class="wrap">
@@ -204,6 +208,9 @@ const GROUP = {
   "주의·종료": (x) => x.상태 === "전저점 이탈 주의" || x.상태 === "추적 종료" || x.벌어짐,
 };
 const wait = (x) => x.신규 && x.등락률 >= 15 ? "15% 이상 올라 도지 대기" : "";
+const under = (i) => i.이평대비["120"] < 0;
+const rest = (x) => D.지수.some((i) => i.지수 === (/코스닥|KOSDAQ/.test(x.시장) ? "코스닥" : "코스피") && under(i));
+const REST = `<em class="rs">매수 쉬기</em>`;
 const isNew = (x) => x.신호 && x.상태 !== "추적 종료";
 
 function item(x) {
@@ -222,15 +229,15 @@ function spark(d) {
   const [x, y] = pt(c.at(-1), c.length - 1).split(" ");
   return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${band}<path d="M${c.map(pt).join("L")}" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="4" fill="#1d1d1f"/></svg>`;
 }
-const card = (x) => `<button class="card" data-c="${esc(x.코드)}"><span class="n">${mine.has(x.코드) ? "★ " : ""}${esc(x.종목명)}</span><span class="p">${won(x.종가)}원 ${P(x.등락률)}</span>
+const card = (x) => `<button class="card" data-c="${esc(x.코드)}"><span class="h"><span class="n">${mine.has(x.코드) ? "★ " : ""}${esc(x.종목명)}</span>${rest(x) ? REST : ""}</span><span class="p">${won(x.종가)}원 ${P(x.등락률)}</span>
   <span class="g" data-g="${esc(x.코드)}"></span><span class="f">${badge(x.상태)}<span>${x.신규 ? "오늘 처음 나옴" : `${x.추적일수}일째 ${pct(x.시작후)}`}</span></span><span class="w">${[wait(x), x.벌어짐 ? "7.1·7.2선 벌어짐" : "", x.거래정지 ? "거래정지" : ""].filter(Boolean).join(" · ")}</span></button>`;
 
 function drawToday() {
-  const rows = D.종목.filter(isNew), weak = D.지수.filter((i) => i.이평대비["120"] < 0).map((i) => i.지수).join("·");
+  const rows = D.종목.filter(isNew), weak = D.지수.filter(under).map((i) => i.지수);
   const part = (k) => { const r = rows.filter((x) => x.신호 === k); return `<h3>${k}<small>${r.length}종목</small></h3>` + (r.length ? `<div class="cards">${r.map(card).join("")}</div>` : `<p class="s">오늘은 없습니다.</p>`); };
   const idx = D.지수.map((i) => `<div class="tile"><h4>${i.지수}</h4><p class="v">${won(i.종가)}</p><p class="c">${P(i.등락률)}</p><p class="s">120일선 대비 ${pct(i.이평대비["120"])}<br>5일 동안 ${pct(i["5일"])}</p></div>`).join("");
   const sec = D.주도섹터.length ? `<div class="tile"><h4>주도섹터</h4><div class="sec">${D.주도섹터.slice(0, 4).map((s) => `<div><b>${esc(s.업종)}</b><span>${s.종목.map((m) => esc(m.종목명)).join(", ")}</span></div><span>5일 ${P(s["5일"])}</span>`).join("")}</div></div>` : "";
-  $("#today").innerHTML = (weak ? `<div class="rest"><b>지금은 신규 매수를 쉬는 구간입니다.</b><span>${weak} 지수가 120일선 아래에 있습니다.</span></div>` : "") + part("7.3 통과") + part("7.3 지지") + (idx || sec ? `<h3>시장</h3><div class="mkt">${idx}${sec}</div>` : "");
+  $("#today").innerHTML = (weak.length ? `<div class="rest"><b>${weak.length === D.지수.length ? "지금은" : weak.join("·") + " 종목은"} 신규 매수를 쉬는 구간입니다.</b><span>${weak.join("·")} 지수가 120일선 아래에 있습니다.</span></div>` : "") + part("7.3 통과") + part("7.3 지지") + (idx || sec ? `<h3>시장</h3><div class="mkt">${idx}${sec}</div>` : "");
   document.querySelectorAll("[data-g]").forEach(async (g) => { try { g.innerHTML = spark(await getJSON(`charts/${g.dataset.g}.json`)); } catch {} });
 }
 
@@ -256,6 +263,7 @@ function nowText(x) {
   if (x.전저점 != null && x.상태 !== "추적 종료") t.push(x.전저점까지 < 0 ? `전저점 ${won(x.전저점)}원까지 ${Math.abs(x.전저점까지)}% 남았습니다.` : `전저점 ${won(x.전저점)}원 아래로 내려왔습니다.`);
   if (x.벌어짐) t.push(`7.1·7.2선 간격이 ${x.간격}%로 벌어졌습니다.`);
   if (x.회복률) t.push(`비슷한 위치에서 이전 고점을 회복한 과거 비율은 ${x.회복률}%입니다. 매수 수익률은 아닙니다.`);
+  if (isNew(x) && rest(x)) t.push(`${/코스닥|KOSDAQ/.test(x.시장) ? "코스닥" : "코스피"} 지수가 120일선 아래라 신규 매수를 쉬는 구간입니다.`);
   return t.map((s) => `<p>${s}</p>`).join("");
 }
 
@@ -268,7 +276,7 @@ async function drawDetail() {
     <div class="dh"><div><h2>${esc(x.종목명)}</h2><span class="s">${esc(x.코드)} · ${esc(x.시장)} · ${md(D.기준일)} 종가</span></div>
       <button class="pill lt star ${on ? "on" : ""}">${on ? "담음" : "내 종목에 담기"}</button></div>
     <div class="big">${won(x.종가)}원 <small>${P(x.등락률)}</small></div>
-    <div class="now">${badge(x.상태)}${x.거래정지 ? " 거래정지" : ""}${nowText(x)}</div>
+    <div class="now">${badge(x.상태)}${isNew(x) && rest(x) ? " " + REST : ""}${x.거래정지 ? " 거래정지" : ""}${nowText(x)}</div>
     <div id="chart"><p class="s">차트 불러오는 중…</p></div>
     <h3>추적 현황</h3>
     <div class="kv"><div><b>후보가 된 날</b>${md(x.시작일)} · ${esc(x.시작신호)}</div><div><b>추적</b>${x.추적일수}거래일</div>
@@ -329,15 +337,15 @@ function drawReport() {
   const live = S.filter((x) => x.상태 !== "추적 종료"), cnt = (k) => live.filter(GROUP[k]).length;
   const nm = (x) => `<td><a class="go" href="#${esc(x.코드)}">${esc(x.종목명)}</a></td>`;
   const tb = (head, rows, none) => rows.length ? `<div class="tb"><table><tr>${head}</tr>${rows.join("")}</table></div>` : `<p class="s">${none}</p>`;
-  const weak = D.지수.filter((i) => i.이평대비["120"] < 0).map((i) => i.지수);
+  const weak = D.지수.filter(under).map((i) => i.지수);
   const mv = D.지수.map((i) => `${i.지수} ${pct(i.등락률)}`).join(", ");
   $("#report").innerHTML = `<article class="panel"><p class="brand"><span>Dream Box 7.f</span><span>EL Company</span></p><div class="rh"><h2>${+D.기준일.slice(5, 7)}월 ${+D.기준일.slice(8)}일 매수 리포트</h2><button class="act pill lt" id="print">PDF 저장·인쇄</button></div>
     <p class="lead">${mv ? mv + "로 마감했습니다. " : ""}오늘 신호가 나온 후보는 ${N.length}종목이고, 추적 중인 ${live.length}종목 가운데 상승 중 ${cnt("상승 중")}, 단기조정 ${cnt("단기조정")}, 지지 ${cnt("지지")}종목입니다.</p>
     <h3>1. 지수</h3>${tb(`<th>지수</th><th>종가</th><th>등락</th><th>5일</th><th>20일선</th><th>60일선</th><th>120일선</th><th>150일선</th>`,
       D.지수.map((i) => `<tr><td>${i.지수}</td><td>${won(i.종가)}</td><td>${P(i.등락률)}</td><td>${P(i["5일"])}</td>${[20, 60, 120, 150].map((k) => `<td>${P(i.이평대비[k])}</td>`).join("")}</tr>`), "이날 지수 자료를 받지 못했습니다.")}
-    ${weak.length ? `<p>${weak.join("·")} 지수가 120일선 아래라, 정해 둔 규칙으로는 신규 매수를 쉬는 구간입니다.</p>` : D.지수.length ? `<p>받은 지수는 모두 120일선 위입니다.</p>` : ""}
+    ${weak.length ? `<p>${weak.join("·")} 지수가 120일선 아래라, 정해 둔 규칙으로는 ${weak.length === D.지수.length ? "" : weak.join("·") + " 종목의 "}신규 매수를 쉬는 구간입니다.</p>` : D.지수.length ? `<p>받은 지수는 모두 120일선 위입니다.</p>` : ""}
     <h3>2. 주도섹터</h3>${tb(`<th>업종</th><th>5일</th><th>20일</th><th class="l">업종 안 상위 종목</th>`, D.주도섹터.map((s) => `<tr><td>${esc(s.업종)}</td><td>${P(s["5일"])}</td><td>${P(s["20일"])}</td><td class="l">${s.종목.map((m) => esc(m.종목명) + " " + P(m.등락률)).join(", ")}</td></tr>`), "이날 주도섹터 자료가 없습니다.")}
-    <h3>3. 오늘 신호가 나온 매수 후보</h3>${tb(`<th>종목</th><th class="l">신호</th><th>종가</th><th>등락</th><th>전저점까지</th><th>7.5선까지</th>`, N.map((x) => `<tr>${nm(x)}<td class="l">${esc(x.신호)}${x.신규 ? (wait(x) ? ", " + wait(x) : "") : " (추적 중)"}</td><td>${won(x.종가)}</td><td>${P(x.등락률)}</td><td>${pct(x.전저점까지)}</td><td>${pct((x.선.find((l) => l.선 === "7.5") || {}).거리)}</td></tr>`), "오늘은 신호가 나온 종목이 없습니다.")}
+    <h3>3. 오늘 신호가 나온 매수 후보</h3>${tb(`<th>종목</th><th class="l">신호</th><th>종가</th><th>등락</th><th>전저점까지</th><th>7.5선까지</th>`, N.map((x) => `<tr>${nm(x)}<td class="l">${esc(x.신호)}${x.신규 ? (wait(x) ? ", " + wait(x) : "") : " (추적 중)"}${rest(x) ? " " + REST : ""}</td><td>${won(x.종가)}</td><td>${P(x.등락률)}</td><td>${pct(x.전저점까지)}</td><td>${pct((x.선.find((l) => l.선 === "7.5") || {}).거리)}</td></tr>`), "오늘은 신호가 나온 종목이 없습니다.")}
     <h3>4. 상태가 바뀐 종목</h3>${tb(`<th>종목</th><th class="l">어제</th><th class="l">오늘</th><th>종가</th><th>등락</th><th>고점 대비</th>`, chg.map((x) => `<tr>${nm(x)}<td class="l">${esc(x.어제상태)}</td><td class="l">${badge(x.상태)}</td><td>${won(x.종가)}</td><td>${P(x.등락률)}</td><td>${pct(x.고점대비)}</td></tr>`), "상태가 바뀐 종목이 없습니다.")}
     <h3>5. 주의할 종목</h3>${tb(`<th>종목</th><th class="l">이유</th><th>종가</th><th>후보일 뒤</th>`, warn.map((x) => `<tr>${nm(x)}<td class="l">${[x.상태 === "전저점 이탈 주의" ? "전저점 이탈" : "", x.벌어짐 ? `7.1·7.2선 간격 ${x.간격}%` : ""].filter(Boolean).join(", ")}</td><td>${won(x.종가)}</td><td>${P(x.시작후)}</td></tr>`), "주의할 종목이 없습니다.")}
     <h3>6. 오늘 추적을 마친 종목</h3>${tb(`<th>종목</th><th>추적</th><th>후보일 뒤</th><th>추적 중 최고</th>`, end.map((x) => `<tr>${nm(x)}<td>${x.추적일수}일</td><td>${P(x.시작후)}</td><td>${P(x.최고)}</td></tr>`), "추적을 마친 종목이 없습니다.")}
@@ -391,6 +399,7 @@ async function load(day) {
   try {
     D = await getJSON(day ? `data/${day}.json` : "data/latest.json");
     $("#meta").textContent = `${+D.기준일.slice(5, 7)}월 ${+D.기준일.slice(8)}일 종가 기준 · 오늘 후보 ${D.종목.filter(isNew).length} · 추적 중 ${D.종목.filter((x) => x.상태 !== "추적 종료").length}`;
+    $("#gate").innerHTML = D.지수.map((i) => `<p><b>${i.지수}</b><span class="${under(i) ? "lo" : "hi"}">120일선 ${under(i) ? "아래" : "위"}</span><small>${pct(i.이평대비["120"])}</small></p>`).join("");
     $("#say1").textContent = `매일 장이 끝나면 ${D.검색종목수.toLocaleString()}종목에서 후보를 찾고,`;
     route();
   } catch { D = null; $("#meta").textContent = "결과를 불러오지 못했습니다. 첫 검색이 끝나면 나타납니다."; }
