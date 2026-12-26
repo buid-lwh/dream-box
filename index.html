@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dream Box 7.f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preload" href="fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<title>Dream Box 7.f</title>
+<style>
+  @font-face { font-family:"Pretendard Variable"; font-weight:45 920; font-display:swap; src:url(fonts/PretendardVariable.woff2) format("woff2"); }
+  :root { --bg:#f5f5f7; --card:#fff; --line:#e3e3e8; --text:#1d1d1f; --sub:#6e6e73; --fill:#ececf0;
+    --up:#d92d27; --down:#1c5fd0; --l3:#2f6fd6; --bar:52px; --ease:cubic-bezier(.2,.7,.2,1); }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html { background:var(--bg); -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Pretendard Variable","Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    font-size:16px; line-height:1.5; letter-spacing:-.012em; font-variant-numeric:tabular-nums; word-break:keep-all; -webkit-font-smoothing:antialiased;
+    display:flex; flex-direction:column; min-height:100vh; min-height:100dvh; }
+  button,select,input { font:inherit; letter-spacing:inherit; color:inherit; }
+  button { cursor:pointer; border:0; background:none; padding:0; }
+  button:disabled { opacity:.4; cursor:default; }
+  :focus-visible { outline:3px solid #7aa7ee; outline-offset:2px; }
+  [hidden] { display:none !important; }
+  h2,h3 { margin:0; font-weight:650; line-height:1.2; }
+  .up { color:var(--up); } .dn { color:var(--down); }
+  .s,.note { font-size:14px; color:var(--sub); } .note { margin:16px 0 0; line-height:1.6; }
+
+  
+  header { position:sticky; top:0; z-index:20; padding-top:env(safe-area-inset-top); background:rgba(250,250,252,.82); -webkit-backdrop-filter:saturate(1.8) blur(20px); backdrop-filter:saturate(1.8) blur(20px);
+    box-shadow:0 .5px 0 rgba(0,0,0,.14); transition:background-color .35s,color .35s; }
+  .bar { height:var(--bar); max-width:1240px; margin:auto; padding:0 24px; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; }
+  h1 { margin:0; font-size:18px; font-weight:650; white-space:nowrap; } .co { justify-self:end; font-size:15px; font-weight:500; white-space:nowrap; }
+  body.over header { background:#000; color:#f5f5f7; box-shadow:none; }
+  nav { display:flex; gap:6px; } nav svg { display:none; }
+  nav button { padding:0 16px; height:44px; font-size:15px; color:var(--sub); transition:color .2s; } nav button:hover,nav button.on { color:var(--text); } nav button.on { font-weight:600; }
+  body.over nav button { color:#a1a1a6; } body.over nav button:hover,body.over nav button.on { color:#fff; }
+
+  
+  .hero { background:#000; color:#f5f5f7; overflow:hidden; }
+  .hero > div { max-width:1240px; margin:auto; padding:0 24px; height:calc(100vh - var(--bar) - 56px); min-height:540px; max-height:860px; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; }
+  .hero img { height:min(calc(100vh - var(--bar) - 56px),860px); min-height:540px; width:auto; display:block; margin-right:-20px; -webkit-mask:linear-gradient(#000 78%,transparent 97%); mask:linear-gradient(#000 78%,transparent 97%); animation:rise 1.4s var(--ease) both; }
+  .hero h2 { font-size:clamp(56px,7.6vw,104px); font-weight:680; letter-spacing:-.045em; line-height:1; white-space:nowrap; position:relative; z-index:1; margin-right:-160px; }
+  .hero .say { font-size:clamp(19px,1.9vw,24px); line-height:1.45; font-weight:500; color:#c7c7cc; margin:24px 0 32px; }
+  .hero .say span { display:block; }
+  .hero .txt > * { animation:rise .9s var(--ease) both; } .hero .txt > :nth-child(2) { animation-delay:.12s; } .hero .txt > :nth-child(3) { animation-delay:.22s; } .hero .txt > :nth-child(4) { animation-delay:.3s; }
+  .cta { display:flex; gap:12px; flex-wrap:wrap; }
+  .pill { height:44px; padding:0 22px; border-radius:22px; font-weight:600; font-size:16px; white-space:nowrap; background:var(--text); color:#fff; transition:transform .2s var(--ease),background-color .2s; }
+  .pill:hover { background:#3a3a3d; } .pill:active { transform:scale(.97); }
+  .pill.wh { background:#f5f5f7; color:#1d1d1f; } .pill.wh:hover { background:#fff; } .pill.gh { background:#2c2c2e; color:#f5f5f7; } .pill.gh:hover { background:#3a3a3c; }
+  .pill.lt { background:var(--fill); color:var(--text); } .pill.lt:hover { background:#e0e0e6; }
+  .hero .meta { margin:36px 0 0; font-size:14px; color:#98989d; }
+  @keyframes rise { from { opacity:0; transform:translateY(18px); } }
+
+  
+  .wrap { width:100%; max-width:1240px; margin:0 auto; padding:56px 24px 72px; flex:1 0 auto; }
+  .ctl { scroll-margin-top:calc(var(--bar) + 36px); display:flex; align-items:center; gap:10px; margin-bottom:28px; }
+  .ctl h2 { flex:1; font-size:44px; letter-spacing:-.035em; }
+  .ctl select { appearance:none; height:44px; border:0; border-radius:22px; padding:0 40px 0 20px; font-weight:500; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%231d1d1f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E") no-repeat right 18px center; }
+  .job { position:fixed; z-index:30; left:50%; bottom:28px; transform:translateX(-50%); width:min(440px,calc(100vw - 32px)); padding:14px 20px 16px; border-radius:22px; background:rgba(29,29,31,.92); color:#f5f5f7; font-size:14.5px; box-shadow:0 12px 40px rgba(0,0,0,.28); animation:rise .5s var(--ease) both; animation-name:pop; }
+  @keyframes pop { from { opacity:0; transform:translate(-50%,16px); } }
+  .job i { display:block; height:4px; border-radius:2px; background:#48484a; margin-top:10px; overflow:hidden; } .job b { display:block; height:100%; width:0; border-radius:2px; background:#f5f5f7; transition:width .6s; }
+  .job.bad i { display:none; }
+
+  
+  .rest { background:var(--card); border-radius:24px; padding:22px 26px; margin-bottom:36px; display:flex; gap:6px 14px; flex-wrap:wrap; align-items:baseline; } .rest b { font-size:19px; font-weight:650; } .rest span { color:var(--sub); }
+  #today h3 { font-size:24px; letter-spacing:-.025em; margin:40px 0 16px; } #today h3 small { font-size:inherit; font-weight:500; color:var(--sub); margin-left:6px; } #today .rest + h3 { margin-top:0; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(272px,1fr)); gap:18px; }
+  .card { background:var(--card); border-radius:24px; padding:22px 22px 20px; text-align:left; display:flex; flex-direction:column; min-width:0; transition:transform .35s var(--ease),box-shadow .35s var(--ease); }
+  .card:hover { transform:translateY(-4px); box-shadow:0 16px 40px rgba(0,0,0,.09); }
+  .card .n { font-size:21px; font-weight:650; letter-spacing:-.025em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .card .p { font-size:16px; margin-top:2px; font-weight:500; }
+  .card .g { height:104px; margin:18px 0 16px; } .card .g svg { height:104px; overflow:hidden; }
+  .card .f { display:flex; justify-content:space-between; gap:8px; font-size:14px; color:var(--sub); } .card .w { font-size:14px; color:var(--sub); margin-top:4px; }
+  .mkt { display:grid; grid-template-columns:1fr 1fr 1.7fr; gap:18px; } .tile { background:var(--card); border-radius:24px; padding:24px 26px; min-width:0; }
+  .tile h4 { margin:0; font-size:16px; font-weight:600; } .tile .v { font-size:34px; font-weight:650; letter-spacing:-.035em; margin:6px 0 0; } .tile .c { font-size:16px; font-weight:600; margin:0 0 18px; }
+  .tile p { margin:0; } .tile .s { line-height:1.6; }
+  .sec { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0 14px; margin-top:8px; } .sec > * { padding:9px 0; border-bottom:1px solid var(--line); font-size:15px; } .sec > :nth-last-child(-n+2) { border:0; padding-bottom:0; } .sec b { font-weight:600; display:block; } .sec div span { color:var(--sub); font-size:14px; } .sec > span { font-weight:600; align-self:stretch; }
+
+  
+  .st { font-weight:600; white-space:nowrap; color:var(--c,#55555a); } .st::before { content:""; display:inline-block; width:8px; height:8px; border-radius:50%; background:currentColor; margin-right:7px; vertical-align:1px; }
+  .st.u { --c:#c22a24; } .st.h { --c:#1f7a46; } .st.w { --c:#a35200; } .st.e { --c:#3f5f94; }
+
+  
+  .split { display:grid; grid-template-columns:376px minmax(0,1fr); gap:22px; align-items:start; }
+  #list { position:sticky; top:calc(var(--bar) + 16px); max-height:calc(100vh - var(--bar) - 32px); display:flex; flex-direction:column; }
+  #q { width:100%; height:44px; flex:none; border:0; border-radius:14px; background:var(--fill); padding:0 16px; margin-bottom:12px; } #q::placeholder { color:var(--sub); }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+  .chips button { height:36px; padding:0 14px; border-radius:18px; font-size:14.5px; font-weight:500; background:var(--card); transition:background-color .2s; } .chips button:hover { background:#e9e9ee; } .chips button.on { background:var(--text); color:#fff; }
+  #items { display:flex; flex-direction:column; min-height:0; } .group { background:var(--card); border-radius:22px; overflow:auto; min-height:0; scrollbar-width:thin; }
+  .item { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 12px; width:100%; text-align:left; padding:13px 20px; position:relative; }
+  .item + .item::before { content:""; position:absolute; left:20px; right:0; top:0; border-top:1px solid var(--line); }
+  .item:hover { background:#fafafb; } .item.sel { background:#efeff3; }
+  .nm { font-weight:600; font-size:16.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .px { text-align:right; font-weight:550; white-space:nowrap; } .r { text-align:right; }
+  .panel { background:var(--card); border-radius:28px; padding:32px 34px 34px; } .panel > h3 { font-size:21px; letter-spacing:-.02em; margin:40px 0 14px; }
+  #detail { min-width:0; } .back { display:none; }
+  .dh { display:flex; align-items:flex-start; gap:12px; } .dh > div { flex:1; min-width:0; } .dh h2 { font-size:32px; letter-spacing:-.035em; }
+  .star.on { background:var(--text); color:#fff; } .star.on:hover { background:#3a3a3d; }
+  .big { font-size:44px; font-weight:650; letter-spacing:-.04em; line-height:1.15; margin:18px 0 0; } .big small { font-size:21px; letter-spacing:-.02em; margin-left:4px; }
+  .now { margin:18px 0 26px; } .now p { margin:4px 0 0; color:#424245; } .now .st { font-size:17px; }
+  .kv { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:22px 18px; } .kv div { font-size:18px; font-weight:600; letter-spacing:-.02em; } .kv b { display:block; font-size:13.5px; font-weight:400; letter-spacing:0; color:var(--sub); margin-bottom:1px; }
+  .lg { display:flex; flex-wrap:wrap; gap:4px 16px; font-size:13.5px; color:var(--sub); margin:12px 0 0; } .lg i,.sw { display:inline-block; width:16px; height:6px; border-radius:3px; margin-right:6px; vertical-align:2px; } .sw { margin-right:10px; }
+  svg { display:block; width:100%; height:auto; }
+  .tb { overflow-x:auto; } table { border-collapse:collapse; width:100%; font-size:15px; }
+  th { font-weight:500; color:var(--sub); font-size:13.5px; } th,td { text-align:right; padding:10px 10px; border-bottom:1px solid var(--line); white-space:nowrap; } tr:last-child td { border-bottom:0; }
+  th:first-child,td:first-child { text-align:left; padding-left:0; } th:last-child,td:last-child { padding-right:0; } td.l,th.l { text-align:left; } td .st { font-size:14.5px; }
+  .links { display:flex; gap:10px; margin-top:32px; } .links a { display:flex; align-items:center; text-decoration:none; }
+  .empty { text-align:center; color:var(--sub); padding:64px 24px; }
+
+  
+  #report { max-width:960px; margin:auto; } #report .panel { padding:52px 56px 48px; } .brand { display:flex; justify-content:space-between; font-weight:600; font-size:15px; color:var(--sub); margin:0 0 34px; }
+  .rh { display:flex; gap:12px; align-items:center; } .rh h2 { flex:1; font-size:44px; letter-spacing:-.04em; } .lead { font-size:20px; line-height:1.55; font-weight:500; letter-spacing:-.02em; margin:18px 0 0; } a.go { color:inherit; font-weight:600; text-decoration:none; } a.go:hover { text-decoration:underline; } .verse { display:none; }
+  footer { text-align:center; font-size:14px; color:var(--sub); max-width:1192px; width:calc(100% - 48px); margin:0 auto; border-top:1px solid #d8d8de; padding:22px 0 26px; }
+
+  @media (max-width:1100px) { .mkt { grid-template-columns:1fr 1fr; } .mkt .tile:last-child { grid-column:1/-1; } .split { grid-template-columns:320px minmax(0,1fr); } .kv { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  @media (max-width:959px) {
+    #list { position:static; max-height:none; } .split { display:block; } #detail { display:none; } body.open #list,body.open .ctl { display:none; } body.open #detail { display:block; } body.open .wrap { padding-top:16px; }
+    .back { display:inline-flex; align-items:center; gap:7px; height:44px; font-weight:600; margin-bottom:4px; }
+    .rules { grid-template-columns:1fr; } .rules h4 { min-height:0; }
+  }
+  @media (max-width:760px) {
+    :root { --bar:48px; } .bar { padding:0 20px; grid-template-columns:1fr auto; } .co { font-size:14px; }
+    nav { position:fixed; z-index:20; left:0; right:0; bottom:0; gap:0; padding:6px 8px calc(env(safe-area-inset-bottom) + 6px); background:rgba(250,250,252,.88); -webkit-backdrop-filter:saturate(1.8) blur(20px); backdrop-filter:saturate(1.8) blur(20px); box-shadow:0 -.5px 0 rgba(0,0,0,.16); }
+    nav button,body.over nav button { flex:1; height:50px; padding:0; font-size:12px; color:#77777c; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; } nav button.on,nav button:hover,body.over nav button.on,body.over nav button:hover { color:var(--text); }
+    nav svg { display:block; width:24px; height:24px; pointer-events:none; }
+    header { -webkit-backdrop-filter:none; backdrop-filter:none; background:var(--bg); box-shadow:none; }
+    body { padding-bottom:calc(env(safe-area-inset-bottom) + 62px); }
+    .hero > div { height:auto; min-height:0; max-height:none; display:block; text-align:center; padding:34px 20px 0; } .hero h2 { font-size:clamp(46px,14.4vw,64px); margin:0; } .hero .say { font-size:18px; margin:16px 0 24px; } .cta { justify-content:center; } .hero .meta { margin-top:18px; }
+    .hero img { height:auto; min-height:0; width:min(100%,420px); margin:-18px auto -44px; }
+    .wrap { padding:40px 16px 48px; } .ctl { flex-wrap:wrap; margin-bottom:20px; } .ctl h2 { flex:1 0 100%; font-size:34px; } .ctl select { flex:1; }
+    .rest { padding:18px 20px; border-radius:22px; margin-bottom:28px; } .cards { grid-template-columns:1fr; gap:12px; } .mkt { grid-template-columns:1fr; gap:12px; } .tile { padding:22px; }
+    .card .g { height:92px; margin:14px 0 12px; } .card .g svg { height:92px; }
+    .panel { border-radius:24px; padding:22px 18px 24px; margin:0 -4px; } .kv { grid-template-columns:1fr 1fr; gap:18px 14px; } .dh h2 { font-size:27px; } .big { font-size:38px; }
+    #report .panel { padding:24px 18px; } .brand { margin-bottom:22px; } .rh { flex-wrap:wrap; } .rh h2 { flex:1 0 100%; font-size:32px; } .lead,.vlead { font-size:17.5px; } .vlead { margin-top:-4px; }
+    #q { font-size:16px; } .job { bottom:calc(env(safe-area-inset-bottom) + 76px); } footer { width:calc(100% - 40px); }
+    .links a { flex:1; justify-content:center; }
+  }
+  @media (prefers-reduced-motion:reduce) { *,*::before { animation:none !important; transition:none !important; } }
+  @media print {
+    .verse { display:block; text-align:center; margin:22px 0 0; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--sub); break-inside:avoid; }
+    @page { size:A4; margin:14mm; }
+    header,footer,.act,.ctl,.job,.hero { display:none !important; } html,body { background:#fff; } body { display:block; padding:0; } .wrap { padding:0 !important; max-width:none; }
+    #report .panel { border-radius:0; padding:0; margin:0; } #report { max-width:none; } .brand { margin:0 0 16px; } .rh h2 { font-size:30px; } .lead { font-size:15px; margin-top:10px; } .panel > h3 { font-size:16px; margin:22px 0 6px; break-after:avoid; }
+    * { -webkit-print-color-adjust:exact; print-color-adjust:exact; } table { font-size:11.5px; } th { font-size:11px; } td .st { font-size:11.5px; } .st::before { width:6px; height:6px; margin-right:4px; } th,td { padding:6px 6px; } .tb { overflow:visible; } tr { break-inside:avoid; } #report p { font-size:12.5px; } #report .lead { font-size:15px; } #report .brand { font-size:13px; } #report .note { font-size:11.5px; margin-top:10px; break-after:avoid; } #report .verse { margin-top:14px; break-before:avoid; }
+  }
+</style>
+</head>
+<body class="over">
+<header><div class="bar">
+  <h1>Dream Box 7.f</h1>
+  <nav id="nav" aria-label="화면">
+    <button data-v="new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10.5h16V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4 10.5 6.5 5h11L20 10.5M9.5 14h5"/></svg>오늘</button>
+    <button data-v="all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="m3.5 16.5 5-5.5 4 3.5 8-8.5M15.5 6h5v5"/></svg>추적</button>
+    <button data-v="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3.5h8.5L18.5 7.5v13H6zM9 11h6.5M9 14h6.5M9 17h4"/></svg>리포트</button>
+  </nav>
+  <span class="co">EL Company</span>
+</div></header>
+<section class="hero" id="hero"><div>
+  <div class="txt"><h2>Dream Box 7.f</h2>
+    <p class="say"><span id="say1">매일 장이 끝나면 매수 후보를 찾고,</span><span>추세가 꺾일 때까지 지켜봅니다.</span></p>
+    <div class="cta"><button class="pill wh" id="see">오늘 후보 보기</button><button class="pill gh" id="read">리포트 보기</button></div>
+    <p class="meta" id="meta">불러오는 중…</p></div>
+  <img src="hero.webp" width="1420" height="1680" alt="뚜껑이 열린 검은 상자에서 다섯 가지 색의 선이 솟아오르는 모습">
+</div></section>
+<div class="wrap">
+  <div class="ctl" id="ctl"><h2 id="title"></h2><select id="date" aria-label="날짜 선택"></select></div>
+  <section id="today" hidden></section>
+  <div class="split" id="stocks" hidden>
+    <section id="list"></section>
+    <section id="detail"></section>
+  </div>
+  <section id="report" hidden></section>
+</div>
+<footer lang="en">You do not realize now what I am doing, but later you will understand. (John 13:7)</footer>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+const won = (v) => v == null ? "-" : Number(v).toLocaleString("ko-KR");
+const pct = (v) => v == null ? "-" : (v > 0 ? "+" : "") + v + "%";
+const col = (v) => v > 0 ? "up" : v < 0 ? "dn" : "";
+const P = (v) => `<span class="${col(v)}">${pct(v)}</span>`;
+const md = (d) => d ? `${+d.slice(5, 7)}/${+d.slice(8, 10)}` : "-";
+let D = null, view = "new", filter = "전체", q = "", sel = null;
+const wide = () => innerWidth >= 960;
+
+let mine = new Set();
+try { mine = new Set(JSON.parse(localStorage.getItem("buy-mine") || "[]")); } catch {}
+const keepMine = () => { try { localStorage.setItem("buy-mine", JSON.stringify([...mine])); } catch {} };
+
+const getJSON = async (u) => {
+  const r = await fetch(u + "?t=" + Date.now(), { cache: "no-store" });
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+};
+const cls = (s) => s === "상승 중" ? "u" : s.endsWith("지지") ? "h" : s === "추적 종료" ? "e" : s === "전저점 이탈 주의" ? "w" : "";
+const badge = (s) => `<span class="st ${cls(s)}">${esc(s)}</span>`;
+const GROUP = {
+  "전체": () => true, "내 종목": (x) => mine.has(x.코드), "상승 중": (x) => x.상태 === "상승 중",
+  "단기조정": (x) => x.상태.startsWith("단기조정"), "지지": (x) => x.상태.endsWith("지지"),
+  "주의·종료": (x) => x.상태 === "전저점 이탈 주의" || x.상태 === "추적 종료" || x.벌어짐,
+};
+const wait = (x) => x.신규 && x.등락률 >= 15 ? "15% 이상 올라 도지 대기" : "";
+const isNew = (x) => x.신호 && x.상태 !== "추적 종료";
+
+function item(x) {
+  return `<button class="item ${sel === x.코드 ? "sel" : ""}" data-c="${esc(x.코드)}">
+    <span class="nm">${mine.has(x.코드) ? "★ " : ""}${esc(x.종목명)}</span><span class="px">${won(x.종가)} ${P(x.등락률)}</span>
+    <span class="s">${badge(x.상태)}${x.벌어짐 ? " · 7.1·7.2선 벌어짐" : ""}${x.거래정지 ? " · 거래정지" : ""}</span>
+    <span class="s r">${x.신규 ? "신규" : x.추적일수 + "일째 " + pct(x.시작후)}</span></button>`;
+}
+
+function spark(d) {
+  const a = Math.max(0, d.c.length - 60), c = d.c.slice(a), lo = d.a3.slice(a), hi = d.b3.slice(a), W = 260, H = 104;
+  const all = [...c, ...lo.slice(-8), ...hi.slice(-8)].filter((v) => v != null), mn = Math.min(...all), mx = Math.max(...all);
+  const pt = (v, i) => (i / (c.length - 1) * (W - 8) + 2).toFixed(1) + " " + (6 + (mx - v) / (mx - mn || 1) * (H - 12)).toFixed(1);
+  const I = c.map((_, i) => i).filter((i) => lo[i] != null && hi[i] != null);
+  const band = I.length ? `<path d="M${I.map((i) => pt(hi[i], i)).concat([...I].reverse().map((i) => pt(lo[i], i))).join("L")}Z" fill="#2f6fd6" stroke="#2f6fd6" stroke-width="3" stroke-linejoin="round" opacity=".28"/>` : "";
+  const [x, y] = pt(c.at(-1), c.length - 1).split(" ");
+  return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${band}<path d="M${c.map(pt).join("L")}" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="4" fill="#1d1d1f"/></svg>`;
+}
+const card = (x) => `<button class="card" data-c="${esc(x.코드)}"><span class="n">${mine.has(x.코드) ? "★ " : ""}${esc(x.종목명)}</span><span class="p">${won(x.종가)}원 ${P(x.등락률)}</span>
+  <span class="g" data-g="${esc(x.코드)}"></span><span class="f">${badge(x.상태)}<span>${x.신규 ? "오늘 처음 나옴" : `${x.추적일수}일째 ${pct(x.시작후)}`}</span></span><span class="w">${[wait(x), x.벌어짐 ? "7.1·7.2선 벌어짐" : "", x.거래정지 ? "거래정지" : ""].filter(Boolean).join(" · ")}</span></button>`;
+
+function drawToday() {
+  const rows = D.종목.filter(isNew), weak = D.지수.filter((i) => i.이평대비["120"] < 0).map((i) => i.지수).join("·");
+  const part = (k) => { const r = rows.filter((x) => x.신호 === k); return `<h3>${k}<small>${r.length}종목</small></h3>` + (r.length ? `<div class="cards">${r.map(card).join("")}</div>` : `<p class="s">오늘은 없습니다.</p>`); };
+  const idx = D.지수.map((i) => `<div class="tile"><h4>${i.지수}</h4><p class="v">${won(i.종가)}</p><p class="c">${P(i.등락률)}</p><p class="s">120일선 대비 ${pct(i.이평대비["120"])}<br>5일 동안 ${pct(i["5일"])}</p></div>`).join("");
+  const sec = D.주도섹터.length ? `<div class="tile"><h4>주도섹터</h4><div class="sec">${D.주도섹터.slice(0, 4).map((s) => `<div><b>${esc(s.업종)}</b><span>${s.종목.map((m) => esc(m.종목명)).join(", ")}</span></div><span>5일 ${P(s["5일"])}</span>`).join("")}</div></div>` : "";
+  $("#today").innerHTML = (weak ? `<div class="rest"><b>지금은 신규 매수를 쉬는 구간입니다.</b><span>${weak} 지수가 120일선 아래에 있습니다.</span></div>` : "") + part("7.3 통과") + part("7.3 지지") + (idx || sec ? `<h3>시장</h3><div class="mkt">${idx}${sec}</div>` : "");
+  document.querySelectorAll("[data-g]").forEach(async (g) => { try { g.innerHTML = spark(await getJSON(`charts/${g.dataset.g}.json`)); } catch {} });
+}
+
+function drawList() {
+  const n = (k) => D.종목.filter(GROUP[k]).length, box = $(".group"), top = box ? box.scrollTop : 0;
+  const rows = D.종목.filter((x) => (!q || x.종목명.toLowerCase().includes(q.toLowerCase()) || x.코드.includes(q)) && GROUP[filter](x));
+  $("#items").innerHTML = `<div class="chips">` + Object.keys(GROUP).map((k) => `<button data-f="${k}" class="${k === filter ? "on" : ""}">${k} ${n(k)}</button>`).join("") + `</div>` +
+    (rows.length ? `<div class="group">${rows.map(item).join("")}</div>` : `<div class="empty">${filter === "내 종목" ? "종목을 연 뒤 ‘내 종목에 담기’를 누르면 여기에 모입니다." : "해당 종목이 없습니다."}</div>`);
+  const g = $(".group"), s = $(".item.sel");
+  if (g) { g.scrollTop = top; if (s && wide()) { const y = s.offsetTop - g.offsetTop; if (y < g.scrollTop || y + s.offsetHeight > g.scrollTop + g.clientHeight) g.scrollTop = y - 80; } }
+}
+
+function frame() {
+  $("#list").innerHTML = `<input id="q" type="search" placeholder="종목 이름이나 코드 찾기" aria-label="종목 찾기" value="${esc(q)}"><div id="items"></div>`;
+  $("#q").oninput = (e) => { q = e.target.value.trim(); drawList(); };
+}
+
+function nowText(x) {
+  const t = [];
+  if (x.상태 === "상승 중") t.push(!x.고점대비 ? "오늘 종가가 최근 60거래일 최고가입니다." : `최근 고점 ${won(x.고점)}원(${md(x.고점일)})에서 ${Math.abs(x.고점대비)}% 아래입니다.`);
+  else if (x.상태 === "추적 종료") t.push(`전저점을 깨고 20일선 아래에서 하락 추세로 바뀌어 ${md(x.종료일)}에 추적을 마쳤습니다.`);
+  else t.push(`고점 ${won(x.고점)}원(${md(x.고점일)}) 대비 ${Math.abs(x.고점대비)}% 내려와 있습니다.`);
+  if (x.전저점 != null && x.상태 !== "추적 종료") t.push(x.전저점까지 < 0 ? `전저점 ${won(x.전저점)}원까지 ${Math.abs(x.전저점까지)}% 남았습니다.` : `전저점 ${won(x.전저점)}원 아래로 내려왔습니다.`);
+  if (x.벌어짐) t.push(`7.1·7.2선 간격이 ${x.간격}%로 벌어졌습니다.`);
+  if (x.회복률) t.push(`비슷한 위치에서 이전 고점을 회복한 과거 비율은 ${x.회복률}%입니다. 매수 수익률은 아닙니다.`);
+  return t.map((s) => `<p>${s}</p>`).join("");
+}
+
+async function drawDetail() {
+  const x = D.종목.find((r) => r.코드 === sel), el = $("#detail");
+  document.body.classList.toggle("open", !!x);
+  if (!x) { el.innerHTML = `<div class="panel empty">목록에서 종목을 누르면 차트와 추적 현황이 나옵니다.</div>`; return; }
+  const on = mine.has(x.코드);
+  el.innerHTML = `<button class="back"><svg viewBox="0 0 10 16" style="width:10px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.500 1.500 2 8l6.500 6.500"/></svg>목록</button><article class="panel">
+    <div class="dh"><div><h2>${esc(x.종목명)}</h2><span class="s">${esc(x.코드)} · ${esc(x.시장)} · ${md(D.기준일)} 종가</span></div>
+      <button class="pill lt star ${on ? "on" : ""}">${on ? "담음" : "내 종목에 담기"}</button></div>
+    <div class="big">${won(x.종가)}원 <small>${P(x.등락률)}</small></div>
+    <div class="now">${badge(x.상태)}${x.거래정지 ? " 거래정지" : ""}${nowText(x)}</div>
+    <div id="chart"><p class="s">차트 불러오는 중…</p></div>
+    <h3>추적 현황</h3>
+    <div class="kv"><div><b>후보가 된 날</b>${md(x.시작일)} · ${esc(x.시작신호)}</div><div><b>추적</b>${x.추적일수}거래일</div>
+      <div><b>후보일 종가</b>${won(x.시작가)}</div><div><b>후보일 뒤 등락</b>${P(x.시작후)}</div><div><b>추적 중 최고</b>${P(x.최고)}</div>
+      <div><b>20일선 5일 변화</b>${P(x.기울기20)}</div><div><b>60일선 5일 변화</b>${P(x.기울기60)}</div><div><b>20일 평균 거래대금</b>${won(x.거래대금억)}억</div></div>
+    <h3>현재가에서 각 선까지</h3>
+    <div class="tb"><table><tr><th>선</th><th>가격</th><th>현재가 대비</th></tr>${[...x.선].sort((a, b) => b.값 - a.값).map((l) => `<tr><td><i class="sw" style="background:${COLOR[l.선]}"></i>${esc(l.선)}</td><td>${won(l.값)}</td><td>${l.거리 > 0 ? "위" : "아래"} ${Math.abs(l.거리)}%</td></tr>`).join("")}</table></div>
+    <h3>매일 장마감 현황</h3><div class="tb" id="hist"></div>
+    <div class="links"><a class="pill lt" href="https://m.stock.naver.com/domestic/stock/${esc(x.코드)}/total" target="_blank" rel="noopener">네이버 증권</a><a class="pill lt" href="https://finance.daum.net/quotes/A${esc(x.코드)}" target="_blank" rel="noopener">다음 증권</a></div>
+  </article>`;
+  $(".back").onclick = () => fromList ? history.back() : go("");
+  $(".star").onclick = () => { on ? mine.delete(x.코드) : mine.add(x.코드); keepMine(); drawList(); drawDetail(); };
+  try {
+    const ch = await getJSON(`charts/${x.코드}.json`);
+    if (sel !== x.코드) return;
+    $("#chart").innerHTML = chart(ch, x);
+    $("#hist").innerHTML = `<table><tr><th>날짜</th><th class="l">상태</th><th>종가</th><th>고점 대비</th></tr>${ch.기록.filter((h) => h[0] <= D.기준일).reverse().map((h) => `<tr><td>${md(h[0])}</td><td class="l">${badge(h[1])}${h[2] ? " " + esc(h[2]) : ""}</td><td>${won(h[3])}</td><td>${h[4] ? "-" + h[4] + "%" : "고점"}</td></tr>`).join("")}</table>`;
+  } catch { if (sel === x.코드) $("#chart").innerHTML = `<p class="s">추적이 끝난 지 오래된 종목이라 차트를 보관하지 않습니다.</p>`; }
+}
+
+const COLOR = { "7.1·7.2": "#2f9e5b", "7.3": "#2f6fd6", "7.4": "#a0652f", "20일선": "#d6a100", "60일선": "#7a4fb5", "150일선": "#8b8f8c", "7.5": "#f08a1d" };
+function chart(d, x) {
+  const small = innerWidth < 700, n0 = d.c.length, m = small ? 80 : n0, a = n0 - m;
+  const W = small ? 380 : 800, H = small ? 330 : 430, R = small ? 50 : 58, vh = small ? 42 : 56, T = 14, B = H - vh - 24;
+  const S = (k) => d[k].slice(a), o = S("o"), h = S("h"), l = S("l"), c = S("c"), v = S("v"), day = S("날짜");
+  const inR = ["a1", "b1", "a3", "b3", "e20", "e60"].flatMap((k) => S(k)).filter((z) => z != null && z < Math.max(...h) * 1.3 && z > Math.min(...l) * .77);
+  let mn = Math.min(...l, ...inR), mx = Math.max(...h, ...inR);
+  const m5 = d.m5[n0 - 1]; if (m5 && m5 < mx * 1.12) mx = Math.max(mx, m5);
+  const pad = (mx - mn) * .04; mn -= pad; mx += pad;
+  const step = (W - R) / m, X = (i) => (i + .5) * step, Y = (p) => T + (mx - p) / (mx - mn) * (B - T);
+  const line = (k, color, w, dash = "") => { let s = "", pen = false; S(k).forEach((z, i) => { if (z == null) { pen = false; return; } s += (pen ? "L" : "M") + X(i).toFixed(1) + " " + Y(z).toFixed(1); pen = true; }); return `<path d="${s}" fill="none" stroke="${color}" stroke-width="${w}" stroke-dasharray="${dash}"/>`; };
+  const band = (lo, hi, color) => { const L = S(lo), U = S(hi), I = L.map((z, i) => i).filter((i) => L[i] != null && U[i] != null); if (!I.length) return "";
+    const p = I.map((i) => X(i).toFixed(1) + " " + Y(U[i]).toFixed(1)).concat([...I].reverse().map((i) => X(i).toFixed(1) + " " + Y(L[i]).toFixed(1)));
+    return `<path d="M${p.join("L")}Z" fill="${color}" stroke="${color}" stroke-width="5" stroke-linejoin="round" opacity=".5"/>`; };
+  const ex = Math.pow(10, Math.floor(Math.log10((mx - mn) / 4))), st = [1, 2, 5, 10].map((k) => k * ex).find((k) => (mx - mn) / k <= 6);
+  let g = ""; const last = c[m - 1];
+  for (let p = Math.ceil(mn / st) * st; p < mx; p += st) g += `<path d="M0 ${Y(p)}H${W - R}" stroke="#ececf0"/>` + (Math.abs(Y(p) - Y(last)) > 13 ? `<text x="${W - R + 5}" y="${Y(p) + 4}" fill="#77777c">${won(p)}</text>` : "");
+  day.forEach((z, i) => { if (i && z.slice(2, 4) !== day[i - 1].slice(2, 4) && X(i) < W - R - 16) g += `<text x="${X(i)}" y="${H - 5}" fill="#77777c">${+z.slice(2, 4)}월</text><path d="M${X(i) - step / 2} ${T}V${H - 20}" stroke="#f3f3f6"/>`; });
+  const vm = Math.max(...v, 1), bw = Math.max(1.6, step * .66); let k = "";
+  c.forEach((z, i) => { const f = z >= o[i] ? "#d92d27" : "#1c5fd0", y1 = Y(Math.max(z, o[i])), y2 = Y(Math.min(z, o[i]));
+    k += `<path d="M${X(i)} ${Y(h[i])}V${Y(l[i])}" stroke="${f}"/><rect x="${X(i) - bw / 2}" y="${y1}" width="${bw}" height="${Math.max(1, y2 - y1)}" fill="${f}"/>`;
+    const q = v[i] / vm * vh; k += `<rect x="${X(i) - bw / 2}" y="${H - 20 - q}" width="${bw}" height="${q}" fill="${f}" opacity=".45"/>`; });
+  let mk = ""; for (const [dd, kind] of d.신호) { const i = day.indexOf(dd); if (i < 0) continue; const y = Math.min(Y(l[i]) + 7, B + 2);
+    mk += `<path d="M${X(i)} ${y}l5 9h-10z" fill="#1d1d1f"><title>${dd} ${esc(kind)}</title></path>`; }
+  const low = x.전저점 > mn && x.상태 !== "추적 종료" ? `<path d="M0 ${Y(x.전저점)}H${W - R}" stroke="#1d1d1f" stroke-dasharray="3 4"/><text x="4" y="${Y(x.전저점) - 6}" fill="#1d1d1f" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">전저점 ${won(x.전저점)}</text>` : "";
+  const dl = "20" + d.날짜[n0 - 1].replace(/(..)(..)(..)/, "$1-$2-$3");
+  const L = (cl, t, ...ks) => !ks.some((k) => S(k).some((z) => z != null && z > mn && z < mx)) ? "" : `<span><i style="background:${cl}"></i>${t}</span>`;
+  return `<svg viewBox="0 0 ${W} ${H}" font-size="${small ? 11 : 12}" role="img" aria-label="${esc(x.종목명)} 일봉 차트"><defs><clipPath id="cp"><rect width="${W - R}" height="${B}"/></clipPath></defs>
+    ${g}<g clip-path="url(#cp)">${band("a4", "b4", "#a0652f")}${band("a3", "b3", "#2f6fd6")}${band("a1", "b1", "#2f9e5b")}${line("s150", "#8b8f8c", 1.4)}${line("e60", "#7a4fb5", 1.4)}${line("e20", "#d6a100", 1.6)}${line("m5", "#f08a1d", 2.2)}</g>
+    ${k}${low}${mk}<rect x="${W - R + 1}" y="${Y(last) - 9}" width="${R - 1}" height="18" rx="6" fill="#1d1d1f"/><text x="${W - R + 5}" y="${Y(last) + 4}" fill="#fff">${won(last)}</text></svg>
+    <div class="lg">${L("#2f9e5b", "7.1·7.2", "a1", "b1")}${L("#2f6fd6", "7.3", "a3", "b3")}${L("#a0652f", "7.4", "a4", "b4")}${L("#d6a100", "20일선", "e20")}${L("#7a4fb5", "60일선", "e60")}${L("#8b8f8c", "150일선", "s150")}${L("#f08a1d", "7.5", "m5")}<span>▲ 후보 신호</span></div>
+    ${dl !== D.기준일 ? `<p class="note">차트는 최신 ${md(dl)} 종가까지 그린 것입니다.</p>` : ""}`;
+}
+
+function drawReport() {
+  const S = D.종목, N = S.filter(isNew), chg = S.filter((x) => x.어제상태 && x.어제상태 !== x.상태 && x.상태 !== "추적 종료");
+  const end = S.filter((x) => x.상태 === "추적 종료" && x.종료일 === D.기준일), warn = S.filter((x) => (x.상태 === "전저점 이탈 주의" || x.벌어짐) && x.상태 !== "추적 종료");
+  const live = S.filter((x) => x.상태 !== "추적 종료"), cnt = (k) => live.filter(GROUP[k]).length;
+  const nm = (x) => `<td><a class="go" href="#${esc(x.코드)}">${esc(x.종목명)}</a></td>`;
+  const tb = (head, rows, none) => rows.length ? `<div class="tb"><table><tr>${head}</tr>${rows.join("")}</table></div>` : `<p class="s">${none}</p>`;
+  const weak = D.지수.filter((i) => i.이평대비["120"] < 0).map((i) => i.지수);
+  const mv = D.지수.map((i) => `${i.지수} ${pct(i.등락률)}`).join(", ");
+  $("#report").innerHTML = `<article class="panel"><p class="brand"><span>Dream Box 7.f</span><span>EL Company</span></p><div class="rh"><h2>${+D.기준일.slice(5, 7)}월 ${+D.기준일.slice(8)}일 매수 리포트</h2><button class="act pill lt" id="print">PDF 저장·인쇄</button></div>
+    <p class="lead">${mv ? mv + "로 마감했습니다. " : ""}오늘 신호가 나온 후보는 ${N.length}종목이고, 추적 중인 ${live.length}종목 가운데 상승 중 ${cnt("상승 중")}, 단기조정 ${cnt("단기조정")}, 지지 ${cnt("지지")}종목입니다.</p>
+    <h3>1. 지수</h3>${tb(`<th>지수</th><th>종가</th><th>등락</th><th>5일</th><th>20일선</th><th>60일선</th><th>120일선</th><th>150일선</th>`,
+      D.지수.map((i) => `<tr><td>${i.지수}</td><td>${won(i.종가)}</td><td>${P(i.등락률)}</td><td>${P(i["5일"])}</td>${[20, 60, 120, 150].map((k) => `<td>${P(i.이평대비[k])}</td>`).join("")}</tr>`), "이날 지수 자료를 받지 못했습니다.")}
+    ${weak.length ? `<p>${weak.join("·")} 지수가 120일선 아래라, 정해 둔 규칙으로는 신규 매수를 쉬는 구간입니다.</p>` : D.지수.length ? `<p>받은 지수는 모두 120일선 위입니다.</p>` : ""}
+    <h3>2. 주도섹터</h3>${tb(`<th>업종</th><th>5일</th><th>20일</th><th class="l">업종 안 상위 종목</th>`, D.주도섹터.map((s) => `<tr><td>${esc(s.업종)}</td><td>${P(s["5일"])}</td><td>${P(s["20일"])}</td><td class="l">${s.종목.map((m) => esc(m.종목명) + " " + P(m.등락률)).join(", ")}</td></tr>`), "이날 주도섹터 자료가 없습니다.")}
+    <h3>3. 오늘 신호가 나온 매수 후보</h3>${tb(`<th>종목</th><th class="l">신호</th><th>종가</th><th>등락</th><th>전저점까지</th><th>7.5선까지</th>`, N.map((x) => `<tr>${nm(x)}<td class="l">${esc(x.신호)}${x.신규 ? (wait(x) ? ", " + wait(x) : "") : " (추적 중)"}</td><td>${won(x.종가)}</td><td>${P(x.등락률)}</td><td>${pct(x.전저점까지)}</td><td>${pct((x.선.find((l) => l.선 === "7.5") || {}).거리)}</td></tr>`), "오늘은 신호가 나온 종목이 없습니다.")}
+    <h3>4. 상태가 바뀐 종목</h3>${tb(`<th>종목</th><th class="l">어제</th><th class="l">오늘</th><th>종가</th><th>등락</th><th>고점 대비</th>`, chg.map((x) => `<tr>${nm(x)}<td class="l">${esc(x.어제상태)}</td><td class="l">${badge(x.상태)}</td><td>${won(x.종가)}</td><td>${P(x.등락률)}</td><td>${pct(x.고점대비)}</td></tr>`), "상태가 바뀐 종목이 없습니다.")}
+    <h3>5. 주의할 종목</h3>${tb(`<th>종목</th><th class="l">이유</th><th>종가</th><th>후보일 뒤</th>`, warn.map((x) => `<tr>${nm(x)}<td class="l">${[x.상태 === "전저점 이탈 주의" ? "전저점 이탈" : "", x.벌어짐 ? `7.1·7.2선 간격 ${x.간격}%` : ""].filter(Boolean).join(", ")}</td><td>${won(x.종가)}</td><td>${P(x.시작후)}</td></tr>`), "주의할 종목이 없습니다.")}
+    <h3>6. 오늘 추적을 마친 종목</h3>${tb(`<th>종목</th><th>추적</th><th>후보일 뒤</th><th>추적 중 최고</th>`, end.map((x) => `<tr>${nm(x)}<td>${x.추적일수}일</td><td>${P(x.시작후)}</td><td>${P(x.최고)}</td></tr>`), "추적을 마친 종목이 없습니다.")}
+    <h3>7. 추적 중인 전체 종목</h3>${tb(`<th>종목</th><th class="l">상태</th><th>종가</th><th>등락</th><th>추적</th><th>후보일 뒤</th>`, live.map((x) => `<tr>${nm(x)}<td class="l">${esc(x.상태)}</td><td>${won(x.종가)}</td><td>${P(x.등락률)}</td><td>${x.추적일수}일</td><td>${P(x.시작후)}</td></tr>`), "추적 중인 종목이 없습니다.")}
+    <p class="note">자료: 종목은 네이버 증권 시세를 정규장 15:30 종가 기준으로 계산, 지수는 ${[...new Set(D.지수.map((i) => i.출처))].join("·") || "자료 없음"}. ${D.검색종목수.toLocaleString()}종목 검색, ${esc(D.생성시각)} 작성${D.되짚음 ? "(지난 날짜를 되짚어 만든 리포트)" : ""}. 과거 시험에서 후보 다음 날 사서 추적 종료까지 보유하면 10건 중 7건꼴로 손실이었습니다. 후보는 확인 대상이며 매수 신호나 매도 기준이 아닙니다.</p><p class="verse" lang="en">${$("footer").textContent}</p></article>`;
+  $("#print").onclick = () => print();
+}
+
+let fromList = false, origin = null;
+const go = (h) => { if (h && !location.hash) origin = { view, y: scrollY }; fromList = !!h && !location.hash; location.hash = h; if (!h) route(); };
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1)), rp = h.match(/^report-(\d{8})$/);
+  if (rp) { view = "report"; if (D && D.기준일.replaceAll("-", "") !== rp[1]) return load(rp[1]); }
+  sel = /^\d{6}$/.test(h) ? h : null;
+  if (sel && D && !D.종목.some((x) => x.코드 === sel)) sel = null;
+  let y = null;
+  if (sel) {
+    if (D && !origin && view !== "all") { origin = { view, y: scrollY }; fromList = true; }
+    view = "all";
+  } else if (!h && origin) { view = origin.view; y = origin.y; origin = null; fromList = false; }
+  draw();
+  if (sel && fromList && (!wide() || origin?.view !== "all")) scrollTo(0, 0);
+  if (y !== null) scrollTo(0, y);
+}
+const TITLE = { new: "오늘의 후보", all: "추적", report: "리포트" };
+const paint = () => document.body.classList.toggle("over", view === "new" && scrollY < $("#hero").offsetHeight - 60);
+function draw() {
+  document.querySelectorAll("#nav button").forEach((b) => { b.classList.toggle("on", b.dataset.v === view); b.toggleAttribute("aria-current", b.dataset.v === view); });
+  $("#title").textContent = TITLE[view]; $("#hero").hidden = view !== "new"; 
+  for (const [id, v] of [["today", "new"], ["stocks", "all"], ["report", "report"]]) $("#" + id).hidden = view !== v;
+  if (view !== "all") document.body.classList.remove("open");
+  paint();
+  if (!D) return;
+  if (view === "new") drawToday();
+  if (view === "report") drawReport();
+  if (view !== "all") return;
+  if (!sel && wide()) sel = D.종목.find(GROUP[filter])?.코드 || null;
+  drawList(); drawDetail();
+}
+const show = (v) => { view = v; origin = null; fromList = false; if (location.hash) history.replaceState(null, "", location.pathname); sel = null; draw(); scrollTo(0, 0); };
+$("#nav").onclick = (e) => { const b = e.target.closest("button"); if (b) show(b.dataset.v); };
+$("#see").onclick = () => $("#ctl").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+$("#read").onclick = () => show("report");
+$("#list").onclick = (e) => { const f = e.target.closest("[data-f]"), c = e.target.closest("[data-c]"); if (f) { filter = f.dataset.f; drawList(); } if (c) go(c.dataset.c); };
+$("#today").onclick = (e) => { const c = e.target.closest("[data-c]"); if (c) { filter = "전체"; q = $("#q").value = ""; go(c.dataset.c); } };
+addEventListener("hashchange", route);
+addEventListener("scroll", paint, { passive: true });
+
+async function load(day) {
+  $("#meta").textContent = "불러오는 중…";
+  try {
+    D = await getJSON(day ? `data/${day}.json` : "data/latest.json");
+    $("#meta").textContent = `${+D.기준일.slice(5, 7)}월 ${+D.기준일.slice(8)}일 종가 기준 · 오늘 후보 ${D.종목.filter(isNew).length} · 추적 중 ${D.종목.filter((x) => x.상태 !== "추적 종료").length}`;
+    $("#say1").textContent = `매일 장이 끝나면 ${D.검색종목수.toLocaleString()}종목에서 후보를 찾고,`;
+    route();
+  } catch { D = null; $("#meta").textContent = "결과를 불러오지 못했습니다. 첫 검색이 끝나면 나타납니다."; }
+}
+async function start() {
+  try { const { dates } = await getJSON("data/index.json"); $("#date").innerHTML = dates.map((d, i) => `<option value="${d}">${+d.slice(4, 6)}월 ${+d.slice(6)}일${i ? "" : " (최신)"}</option>`).join(""); } catch {}
+  await load();
+}
+$("#date").onchange = (e) => load(e.target.selectedIndex ? e.target.value : null);
+let got = Date.now();
+document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - got > 18e5 && $("#date").selectedIndex < 1) { got = Date.now(); start(); } });
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+frame(); draw(); start();
+</script>
+</body>
+</html>
