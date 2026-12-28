@@ -103,7 +103,7 @@
     .verse { display:block; text-align:center; margin-top:14px; padding-top:12px; border-top:1px solid var(--line); color:var(--sub); break-inside:avoid; break-before:avoid; }
     * { -webkit-print-color-adjust:exact; print-color-adjust:exact; } table { font-size:11.5px; } th { font-size:11px; } th,td { padding:6px; } .tb { overflow:visible; } tr { break-inside:avoid; } .rs { font-size:10px; padding:3px 5px; }
   }
-.seg button:disabled{opacity:.45;cursor:default}#diff{margin:8px 0 0}.far{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;font-size:14px;color:var(--sub)}.far:not(:empty){margin:10px 0}.bn{margin:8px 0 0}@media(max-width:900px){#ses{flex:1 0 100%}}@media(max-width:899px){.tl{white-space:nowrap;font-size:11px}}</style>
+.seg button:disabled{opacity:.45;cursor:default}#diff{margin:8px 0 0}.nowb{display:none}@media(max-width:900px){.nowb{display:flex;gap:10px;align-items:center;width:100%;padding:12px 14px;margin:12px 0 4px;border-radius:12px;background:#f3f5f9;font-size:14px}.nowb u{margin-left:auto;color:var(--blue);text-decoration:none;font-weight:600}#side{scroll-margin-top:70px}}.finding .strip,.finding #stat,.finding .opt,.finding #date,.finding #csv,.finding #diff{display:none!important}.far{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;font-size:14px;color:var(--sub)}.far:not(:empty){margin:10px 0}.bn{margin:8px 0 0}@media(max-width:900px){#ses{flex:1 0 100%}}@media(max-width:899px){.tl{white-space:nowrap;font-size:11px}}</style>
 </head>
 <body>
 <header><div class="bar">
@@ -112,6 +112,7 @@
     <button data-v="all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m3.5 16.5 5-5.5 4 3.5 8-8.5M15.5 6h5v5"/></svg>스크리너</button>
     <button data-v="mine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>관심종목</button>
     <button data-v="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3.5h8.5l4 4v13H6zM9 11h6.500M9 14h6.500M9 17h4"/></svg>리포트</button>
+    <button data-v="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>종목 찾기</button>
   </nav>
   <span class="co">EL Company</span>
 </div></header>
@@ -162,7 +163,7 @@ const bowWhere = (b) => b.아래까지 > 0 ? `현재가보다 ${b.아래까지}%
 const priceName = () => eve ? "저녁 8시" : "종가";
 const names = (a) => a.length > 5 ? `${a.slice(0, 5).join(", ")} 외 ${a.length - 5}종목` : a.join(", ");
 const diffText = () => { const d = eve && D.비교; return !d ? "" : d.추가.length + d.빠짐.length ? ` 장마감 결과와 비교하면 ${[d.추가.length ? `새로 들어온 후보는 ${esc(names(d.추가))}` : "", d.빠짐.length ? `빠진 후보는 ${esc(names(d.빠짐))}` : ""].filter(Boolean).join("이고, ")}입니다.` : " 장마감 결과와 후보가 같습니다."; };
-const cls = (s) => s === "상승 중" ? "u" : s.endsWith("지지") ? "h" : s === "추적 종료" ? "e" : s === "전저점 이탈 주의" ? "w" : "";
+const cls = (s) => s === "상승 중" ? "u" : s.endsWith("지지") ? "h" : s === "추적 종료" || s === "하락 추세" || s === "20·60일선 아래" ? "e" : s === "전저점 이탈 주의" ? "w" : "";
 const badge = (s) => `<span class="st ${cls(s)}">${esc(s)}</span>`;
 const market = (x) => /코스닥|KOSDAQ/.test(x.시장) ? "코스닥" : "코스피";
 const under = (i) => i.이평대비["120"] < 0;
@@ -188,7 +189,7 @@ const inCat = () => base().filter(CAT[cat][0]);
 const rows = () => inCat().filter((x) => STAT[stat](x) && (!mkt || market(x) === mkt) && (!fresh || x.신규) && (!q || x.종목명.toLowerCase().includes(q.toLowerCase()) || x.코드.includes(q))).sort(SORT[sort]);
 
 function drawTop() {
-  $("#title").textContent = { all: "매수 후보와 추적", mine: "관심종목", report: "리포트" }[view];
+  $("#title").textContent = { all: "매수 후보와 추적", mine: "관심종목", find: "종목 찾기", report: "리포트" }[view];
   if (!D) return;
   $("#info").innerHTML = `<span>${D.기준일.replaceAll("-", ".")} ${eve ? "저녁 8시 가격" : "장마감 종가"} 기준 · ${D.검색종목수.toLocaleString()}종목 분석</span><span class="tag">오늘 후보 ${D.종목.filter(isNew).length}종목</span>` +
     D.지수.map((i) => `<span class="tag ${under(i) ? "lo" : "hi"}">${i.지수} 120일선 ${under(i) ? "아래" : "위"} ${pct(i.이평대비["120"])}</span>`).join("");
@@ -201,6 +202,7 @@ function item(x) {
     <span class="rt">${badge(x.상태)}<span>${isNew(x) && rest(x) ? REST : x.거래정지 ? "거래정지" : `${x.추적일수}일째 ${pct(x.시작후)}`}</span></span></button></div>`;
 }
 function drawList() {
+  if (view === "find") return drawFindList();
   const b = base(), c = inCat(), r = rows();
   $("#strip").innerHTML = Object.entries(CAT).map(([k, [f, kc, tag, ic]]) => `<button data-k="${k}" class="${kc || ""} ${k === cat ? "on" : ""}" aria-pressed="${k === cat}">${ic || ""}${tag ? `<em class="k ${kc}">${tag}</em>` : ""}<b>${k}</b><span>${b.filter(f).length}종목</span></button>`).join("");
   $("#stat").innerHTML = Object.keys(STAT).map((k) => `<button class="fl ${k === stat ? "on" : ""}" data-f="${k}" aria-pressed="${k === stat}">${k}<b>${c.filter(STAT[k]).length}</b></button>`).join("");
@@ -208,6 +210,8 @@ function drawList() {
   $("#cnt").textContent = `${r.length}종목`;
   const box = $("#items"), y = box.scrollTop;
   box.innerHTML = r.map(item).join("") || `<div class="empty">${view === "mine" && !b.length ? "별표를 누른 종목이 여기에 모입니다." : "해당하는 종목이 없습니다."}</div>`;
+  const off = view === "mine" ? [...mine].filter((c) => !D.종목.some((x) => x.코드 === c)).length : 0;
+  if (off) box.insertAdjacentHTML("beforeend", `<div class="empty">추적 목록에 없는 관심종목 ${off}개는 종목 찾기에서 볼 수 있습니다.</div>`);
   box.scrollTop = y;
 }
 
@@ -221,6 +225,7 @@ function nightText(x) {
 function nowText(x) {
   const t = [];
   if (x.상태 === "상승 중") t.push(!x.고점대비 ? `오늘 ${eve ? "저녁 8시 가격이" : "종가가"} 최근 60거래일 최고가입니다.` : `최근 고점 ${won(x.고점)}원(${md(x.고점일)})에서 ${Math.abs(x.고점대비)}% 아래입니다.`);
+  else if (x.상태 === "하락 추세") t.push(`전저점과 20일선을 모두 깨고 내려온 하락 추세입니다. 고점 ${won(x.고점)}원(${md(x.고점일)})보다 ${Math.abs(x.고점대비)}% 아래입니다.`);
   else if (x.상태 === "추적 종료") t.push(`전저점을 깨고 20일선 아래에서 하락 추세로 바뀌어 ${md(x.종료일)}에 추적을 마쳤습니다.`);
   else t.push(`고점 ${won(x.고점)}원(${md(x.고점일)})보다 ${Math.abs(x.고점대비)}% 내려와 있습니다.`);
   if (x.전저점 != null && x.상태 !== "추적 종료") t.push(x.전저점까지 < 0 ? `전저점 ${won(x.전저점)}원까지 ${Math.abs(x.전저점까지)}% 남았습니다.` : `전저점 ${won(x.전저점)}원 아래로 내려왔습니다.`);
@@ -230,8 +235,8 @@ function nowText(x) {
 }
 const evs = (x) => {
   const rec = C ? C.기록.filter((h) => h[0] <= D.기준일) : [], out = [];
-  rec.forEach((h, i) => { const first = h[0] === x.시작일, chg = i && rec[i - 1][1] !== h[1]; if (days || first || h[2] || chg) out.push({ d: h[0], t: h[2] ? (first ? "후보 신호" : "재신호") : h[1], sig: !!h[2], p: h[3], n: h[2] ? `${h[2]} · ${h[1]}` : h[4] ? `고점보다 ${h[4]}% 아래` : "최근 고점" }); });
-  if (!rec.some((h) => h[0] === x.시작일)) out.unshift({ d: x.시작일, t: "후보 신호", sig: true, p: x.시작가, n: x.시작신호 });
+  rec.forEach((h, i) => { const first = h[0] === x.시작일, chg = i && rec[i - 1][1] !== h[1]; if (days || first || h[2] || chg) out.push({ d: h[0], t: h[2] ? (first || !x.시작일 ? "후보 신호" : "재신호") : h[1], sig: !!h[2], p: h[3], n: h[2] ? `${h[2]} · ${h[1]}` : h[4] ? `고점보다 ${h[4]}% 아래` : "최근 고점" }); });
+  if (x.시작일 && !rec.some((h) => h[0] === x.시작일)) out.unshift({ d: x.시작일, t: "후보 신호", sig: true, p: x.시작가, n: x.시작신호 });
   return out.reverse();
 };
 function drawSide(x) {
@@ -273,7 +278,7 @@ function drawChart(x) {
   [...sg].reverse().forEach(([i, dd, kind], j, A) => { const xx = X(i), first = full(dd) === start, y = Y(l[i]) + 11;
     fl += `<path d="M${f(xx)} ${f(y - 6)}l6 6-6 6-6-6z" fill="#6340b8" stroke="#fff" stroke-width="1.5"><title>${dd} ${esc(kind)}</title></path>`;
     if (j && j < A.length - 1) return;
-    const t = first ? "신호" : "재신호", w = first ? 42 : 54, cx = Math.min(right - w / 2, Math.max(w / 2, xx)); right = cx - w / 2 - 6; if (cx < w / 2) return;
+    const t = first || !start ? "신호" : "재신호", w = first ? 42 : 54, cx = Math.min(right - w / 2, Math.max(w / 2, xx)); right = cx - w / 2 - 6; if (cx < w / 2) return;
     fl += `<path d="M${f(cx)} 26L${f(xx)} 36V${f(y - 7)}" fill="none" stroke="#6340b8" stroke-dasharray="3 3"/><rect x="${f(cx - w / 2)}" y="2" width="${w}" height="24" rx="6" fill="#6340b8"/><text x="${f(cx)}" y="18.5" text-anchor="middle" fill="#fff" font-weight="650">${t}</text>`; });
   const low = x.전저점 > mn && x.상태 !== "추적 종료" ? `<path d="M0 ${f(Y(x.전저점))}H${W - R}" stroke="#161c2d" stroke-dasharray="3 4"/><text x="4" y="${f(Y(x.전저점) - 6)}" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">전저점 ${won(x.전저점)}</text>` : "";
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" font-size="12.5" role="img" aria-label="${esc(x.종목명)} 일봉 차트"><defs><clipPath id="cp"><rect y="${T - 8}" width="${W - R}" height="${B - T + 14}"/></clipPath></defs>${g}<g clip-path="url(#cp)">${[...use].reverse().map(([n, col, p, r]) => r ? band(p, r, col) : line(p, col, n === "7.5" ? 2.2 : 1.7)).join("")}${rb.map((r, i) => line(r, BOW[i], 1.4)).join("")}</g>${k}${low}${fl}${ax}
@@ -291,24 +296,33 @@ function drawLegend(x) {
     (C?.무지개?.some((r) => r.some((z) => z != null)) ? `<button data-l="무지개선" class="${bow ? "" : "off"}" style="--c:${GRAD}" aria-pressed="${bow}"><i></i>무지개선</button>` : "");
   $("#sp").innerHTML = SPANS.map(([n, k], i) => i && C && C.c.length <= SPANS[i - 1][1] + 10 ? "" : `<button data-p="${i}" class="${i === span ? "on" : ""}">${n}</button>`).join("");
 }
-async function drawDetail() {
-  const x = D.종목.find((r) => r.코드 === sel);
-  document.body.classList.toggle("open", !!x && !!location.hash);
-  if (!x) { $("#mid").innerHTML = `<div class="empty">목록에서 종목을 고르면 차트가 나옵니다.</div>`; $("#side").innerHTML = ""; return; }
+const BACK = `<button class="back"><svg viewBox="0 0 10 16" width="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 1.5 2 8l6.5 6.5"/></svg>목록</button>`;
+const goBack = () => fromList ? history.back() : go("");
+function drawPage(x) {
   C = null; wide = false;
-  $("#mid").innerHTML = `<button class="back"><svg viewBox="0 0 10 16" width="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 1.5 2 8l6.5 6.5"/></svg>목록</button>
+  $("#mid").innerHTML = `${BACK}
     <div class="hd"><div><h2>${esc(x.종목명)}${starBtn(x)}</h2><span class="s">${esc(x.코드)} · ${market(x)}</span></div><div class="pr2"><b>${won(x.종가)}원<small>${P(x.등락률)}</small></b><span class="s">${x.상태 === "추적 종료" && x.종료일 !== D.기준일 ? `${x.종료일.replaceAll("-", ".")} 종가` : `${D.기준일.replaceAll("-", ".")} ${priceName()}`}</span></div></div>
-    <div class="tl"><span>◆ 후보 신호<span class="low">┄ 전저점</span></span><div class="seg" id="sp"></div></div><div class="lg" id="lg"></div><div id="cv"><p class="empty">차트를 불러오는 중…</p></div><div class="far" id="far"></div><div class="ft" id="ft"></div>
+    ${view === "find" ? `<button class="nowb">${badge(x.상태)}<span>${x.시작일 && x.상태 !== "추적 종료" ? `추적 ${x.추적일수}일째` : "후보·추적 종목 아님"}</span><u>현재 상황 보기</u></button>` : ""}<div class="tl"><span>◆ 후보 신호<span class="low">┄ 전저점</span></span><div class="seg" id="sp"></div></div><div class="lg" id="lg"></div><div id="cv"><p class="empty">차트를 불러오는 중…</p></div><div class="far" id="far"></div><div class="ft" id="ft"></div>
     <h3 class="sub">현재가에서 각 선까지</h3><div class="cells">${[...x.선].sort((a, b) => b.값 - a.값).map((l) => `<div><b><i style="background:${(LINES.find((z) => z[0] === l.선) || [])[1]}"></i>${esc(l.선)}</b>${won(l.값)}<small>${l.거리 > 0 ? "위" : "아래"} ${Math.abs(l.거리)}%</small></div>`).join("")}</div>
     ${"무지개" in x ? `<h3 class="sub">무지개선</h3>${x.무지개 ? `<div class="cells"><div><b>맨 위</b>${won(x.무지개.위)}<small>${gap(x.무지개.위까지)}</small></div><div><b>맨 아래</b>${won(x.무지개.아래)}<small>${gap(x.무지개.아래까지)}</small></div><div><b>두께</b>${x.무지개.두께}%${x.무지개.두께20 == null ? "" : `<small>20일 전 ${x.무지개.두께20}%</small>`}</div></div><p class="s bn">두께는 7개 선 가운데 맨 위와 맨 아래 가격의 차이입니다.</p>` : `<p class="s bn">상장한 지 짧거나 긴 일봉을 받지 못해 계산하지 않았습니다.</p>`}` : ""}
     <h3 class="sub">흐름</h3><div class="cells"><div><b>20일선 5일 변화</b>${P(x.기울기20)}</div><div><b>60일선 5일 변화</b>${P(x.기울기60)}</div><div><b>20일 평균 거래대금</b>${won(x.거래대금억)}억</div></div>
     <div class="links"><a class="btn sm" href="https://m.stock.naver.com/domestic/stock/${esc(x.코드)}/total" target="_blank" rel="noopener">네이버 증권</a><a class="btn sm" href="https://finance.daum.net/quotes/A${esc(x.코드)}" target="_blank" rel="noopener">다음 증권</a></div>`;
-  $(".back").onclick = () => fromList ? history.back() : go("");
-  drawLegend(); drawSide(x);
-  try { const d = await getJSON(`${eve ? "evening/" : ""}charts/${x.코드}.json`); if (sel !== x.코드 || D.종목.indexOf(x) < 0) return; C = d; if (span === 2 && d.c.length < 140) span = 1; drawLegend(); drawChart(x); drawSide(x); }
-  catch { if (sel === x.코드) $("#cv").innerHTML = `<p class="empty">추적이 끝난 지 오래된 종목이라 차트를 보관하지 않습니다.</p>`; }
+  if ($(".nowb")) $(".nowb").onclick = () => $("#side").scrollIntoView({ behavior: "smooth" });
+  $(".back").onclick = goBack;
+  drawLegend(); (view === "find" ? drawFindSide : drawSide)(x);
 }
-$("#mid").addEventListener("click", (e) => { const l = e.target.closest("[data-l]"), p = e.target.closest("[data-p]"), x = D.종목.find((r) => r.코드 === sel);
+function setChart(x, d) { C = d; if (span === 2 && d.c.length < 140) span = 1; drawLegend(); drawChart(x); (view === "find" ? drawFindSide : drawSide)(x); }
+async function drawDetail() {
+  if (view === "find") return drawFind();
+  const x = cur();
+  document.body.classList.toggle("open", !!x && !!location.hash);
+  if (!x) { $("#mid").innerHTML = `<div class="empty">목록에서 종목을 고르면 차트가 나옵니다.</div>`; $("#side").innerHTML = ""; return; }
+  drawPage(x);
+  try { const d = await getJSON(`${eve ? "evening/" : ""}charts/${x.코드}.json`); if (sel !== x.코드 || view === "find" || D.종목.indexOf(x) < 0) return; setChart(x, d); }
+  catch { if (sel === x.코드 && view !== "find") $("#cv").innerHTML = `<p class="empty">추적이 끝난 지 오래된 종목이라 차트를 보관하지 않습니다.</p>`; }
+}
+$("#mid").addEventListener("click", (e) => { const l = e.target.closest("[data-l]"), p = e.target.closest("[data-p]"), x = cur();
+  if (!x) return;
   if (e.target.closest("#wd")) { wide = !wide; return drawChart(x); }
   if (l && l.dataset.l === "무지개선") { bow = !bow; keep("dream-bow", bow); }
   else if (l) { const n = l.dataset.l; on.has(n) ? on.delete(n) : on.add(n); keep("dream-lines", [...on]); } if (p) span = +p.dataset.p; if (l || p) { drawLegend(); drawChart(x); } });
@@ -328,6 +342,65 @@ $("#csv").onclick = () => {
   const t = [H, ...rows().map((x) => [`\t${x.코드}`, x.종목명, market(x), x.상태, x.신호, x.시작일, x.시작신호, x.시작가, x.종가, x.등락률, x.추적일수, x.시작후, x.최고, x.전저점, x.고점대비, x.무지개?.두께, isNew(x) && rest(x) ? "매수 쉬기" : "", ...(eve ? [x.장마감?.종가, x.시간외] : [])])].map((r) => r.map(z).join(",")).join("\r\n");
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + t], { type: "text/csv" })); a.download = `DreamBox_${D.기준일.replaceAll("-", "")}${eve ? "_저녁8시" : ""}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 };
+let L = null, X = null, fq = "", seenF = load0("dream-find", []);
+const findRow = (code) => L && L.종목.find((r) => r[0] === code);
+const cur = () => view === "find" ? X : D.종목.find((r) => r.코드 === sel);
+const inFind = () => {
+  const k = fq.toLowerCase().replace(/\s/g, "");
+  if (!k) return [...new Set([...seenF, ...mine])].map(findRow).filter((r) => r && (!mkt || (r[2] ? "코스닥" : "코스피") === mkt));
+  const at = (r) => { const i = r[1].toLowerCase().replace(/\s/g, "").indexOf(k); return r[0] === k || i === 0 ? 0 : i > 0 ? 1 : r[0].startsWith(k) ? 2 : -1; };
+  return L.종목.map((r) => [at(r), r]).filter(([a, r]) => a >= 0 && (!mkt || (r[2] ? "코스닥" : "코스피") === mkt)).sort((a, b) => a[0] - b[0] || a[1][1].length - b[1][1].length).map((z) => z[1]);
+};
+async function openList() {
+  if (L && L.기준일 === (D && D.기준일)) return;
+  try { L = await getJSON("look/index.json"); } catch { L = { 종목: [] }; }
+  if (view === "find") draw();
+}
+function drawFindList() {
+  $("#mkt").querySelectorAll("button").forEach((z) => z.classList.toggle("on", z.dataset.m === mkt));
+  const box = $("#items");
+  if (!L) { box.innerHTML = `<div class="empty">종목 목록을 불러오는 중…</div>`; $("#cnt").textContent = ""; return; }
+  const r = inFind(), top = r.slice(0, 60);
+  $("#cnt").textContent = fq ? `${r.length}종목` : r.length ? "최근 찾은 종목" : "";
+  box.innerHTML = top.map((z) => { const t = D.종목.find((x) => x.코드 === z[0] && x.상태 !== "추적 종료"); return `<div class="item ${sel === z[0] ? "sel" : ""}" data-c="${esc(z[0])}">${starBtn({ 코드: z[0], 종목명: z[1] })}<button class="open"><span style="min-width:0"><span class="nm">${esc(z[1])}</span><span class="l2">${esc(z[0])} · ${z[2] ? "코스닥" : "코스피"}</span></span><span class="rt">${t ? `${badge(t.상태)}<span>추적 ${t.추적일수}일째</span>` : ""}</span></button></div>`; }).join("") +
+    (r.length > 60 ? `<div class="empty">글자를 더 넣으면 범위가 좁혀집니다.</div>` : r.length ? "" : `<div class="empty">${!L.종목.length ? "종목 목록을 불러오지 못했습니다." : fq ? "찾는 종목이 없습니다. ETF와 우선주는 들어 있지 않습니다." : `종목 이름이나 코드를 넣어 주세요.<br>코스피·코스닥 보통주 ${L.종목.length.toLocaleString()}종목에서 찾습니다.`}</div>`);
+}
+async function drawFind() {
+  const code = sel, r = findRow(code), n = drawFind.n = (drawFind.n || 0) + 1;
+  document.body.classList.toggle("open", !!code && !!location.hash);
+  $("#side").innerHTML = "";
+  const msg = (t) => { X = null; $("#mid").innerHTML = `${code ? BACK : ""}<div class="empty">${t}</div>`; const b = $(".back"); if (b) b.onclick = goBack; };
+  if (!code) return msg("왼쪽에서 종목을 찾아 고르면 현재 상황이 나옵니다.");
+  if (!L) return msg("불러오는 중…");
+  if (!r) return msg("찾는 종목이 없습니다.");
+  if (!r[3]) return msg(`<b>${esc(r[1])}</b><br>상장한 지 270거래일이 안 됐거나 이날 시세가 없어 계산하지 못했습니다.`);
+  if (!X || X.코드 !== code) msg("불러오는 중…");
+  let f; try { f = await getJSON(`look/${code}.json`); } catch { if (n === drawFind.n) msg("결과를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요."); return; }
+  if (n !== drawFind.n || view !== "find") return;
+  seenF = [code, ...seenF.filter((c) => c !== code)].slice(0, 20); keep("dream-find", seenF);
+  const e = eve && f.night, c = f.chart; X = e ? f.night.row : f.row;
+  if (e) {
+    for (const [k, v] of Object.entries(e.last)) c[k][c[k].length - 1] = v;
+    if (c.무지개 && e.무지개.length) c.무지개.forEach((a, i) => { a[a.length - 1] = e.무지개[i]; });
+    const d = c.날짜.at(-1); c.기록[c.기록.length - 1] = e.기록; c.신호 = c.신호.filter((s) => s[0] !== d).concat(e.신호);
+  }
+  drawPage(X); setChart(X, c);
+}
+function drawFindSide(x) {
+  const p = x.위치, o = x.지난추적, w = wait(x), live = x.시작일 && x.상태 !== "추적 종료", low = D.지수.find((i) => i.지수 === market(x));
+  const at = (v) => ({ 위: "위", 안: "구간 안", 아래: "아래" }[v] || "계산 안 됨"), li = (k, v) => `<dt>${k}</dt><dd>${v}</dd>`;
+  const tr = x.시작일 ? `<p><b>${live ? "추적 중인 종목입니다" : "오늘 추적이 끝났습니다"}</b></p><p>${x.추적일수 ? `${md(x.시작일)}에 ${esc(x.시작신호)} 신호가 나왔고 ${x.추적일수}거래일 동안 ${P(x.시작후)} 움직였습니다. 추적 중 최고는 ${P(x.최고)}입니다.` : `오늘 ${esc(x.시작신호)} 신호가 처음 나왔습니다.`}</p>${isNew(x) && x.추적일수 ? `<p>오늘 ${esc(x.신호)} 신호가 다시 나왔습니다.</p>` : ""}` :
+    `<p><b>지금은 매수 후보나 추적 종목이 아닙니다</b></p><p>${o ? `마지막 후보 신호는 ${o.시작일.replaceAll("-", ".")} ${esc(o.신호)}였고, ${o.종료일.replaceAll("-", ".")}에 추적이 끝났습니다. 그동안 최고 ${P(o.최고)}, 끝난 날 ${P(o.등락)}였습니다.` : "최근 1년 동안 후보 신호가 나온 적이 없습니다."}</p>`;
+  $("#side").innerHTML = `<div class="ti"><h2>현재 상황</h2>${badge(x.상태)}</div>
+    <div class="box">${tr}</div>
+    ${low && under(low) ? `<div class="box rest"><p><b>매수 쉬기</b></p><p>${market(x)} 지수가 120일선 아래라 신규 매수를 쉬는 구간입니다.</p></div>` : ""}
+    ${eve && x.장마감 ? `<div class="box">${nightText(x)}</div>` : ""}
+    <div class="box">${nowText(x)}${w ? `<p>${w}</p>` : ""}${x.거래정지 ? "<p>거래정지 상태입니다.</p>" : ""}</div>
+    <div class="box"><dl>${li("150일선", at(p["150일선"]))}${li("20일선과 60일선", p["20일선이60일선"] === "위" ? "20일선이 위" : "20일선이 아래")}${li("7.1·7.2선", `${at(p["7.1·7.2"])}, ${x.벌어짐 ? `${x.간격}% 벌어짐` : "합쳐짐"}`)}${li("7.3선", at(p["7.3"]))}${li("7.4선", at(p["7.4"]))}${li("강한 상승 배열", p.강한상승배열 ? "해당" : "아님")}${x.무지개 ? li("무지개선", x.무지개.아래까지 > 0 ? "아래" : x.무지개.위까지 < 0 ? "위" : "구간 안") : ""}</dl></div><p class="s bn">현재가가 각 선의 위, 구간 안, 아래 중 어디인지 나타냅니다.</p>
+    <ul class="ev">${evs(x).map((e) => `<li><span class="d">${md(e.d)}</span><b class="${e.sig ? "sg" : "st " + cls(e.t)}">${esc(e.t)}</b><span class="p">${won(e.p)}원</span><small>${esc(e.n)}</small></li>`).join("")}</ul>
+    ${C ? `<button class="btn sm more" id="days">${days ? "바뀐 날만 보기" : "매일 장마감 현황 보기"}</button>` : ""}`;
+  if ($("#days")) $("#days").onclick = () => { days = !days; drawFindSide(x); };
+}
 function drawReport() {
   const S = D.종목, N = S.filter(isNew), chg = S.filter((x) => x.어제상태 && x.어제상태 !== x.상태 && x.상태 !== "추적 종료");
   const end = S.filter((x) => x.상태 === "추적 종료" && x.종료일 === D.기준일), warn = S.filter((x) => (x.상태 === "전저점 이탈 주의" || x.벌어짐) && x.상태 !== "추적 종료");
@@ -354,39 +427,42 @@ function drawReport() {
 let fromList = false, origin = null;
 const go = (h) => { if (h && !location.hash) origin = { view, y: scrollY }; fromList = !!h && !location.hash; if (phone() || !h || origin?.view === "report") location.hash = h; else { history.replaceState(null, "", location.pathname + "#" + h); route(); } if (!h) route(); };
 function route() {
-  const h = decodeURIComponent(location.hash.slice(1)), rp = h.match(/^report-(\d{8})$/);
+  const h = decodeURIComponent(location.hash.slice(1)), fd = h.match(/^f(\d{6})$/), rp = h.match(/^report-(\d{8})$/);
   if (rp) { view = "report"; if (D && D.기준일.replaceAll("-", "") !== rp[1]) return load(rp[1]); }
   const code = /^\d{6}$/.test(h) && D && D.종목.some((x) => x.코드 === h) ? h : null; let y = null;
-  if (code) { if (view === "report") { origin = { view, y: scrollY }; fromList = true; view = "all"; cat = stat = "전체"; mkt = q = $("#q").value = ""; } sel = code; }
+  if (fd) { view = "find"; sel = fd[1]; if (D && days0[0] && D.기준일.replaceAll("-", "") !== days0[0]) return load(); }
+  else if (code) { if (view === "report") { origin = { view, y: scrollY }; fromList = true; view = "all"; cat = stat = "전체"; mkt = q = $("#q").value = ""; } sel = code; }
   else if (!h && origin) { view = origin.view; y = origin.y; origin = null; fromList = false; if (phone()) sel = null; }
   draw();
-  if (code && phone()) scrollTo(0, 0);
+  if ((code || fd) && phone()) scrollTo(0, 0);
   if (y !== null) scrollTo(0, y);
 }
 function draw() {
   document.querySelectorAll("#nav button").forEach((b) => b.classList.toggle("on", b.dataset.v === view));
   $("#screen").hidden = view === "report"; $("#report").hidden = view !== "report"; $("#rp").hidden = view === "report"; drawTop();
   if (view === "report") document.body.classList.remove("open");
+  document.body.classList.toggle("finding", view === "find"); $("#q").value = view === "find" ? fq : q;
   if (!D) return;
   if (view === "report") return drawReport();
-  if (!phone() && !rows().some((x) => x.코드 === sel) && !location.hash) sel = rows()[0]?.코드 || null;
+  if (view === "find") openList();
+  if (view !== "find" && !phone() && !rows().some((x) => x.코드 === sel) && !location.hash) sel = rows()[0]?.코드 || null;
   drawList(); drawDetail();
   const s = $(".item.sel"), b = $("#items"); if (s && !phone() && (s.offsetTop - b.offsetTop < b.scrollTop || s.offsetTop - b.offsetTop > b.scrollTop + b.clientHeight - 80)) b.scrollTop = s.offsetTop - b.offsetTop - 80;
 }
 const clearHash = () => { if (location.hash) history.replaceState(null, "", location.pathname); origin = null; fromList = false; };
-const show = (v) => { clearHash(); view = v; cat = stat = "전체"; if (phone()) sel = null; draw(); scrollTo(0, 0); };
+const show = (v) => { clearHash(); if (phone() || v === "find" || view === "find") sel = null; view = v; cat = stat = "전체"; mkt = ""; if (v === "find" && D && days0[0] && D.기준일.replaceAll("-", "") !== days0[0]) load(); else draw(); scrollTo(0, 0); if (v === "find" && !phone()) $("#q").focus(); };
 const pick = () => { if (location.hash) clearHash(); draw(); };
 $("#nav").onclick = (e) => { const b = e.target.closest("button"); if (b) show(b.dataset.v); };
 $("#rp").onclick = () => show("report");
 $("#strip").onclick = (e) => { const b = e.target.closest("button"); if (b) { cat = b.dataset.k; stat = "전체"; $("#items").scrollTop = 0; pick(); } };
 $("#stat").onclick = (e) => { const b = e.target.closest("button"); if (b) { stat = b.dataset.f; $("#items").scrollTop = 0; pick(); } };
 $("#mkt").onclick = (e) => { const b = e.target.closest("button"); if (b) { mkt = b.dataset.m; pick(); } };
-$("#q").oninput = (e) => { q = e.target.value.trim(); if (D) drawList(); };
+$("#q").oninput = (e) => { const v = e.target.value.trim(); if (view === "find") fq = v; else q = v; if (D) { $("#items").scrollTop = 0; drawList(); } };
 $("#fresh").onchange = (e) => { fresh = e.target.checked; pick(); };
 $("#sort").onchange = (e) => { sort = e.target.value; $("#items").scrollTop = 0; if (D) drawList(); };
-$("#items").onclick = (e) => { const c = e.target.closest("[data-c]"); if (c && !e.target.closest(".star")) go(c.dataset.c); };
+$("#items").onclick = (e) => { const c = e.target.closest("[data-c]"); if (c && !e.target.closest(".star")) go((view === "find" ? "f" : "") + c.dataset.c); };
 addEventListener("hashchange", route);
-let rz = 0; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (D && C && view !== "report") drawChart(D.종목.find((r) => r.코드 === sel)); }, 150); });
+let rz = 0; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (D && C && view !== "report" && cur()) drawChart(cur()); }, 150); });
 
 async function load(day) {
   const d = day || days0[0], e = want !== false && daysE.includes(d), r = load.n = (load.n || 0) + 1;
@@ -400,6 +476,7 @@ async function start() {
   await load();
 }
 $("#ses").onclick = (e) => { const b = e.target.closest("button"); if (!b || !D || (b.dataset.e === "1") === eve) return; want = b.dataset.e === "1"; load(D.기준일.replaceAll("-", "")); };
+$("#q").onkeydown = (e) => { if (e.key !== "Enter" || view !== "find" || !fq || !L) return; const r = inFind()[0]; if (r) go("f" + r[0]); };
 $("#date").onchange = (e) => { clearHash(); load(e.target.value); };
 let got = Date.now();
 document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - got > 18e5 && $("#date").selectedIndex < 1) { got = Date.now(); start(); } });
