@@ -103,11 +103,11 @@
     .verse { display:block; text-align:center; margin-top:14px; padding-top:12px; border-top:1px solid var(--line); color:var(--sub); break-inside:avoid; break-before:avoid; }
     * { -webkit-print-color-adjust:exact; print-color-adjust:exact; } table { font-size:11.5px; } th { font-size:11px; } th,td { padding:6px; } .tb { overflow:visible; } tr { break-inside:avoid; } .rs { font-size:10px; padding:3px 5px; }
   }
-.seg button:disabled{opacity:.45;cursor:default}#diff{margin:8px 0 0}.nowb{display:none}@media(max-width:900px){.nowb{display:flex;gap:10px;align-items:center;width:100%;padding:12px 14px;margin:12px 0 4px;border-radius:12px;background:#f3f5f9;font-size:14px}.nowb u{margin-left:auto;color:var(--blue);text-decoration:none;font-weight:600}#side{scroll-margin-top:70px}}.finding .strip,.finding #stat,.finding .opt,.finding #date,.finding #csv,.finding #diff{display:none!important}.far{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;font-size:14px;color:var(--sub)}.far:not(:empty){margin:10px 0}.bn{margin:8px 0 0}@media(max-width:900px){#ses{flex:1 0 100%}}@media(max-width:899px){.tl{white-space:nowrap;font-size:11px}}</style>
+.seg button:disabled{opacity:.45;cursor:default}#diff{margin:8px 0 0}.vf{font-size:.66em}.nowb{display:none}@media(max-width:900px){.nowb{display:flex;gap:10px;align-items:center;width:100%;padding:12px 14px;margin:12px 0 4px;border-radius:12px;background:#f3f5f9;font-size:14px}.nowb u{margin-left:auto;color:var(--blue);text-decoration:none;font-weight:600}#side{scroll-margin-top:70px}}.finding .strip,.finding #stat,.finding .opt,.finding #date,.finding #csv,.finding #diff{display:none!important}.far{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;font-size:14px;color:var(--sub)}.far:not(:empty){margin:10px 0}.bn{margin:8px 0 0}@media(max-width:900px){#ses{flex:1 0 100%}}@media(max-width:899px){.tl{white-space:nowrap;font-size:11px}}</style>
 </head>
 <body>
 <header><div class="bar">
-  <div class="logo"><img src="icon-192.png" alt="">Dream Box 7.f</div>
+  <div class="logo"><img src="icon-192.png" alt=""><span>Dream Box <span class="vf">7.f</span></span></div>
   <nav id="nav" aria-label="화면">
     <button data-v="all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m3.5 16.5 5-5.5 4 3.5 8-8.5M15.5 6h5v5"/></svg>스크리너</button>
     <button data-v="mine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>관심종목</button>
@@ -409,7 +409,7 @@ function drawReport() {
   const tb = (head, rows, none) => rows.length ? `<div class="tb"><table><tr>${head}</tr>${rows.join("")}</table></div>` : `<p class="s">${none}</p>`;
   const weak = D.지수.filter(under).map((i) => i.지수);
   const mv = D.지수.map((i) => `${i.지수} ${pct(i.등락률)}`).join(", ");
-  $("#report").innerHTML = `<article class="panel"><p class="brand"><span>Dream Box 7.f</span><span>EL Company</span></p><div class="rh"><h2>${+D.기준일.slice(5, 7)}월 ${+D.기준일.slice(8)}일 ${eve ? "저녁 8시" : "장마감"} 매수 리포트</h2><button class="act btn" id="print">PDF 저장·인쇄</button></div>
+  $("#report").innerHTML = `<article class="panel"><p class="brand"><span>Dream Box <span class="vf">7.f</span></span><span>EL Company</span></p><div class="rh"><h2>${+D.기준일.slice(5, 7)}월 ${+D.기준일.slice(8)}일 ${eve ? "저녁 8시" : "장마감"} 매수 리포트</h2><button class="act btn" id="print">PDF 저장·인쇄</button></div>
     <p class="lead">${mv ? mv + "로 마감했습니다. " : ""}${eve ? `저녁 8시 가격으로 다시 계산했습니다. ` : ""}오늘 신호가 나온 후보는 ${N.length}종목이고, 추적 중인 ${live.length}종목 가운데 상승 중 ${cnt("상승 중")}, 단기조정 ${cnt("단기조정")}, 지지 ${cnt("지지")}종목입니다.${diffText()}</p>
     <h3>1. 지수</h3>${tb(`<th>지수</th><th>종가</th><th>등락</th><th>5일</th><th>20일선</th><th>60일선</th><th>120일선</th><th>150일선</th>`,
       D.지수.map((i) => `<tr><td>${i.지수}</td><td>${won(i.종가)}</td><td>${P(i.등락률)}</td><td>${P(i["5일"])}</td>${[20, 60, 120, 150].map((k) => `<td>${P(i.이평대비[k])}</td>`).join("")}</tr>`), "이날 지수 자료를 받지 못했습니다.")}
