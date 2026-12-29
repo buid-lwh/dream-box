@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "Dream Box 7.f",
-  "short_name": "Dream Box 7.f",
+  "name": "Dream Box",
+  "short_name": "Dream Box",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
