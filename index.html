@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#071a31">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Dream Box 7.f">
@@ -14,101 +14,100 @@
 <title>Dream Box 7.f</title>
 <style>
   @font-face { font-family:"Pretendard Variable"; font-weight:45 920; font-display:swap; src:url(fonts/PretendardVariable.woff2) format("woff2"); }
-  :root { --bg:#f4f6fa; --card:#fff; --line:#dfe4ed; --text:#161c2d; --sub:#5d6880; --fill:#f3f5f9; --navy:#1a2138; --blue:#3654e0; --soft:#e4eafc; --up:#d13a40; --down:#2f6fd0; --gut:24px; }
+  :root { --line:#e0e4e9; --rule:#0b2341; --text:#111b29; --sub:#566171; --fill:#f5f6f8; --navy:#0b2341; --deep:#071a31; --up:#c8232c; --down:#1a5cb8; --gut:32px; --r:4px; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  html { background:var(--bg); -webkit-text-size-adjust:100%; }
-  body { margin:0; background:var(--bg); color:var(--text); font-family:"Pretendard Variable","Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-size:15px; line-height:1.45; letter-spacing:-.012em; font-variant-numeric:tabular-nums; word-break:keep-all; -webkit-font-smoothing:antialiased; display:flex; flex-direction:column; min-height:100vh; min-height:100dvh; }
+  html { background:#fff; -webkit-text-size-adjust:100%; }
+  body { margin:0; background:#fff; color:var(--text); font-family:"Pretendard Variable","Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-size:15px; line-height:1.5; letter-spacing:-.01em; font-variant-numeric:tabular-nums; word-break:keep-all; -webkit-font-smoothing:antialiased; display:flex; flex-direction:column; min-height:100vh; min-height:100dvh; }
   button,select,input { font:inherit; letter-spacing:inherit; color:inherit; } button { cursor:pointer; border:0; background:none; padding:0; }
-  :focus-visible { outline:3px solid #93a8f4; outline-offset:1px; } [hidden] { display:none !important; }
-  h1,h2,h3,p { margin:0; } h2,h3 { font-weight:700; line-height:1.25; letter-spacing:-.025em; }
-  .up { color:var(--up); } .dn { color:var(--down); } .s,.note { font-size:13.5px; color:var(--sub); }
-  svg { display:block; }
+  :focus-visible { outline:2px solid #1a5cb8; outline-offset:2px; } [hidden] { display:none !important; }
+  h1,h2,h3,p { margin:0; } h1,h2,h3 { font-weight:650; line-height:1.3; letter-spacing:-.025em; }
+  .up { color:var(--up); } .dn { color:var(--down); } .s,.note { font-size:13.5px; color:var(--sub); } .vf { font-size:.66em; } svg { display:block; } em,i { font-style:normal; }
+  .tick { background:var(--deep); color:#c3cedb; font-size:13.5px; padding-top:env(safe-area-inset-top); } .tick > div { max-width:1680px; margin:auto; padding:0 var(--gut); height:38px; display:flex; align-items:center; gap:28px; white-space:nowrap; } .tick b { color:#fff; font-weight:600; margin:0 7px 0 8px; } .tick .up { color:#ff8f8f; } .tick .dn { color:#8fbcff; } .tick .r { margin-left:auto; }
+  header { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:20; }
+  .bar { height:72px; padding:0 var(--gut); display:flex; align-items:center; gap:48px; max-width:1680px; margin:auto; }
+  .logo { display:flex; align-items:center; gap:11px; font-size:22px; font-weight:700; letter-spacing:-.035em; white-space:nowrap; color:var(--navy); } .logo img { width:32px; height:32px; border-radius:6px; }
+  nav { display:flex; gap:32px; height:100%; flex:1; } nav svg { display:none; } nav button { font-size:16.5px; font-weight:550; border-bottom:3px solid transparent; border-top:3px solid transparent; white-space:nowrap; } nav button:hover { border-bottom-color:#c3cbd6; } nav button.on { color:var(--navy); font-weight:700; border-bottom-color:var(--navy); }
+  .co { font-size:15px; font-weight:600; color:var(--navy); white-space:nowrap; } #fs { display:none; }
+  .hero { background:var(--navy); color:#fff; } .hero > div { max-width:1680px; margin:auto; padding:56px var(--gut) 52px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); gap:72px; align-items:center; }
+  .hero h1 { font-size:42px; line-height:1.28; font-weight:650; letter-spacing:-.035em; text-wrap:balance; } .hero .say { font-size:17px; line-height:1.7; color:#c9d3e0; margin-top:20px; max-width:34em; } .cta { display:flex; gap:10px; margin-top:32px; } .hero .btn { height:50px; padding:0 24px; font-size:16px; background:none; border-color:#6d7f97; color:#fff; } .hero .btn:hover { background:#16335a; } .hero .btn.pr { background:#fff; border-color:#fff; color:var(--navy); } .hero .btn.pr:hover { background:#e8edf3; }
+  .ix { display:grid; grid-template-columns:1fr 1fr; gap:40px; } .ix h2 { font-size:16px; font-weight:550; color:#c9d3e0; letter-spacing:0; } .ix .v { font-size:36px; font-weight:650; letter-spacing:-.035em; line-height:1.25; margin-top:2px; } .ix .c { font-size:15px; color:#c9d3e0; } .ix .c b { font-weight:650; margin-right:10px; } .hero .up { color:#ff9494; } .hero .dn { color:#94c0ff; } .ix svg { width:100%; height:auto; margin-top:16px; }
+  .key { grid-column:1/-1; display:flex; align-items:center; gap:8px; font-size:14px; color:#c9d3e0; margin-top:-26px; } .key i { width:20px; border-top:2px solid #fff; } .key .m { margin-left:12px; border-top:2px dashed #e0b34f; }
+  .figs { display:grid; grid-template-columns:repeat(6,1fr); border-top:1px solid var(--navy); border-bottom:1px solid var(--line); } .figs > * { text-align:left; padding:18px 20px 20px; border-left:1px solid var(--line); } .figs > :first-child { border-left:0; padding-left:0; } .figs button:hover b { text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:2px; } .figs span { display:block; font-size:14px; color:var(--sub); } .figs b { display:block; font-size:30px; font-weight:650; letter-spacing:-.035em; line-height:1.3; margin-top:2px; } .figs small { font-size:15px; font-weight:500; margin-left:3px; letter-spacing:0; }
+  .duo { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:56px 64px; margin-top:52px; align-items:start; } .duo > div { display:grid; grid-template-columns:minmax(0,1fr); gap:52px; min-width:0; } .sec > .ti { padding-bottom:12px; border-bottom:1px solid var(--navy); } .sec > .ti h2 { font-size:21px; } .sec .ti button { font-size:14.5px; font-weight:600; color:var(--navy); text-decoration:underline; text-underline-offset:4px; text-decoration-color:#aab5c3; min-height:32px; white-space:nowrap; } .sec .none { padding:18px 0; color:var(--sub); border-bottom:1px solid var(--line); }
+  tr[data-c] { cursor:pointer; } tr[data-c]:hover td { background:var(--fill); } td .cd { font-size:13px; font-weight:400; color:var(--sub); margin-left:7px; } td b { font-weight:650; }
 
-  header { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:20; padding-top:env(safe-area-inset-top); }
-  .bar { height:68px; padding:0 var(--gut); display:flex; align-items:center; gap:36px; max-width:1720px; margin:auto; }
-  .logo { display:flex; align-items:center; gap:11px; font-size:22px; font-weight:750; letter-spacing:-.035em; white-space:nowrap; } .logo img { width:36px; height:36px; border-radius:9px; }
-  nav { display:flex; gap:30px; height:100%; flex:1; } nav svg { display:none; }
-  nav button { font-size:17px; font-weight:600; color:var(--sub); border-bottom:4px solid transparent; border-top:4px solid transparent; } nav button:hover { color:var(--text); } nav button.on { color:var(--blue); border-bottom-color:var(--blue); }
-  .co { font-size:16px; font-weight:600; white-space:nowrap; }
+  .wrap { width:100%; max-width:1680px; margin:0 auto; padding:30px var(--gut) 48px; flex:1 0 auto; }
+  .top { display:flex; align-items:flex-end; gap:8px; margin-bottom:20px; } .top > div:first-child { flex:1; min-width:0; } .top h1 { font-size:28px; letter-spacing:-.035em; } .home .top h1 { font-size:24px; }
+  .info { display:flex; gap:4px 16px; flex-wrap:wrap; margin-top:4px; color:var(--sub); } #diff { margin:4px 0 0; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; height:42px; padding:0 18px; border-radius:var(--r); font-weight:600; white-space:nowrap; border:1px solid #c4ccd6; background:#fff; text-decoration:none; color:inherit; transition:background-color .15s; } .btn:hover { background:var(--fill); } .btn.pr { background:var(--navy); border-color:var(--navy); color:#fff; } .btn.pr:hover { background:#16335a; } .btn svg { width:18px; height:18px; } .btn:disabled { opacity:.5; cursor:default; }
+  select { appearance:none; height:42px; border:1px solid #c4ccd6; border-radius:var(--r); padding:0 36px 0 14px; font-weight:550; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23566171' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E") no-repeat right 13px center; }
+  .seg { display:flex; border:1px solid #c4ccd6; border-radius:var(--r); overflow:hidden; } .seg button { flex:1; height:40px; padding:0 15px; font-weight:550; color:var(--sub); white-space:nowrap; } .seg button + button { border-left:1px solid #c4ccd6; } .seg button:hover { background:var(--fill); } .seg button.on { background:var(--navy); color:#fff; font-weight:600; } .seg button:disabled { opacity:.45; cursor:default; }
 
-  .wrap { width:100%; max-width:1720px; margin:0 auto; padding:24px var(--gut) 28px; flex:1 0 auto; }
-  .top { display:flex; align-items:center; gap:12px; margin-bottom:18px; } .top > div:first-child { flex:1; min-width:0; }
-  h1 { font-size:28px; font-weight:750; letter-spacing:-.04em; line-height:1.2; }
-  .info { display:flex; align-items:center; gap:8px 14px; flex-wrap:wrap; margin-top:9px; color:var(--sub); }
-  .tag { display:inline-flex; align-items:center; gap:6px; min-height:28px; padding:0 10px; border-radius:7px; font-weight:600; font-size:14px; background:var(--soft); color:#2843c4; white-space:nowrap; } .tag.lo { background:#e6edf7; color:#33507d; } .tag.hi { background:#fbe9e9; color:#b02a30; }
-  .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; height:46px; padding:0 18px; border-radius:11px; font-weight:650; white-space:nowrap; border:1px solid var(--line); background:#fff; text-decoration:none; color:inherit; transition:background-color .15s; } .btn:hover { background:#f6f8fc; }
-  .btn.pr { background:var(--blue); border-color:var(--blue); color:#fff; } .btn.pr:hover { background:#2a45c6; } .btn.sm { height:42px; padding:0 15px; } .btn svg { width:19px; height:19px; }
-  select { appearance:none; height:42px; border:1px solid var(--line); border-radius:10px; padding:0 36px 0 14px; font-weight:600; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%235d6880' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E") no-repeat right 13px center; }
-  .strip { display:grid; grid-template-columns:.75fr repeat(3,1fr); background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; }
-  .strip button { display:flex; align-items:center; gap:11px; min-height:72px; padding:0 20px; text-align:left; min-width:0; } .strip button + button { border-left:1px solid var(--line); } .strip button:hover { background:#f8f9fd; }
-  .strip button.on { background:var(--navy); color:#fff; } .strip b { font-size:17px; font-weight:700; letter-spacing:-.03em; white-space:nowrap; } .strip span { margin-left:auto; color:var(--sub); white-space:nowrap; } .strip .on span { color:#fff; font-weight:600; }
-  .strip i { flex:none; width:42px; height:42px; border-radius:50%; display:grid; place-items:center; background:var(--c); color:var(--k); } .strip i svg { width:23px; height:23px; }
-  .k { flex:none; font-style:normal; font-size:13px; font-weight:700; line-height:1; padding:5px 8px; border-radius:6px; background:var(--c); color:var(--k); }
-  .k1,.strip .k1 { --c:#e9edfd; --k:#3049c9; } .k2 { --c:#fdf0e6; --k:#a3500f; } .k3 { --c:#e3f4ee; --k:#14714f; }
-
-  .row { display:flex; align-items:center; gap:6px; margin:14px 0; } .row .sp { flex:1; }
-  .fl { height:42px; padding:0 14px; border-radius:10px; font-weight:600; color:var(--sub); white-space:nowrap; } .fl b { font-weight:700; margin-left:5px; color:#38435c; } .fl:hover { background:#e9edf5; } .fl.on,.fl.on b { background:#dfe7fb; color:#2843c4; }
-  #stat { display:flex; gap:4px; min-width:0; } .row select,.row .btn { flex:none; } .row > .btn { margin-left:4px; }
-  .board { display:grid; grid-template-columns:minmax(290px,.82fr) minmax(0,2.05fr) minmax(290px,.82fr); background:#fff; border:1px solid var(--line); border-radius:14px; height:max(720px,calc(100vh - 336px)); overflow:hidden; }
+  .rep .top { max-width:1040px; margin-left:auto; margin-right:auto; margin-bottom:32px; }
+  .strip { display:flex; gap:32px; border-bottom:1px solid var(--line); } .strip button { min-height:48px; font-size:17px; font-weight:550; color:var(--sub); border-bottom:3px solid transparent; margin-bottom:-1px; white-space:nowrap; } .strip button b { font-weight:inherit; } .strip span { margin-left:7px; font-size:15px; } .strip button:hover { color:var(--text); } .strip button.on { color:var(--navy); font-weight:700; border-bottom-color:var(--navy); }
+  .row { display:flex; align-items:center; gap:8px; margin:12px 0; } .row .sp { flex:1; } #stat { display:flex; gap:2px; min-width:0; margin-left:-12px; } .fl { height:38px; padding:0 12px; border-radius:var(--r); font-weight:500; color:var(--sub); white-space:nowrap; } .fl b { font-weight:600; margin-left:5px; } .fl:hover { background:var(--fill); } .fl.on { background:#e8ecf2; color:var(--navy); font-weight:650; }
+  .board { display:grid; grid-template-columns:minmax(300px,.82fr) minmax(0,2.1fr) minmax(290px,.8fr); border-top:1px solid var(--navy); border-bottom:1px solid var(--line); height:max(740px,calc(100vh - 270px)); overflow:hidden; }
   .board > * { min-width:0; min-height:0; } .board > * + * { border-left:1px solid var(--line); }
-  .lh { padding:20px 20px 12px; } .ti { display:flex; align-items:baseline; justify-content:space-between; gap:8px; } .ti h2 { font-size:19px; }
-  #list { display:flex; flex-direction:column; } .find { position:relative; margin:14px 0 10px; } .find svg { position:absolute; left:14px; top:12px; width:20px; color:var(--sub); } #q { width:100%; height:44px; border:1px solid var(--line); border-radius:10px; padding:0 12px 0 43px; background:#fff; } #q::placeholder { color:#75809a; }
-  .seg { display:flex; background:#edf0f6; border-radius:10px; padding:4px; } .seg button { flex:1; height:34px; padding:0 13px; border-radius:7px; font-weight:600; color:var(--sub); white-space:nowrap; } .seg button.on { background:#fff; color:var(--text); box-shadow:0 1px 3px rgba(22,28,45,.14); }
-  .opt { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; color:var(--sub); font-size:14px; } .opt label { display:flex; align-items:center; gap:8px; min-height:36px; cursor:pointer; } .opt input { width:18px; height:18px; margin:0; accent-color:var(--blue); } .opt select { border:0; height:36px; padding:0 24px 0 4px; background-position:right 4px center; font-size:14px; }
+  .ti { display:flex; align-items:baseline; justify-content:space-between; gap:8px; } .ti h2 { font-size:19px; }
+  #list { display:flex; flex-direction:column; } .lh { padding:18px 16px 10px 0; } .find { position:relative; margin:12px 0 8px; } .find svg { position:absolute; left:13px; top:12px; width:19px; color:var(--sub); } #q { width:100%; height:44px; border:1px solid #c4ccd6; border-radius:var(--r); padding:0 12px 0 41px; background:#fff; } #q::placeholder { color:#6b7686; } #mkt button { height:36px; }
+  .opt { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:6px; color:var(--sub); font-size:14px; } .opt label { display:flex; align-items:center; gap:8px; min-height:36px; cursor:pointer; } .opt input { width:17px; height:17px; margin:0; accent-color:var(--navy); } .opt select { border:0; height:36px; padding:0 22px 0 4px; background-position:right 4px center; font-size:14px; }
   #items { overflow:auto; flex:1; min-height:0; border-top:1px solid var(--line); scrollbar-width:thin; }
-  .item { display:grid; grid-template-columns:36px minmax(0,1fr) auto; align-items:center; border-bottom:1px solid var(--line); padding:0 14px 0 8px; position:relative; min-height:74px; cursor:pointer; } .item:hover { background:#f8f9fd; } .item.sel { background:#edf1fd; } .item.sel::before { content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--blue); }
-  .star { width:36px; height:44px; display:grid; place-items:center; color:#a9b3c7; } .star svg { width:21px; } .star.on { color:#e5a100; } .star.on svg { fill:currentColor; }
-  .open { display:contents; text-align:left; } .nm { font-size:16px; font-weight:700; letter-spacing:-.025em; display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .l2 { display:flex; align-items:center; gap:7px; margin-top:4px; font-size:13.5px; color:var(--sub); white-space:nowrap; } .l2 .k { font-size:12px; padding:4px 7px; } .rt { text-align:right; font-size:13.5px; color:var(--sub); white-space:nowrap; } .rt > * { display:block; } .rt > * + * { margin-top:5px; }
-  .st { font-weight:650; color:var(--c,#4c566c); white-space:nowrap; } .st.u { --c:#c0333a; } .st.h { --c:#14714f; } .st.w { --c:#8a5a00; } .st.e { --c:#5d6880; }
-  .rs { font-style:normal; font-size:12px; font-weight:650; line-height:1; padding:5px 7px; border-radius:6px; background:#eceff5; color:#434d63; white-space:nowrap; }
+  .item { display:grid; grid-template-columns:34px minmax(0,1fr) auto; column-gap:4px; align-items:center; border-bottom:1px solid var(--line); padding:0 16px 0 0; min-height:68px; cursor:pointer; } .item:hover { background:var(--fill); } .item.sel { background:#e8ecf2; }
+  .star { width:34px; height:44px; display:grid; place-items:center; color:#a3adba; } .star svg { width:19px; } .star.on { color:#c08a00; } .star.on svg { fill:currentColor; }
+  .open { display:contents; text-align:left; } .nm { font-size:16px; font-weight:650; letter-spacing:-.02em; display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .l2 { display:block; margin-top:2px; font-size:13.5px; color:var(--sub); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .rt { text-align:right; white-space:nowrap; font-size:14px; } .rt > * { display:block; } .rt b { font-size:16px; font-weight:600; letter-spacing:-.02em; } .rt .st { font-size:14px; }
+  .st { font-weight:600; color:var(--c,#3c4757); white-space:nowrap; } .st.u { --c:#c8232c; } .st.h { --c:#0f6a49; } .st.w { --c:#8a5600; } .st.e { --c:#566171; } .st.n { --c:var(--navy); } .rs { font-weight:600; color:#8a5600; white-space:nowrap; } .yes { color:#0f6a49; }
 
-  #mid { overflow:auto; padding:20px 24px 24px; scrollbar-width:thin; } .hd { display:flex; justify-content:space-between; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--line); } .hd h2 { font-size:25px; display:flex; align-items:center; gap:4px; } .hd h2 .star { width:40px; height:34px; } .hd h2 .star svg { width:24px; } .hd .pr2 { text-align:right; white-space:nowrap; } .hd .pr2 b { font-size:25px; font-weight:750; letter-spacing:-.035em; line-height:1.25; } .hd .pr2 .s { display:block; } .hd .pr2 b small { font-size:16px; margin-left:6px; letter-spacing:-.02em; }
-  .tl { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:12px 0 4px; } .tl > span { font-weight:650; font-size:14.5px; color:#6340b8; } .tl .low { color:var(--sub); font-weight:500; margin-left:12px; } .tl .seg button { height:32px; }
-  .lg { display:flex; flex-wrap:wrap; gap:0 4px; margin:0 -7px 4px; } .lg button { display:flex; align-items:center; gap:7px; height:32px; padding:0 7px; font-size:14px; font-weight:600; border-radius:7px; } .lg button:hover { background:var(--fill); } .lg i { width:18px; height:5px; border-radius:3px; background:var(--c); } .lg button.off { color:#75809a; font-weight:500; } .lg .off i { height:0; border-radius:0; background:none; border-top:2px dashed #a9b3c7; }
-  #cv { position:relative; } #cv svg { width:100%; height:auto; touch-action:pan-y; } .tip { position:absolute; top:0; left:0; pointer-events:none; background:rgba(26,33,56,.93); color:#fff; font-size:12.5px; line-height:1.55; padding:7px 11px; border-radius:8px; white-space:nowrap; }
-  .ft { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; background:var(--fill); border-radius:8px; padding:9px 14px; font-size:13.5px; color:var(--sub); margin-top:8px; }
-  .sub { font-size:17px; margin:24px 0 10px; } .cells { display:grid; grid-template-columns:repeat(auto-fit,minmax(142px,1fr)); gap:8px; } .cells div { background:var(--fill); border-radius:10px; padding:10px 13px; font-weight:650; font-size:16px; letter-spacing:-.02em; } .cells b { display:flex; align-items:center; gap:6px; font-weight:500; font-size:13px; color:var(--sub); letter-spacing:0; } .cells b i { width:12px; height:5px; border-radius:3px; } .cells small { font-size:13px; font-weight:500; color:var(--sub); margin-left:5px; }
-  .links { display:flex; gap:8px; margin-top:16px; }
+  #mid { overflow:auto; padding:18px 24px 24px; scrollbar-width:thin; } .hd { display:flex; justify-content:space-between; gap:12px; padding-bottom:14px; } .hd h2 { font-size:25px; display:flex; align-items:center; gap:4px; } .hd h2 .star { width:40px; height:34px; } .hd h2 .star svg { width:22px; } .hd .pr2 { text-align:right; white-space:nowrap; } .hd .pr2 b { font-size:28px; font-weight:650; letter-spacing:-.035em; line-height:1.2; } .hd .pr2 .s { display:block; } .hd .pr2 b small { font-size:17px; font-weight:600; margin-left:8px; letter-spacing:-.02em; }
+  .tl { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 6px; padding-top:12px; border-top:1px solid var(--line); } .tl > span { font-weight:600; font-size:14px; color:var(--navy); } .tl .low { color:var(--sub); font-weight:500; margin-left:12px; } .tl .seg button { height:32px; padding:0 13px; font-size:14px; }
+  .lg { display:flex; flex-wrap:wrap; gap:0 4px; margin:0 -7px 4px; } .lg button { display:flex; align-items:center; gap:7px; height:32px; padding:0 7px; font-size:14px; font-weight:550; border-radius:var(--r); } .lg button:hover { background:var(--fill); } .lg i { width:16px; height:4px; background:var(--c); } .lg button.off { color:#6b7686; font-weight:450; } .lg .off i { height:0; background:none; border-top:2px dashed #a3adba; }
+  #cv { position:relative; } #cv svg { width:100%; height:auto; touch-action:pan-y; } .tip { position:absolute; top:0; left:0; pointer-events:none; background:var(--deep); color:#fff; font-size:13px; line-height:1.55; padding:8px 12px; border-radius:var(--r); white-space:nowrap; }
+  .far { display:flex; align-items:center; flex-wrap:wrap; gap:6px 12px; font-size:14px; color:var(--sub); } .far:not(:empty) { margin:10px 0; } .ft { display:flex; justify-content:space-between; gap:4px 10px; flex-wrap:wrap; font-size:13.5px; color:var(--sub); margin-top:8px; }
+  .sub { font-size:17px; margin:30px 0 0; padding-bottom:9px; border-bottom:1px solid var(--navy); } .cells { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); column-gap:28px; } .cells div { display:flex; align-items:baseline; gap:6px; padding:10px 0; border-bottom:1px solid var(--line); font-weight:600; } .cells b { display:flex; align-items:center; gap:7px; font-weight:450; font-size:14px; color:var(--sub); margin-right:auto; } .cells b i { width:12px; height:4px; } .cells small { font-size:13px; font-weight:450; color:var(--sub); min-width:62px; text-align:right; } .links { display:flex; gap:8px; margin-top:22px; }
 
-  #side { overflow:auto; padding:20px 20px 24px; scrollbar-width:thin; } .box { background:var(--fill); border-radius:10px; padding:13px 15px; margin-top:14px; line-height:1.6; color:#333d53; } .box p + p { margin-top:3px; } .box.rest { background:#e9eef8; }
-  dl { margin:0; display:grid; grid-template-columns:1fr auto; gap:7px 10px; } dt { color:#434d63; } dd { margin:0; font-weight:700; text-align:right; }
-  .ev { list-style:none; margin:8px 0 0; padding:0; } .ev li { display:grid; grid-template-columns:52px minmax(0,1fr) auto; gap:2px 6px; padding:12px 8px; margin:0 -8px; border-bottom:1px solid var(--line); } .ev li:last-child { border:0; } .ev .d { color:var(--sub); font-size:14px; padding-top:1px; } .ev b { font-weight:700; } .ev .sg { color:#6340b8; } .ev .p { font-weight:700; } .ev small { grid-column:2/-1; font-size:13.5px; color:var(--sub); } .ev li.new { background:#f3f0fc; border-radius:8px; border-color:transparent; }
-  .more { width:100%; margin-top:10px; }
-  .empty { text-align:center; color:var(--sub); padding:56px 20px; }
+  #side { overflow:auto; padding:18px 0 24px 22px; scrollbar-width:thin; } #side > .ti { padding-bottom:4px; } .box { padding:14px 0; border-bottom:1px solid var(--line); line-height:1.6; } .box p + p { margin-top:4px; } .box p { color:#2c3746; } .box p b { color:var(--text); font-weight:650; font-size:16px; } .box.rest { border-bottom:0; background:#f8f3e8; padding:12px 16px; margin:14px 0 4px; border-radius:var(--r); } .bn { margin:10px 0 4px; line-height:1.55; }
+  dl { margin:0; display:grid; grid-template-columns:1fr auto; gap:8px 10px; } dt { color:var(--sub); } dd { margin:0; font-weight:600; text-align:right; } .box p + dl,.box dl + p { margin-top:8px; }
+  .ev { list-style:none; margin:6px 0 0; padding:0; } .ev li { display:grid; grid-template-columns:52px minmax(0,1fr) auto; gap:1px 6px; padding:11px 0; border-bottom:1px solid var(--line); } .ev li:last-child { border:0; } .ev .d { color:var(--sub); font-size:14px; } .ev b { font-weight:600; } .ev .sg { color:var(--navy); font-weight:700; } .ev .p { font-weight:600; } .ev small { grid-column:2/-1; font-size:13.5px; color:var(--sub); } .more { width:100%; margin-top:12px; } #side a.more { display:flex; }
+  .empty { text-align:center; color:var(--sub); padding:56px 20px; } .back,.nowb { display:none; }
 
-  dialog { border:0; border-radius:16px; padding:0; width:min(760px,calc(100vw - 32px)); max-height:calc(100dvh - 48px); color:inherit; box-shadow:0 24px 80px rgba(22,28,45,.3); } dialog::backdrop { background:rgba(22,28,45,.45); } .dg { padding:24px 26px 26px; } .dg .ti { align-items:center; } .x { width:44px; height:44px; margin:-8px -12px -8px 0; font-size:26px; line-height:1; color:var(--sub); }
-  .tb { overflow-x:auto; } table { border-collapse:collapse; width:100%; font-size:14.5px; } th { font-weight:550; color:var(--sub); font-size:13px; } th,td { text-align:right; padding:10px 9px; border-bottom:1px solid var(--line); white-space:nowrap; } tr:last-child td { border-bottom:0; } th:first-child,td:first-child { text-align:left; padding-left:0; } th:last-child,td:last-child { padding-right:0; } td.l,th.l { text-align:left; }
+  dialog { border:0; border-radius:var(--r); padding:0; width:min(820px,calc(100vw - 32px)); max-height:calc(100dvh - 48px); color:inherit; box-shadow:0 20px 60px rgba(7,26,49,.3); } dialog::backdrop { background:rgba(7,26,49,.55); } .dg { padding:26px 30px 30px; } .dg .ti { align-items:center; } .dg .ti h2 { font-size:22px; } .x { width:44px; height:44px; margin:-8px -12px -8px 0; font-size:26px; line-height:1; color:var(--sub); }
+  .tb { overflow-x:auto; } table { border-collapse:collapse; width:100%; } th { font-weight:500; color:var(--sub); font-size:13.5px; } th,td { text-align:right; padding:11px 10px; border-bottom:1px solid var(--line); white-space:nowrap; } th:first-child,td:first-child { text-align:left; padding-left:0; } th:last-child,td:last-child { padding-right:0; } td.l,th.l { text-align:left; } td.wr { white-space:normal; }
 
-  #report { max-width:1000px; margin:auto; } #report .panel { background:#fff; border:1px solid var(--line); border-radius:14px; padding:40px 48px; } .brand { display:flex; justify-content:space-between; font-weight:600; color:var(--sub); margin-bottom:24px; } .rh { display:flex; gap:10px; align-items:center; flex-wrap:wrap; } .rh h2 { flex:1; font-size:32px; white-space:nowrap; } .lead { font-size:17.5px; font-weight:500; line-height:1.6; margin-top:14px; } #report h3 { font-size:18px; margin:32px 0 8px; } #report .tb + p { margin-top:12px; } #report .note { margin-top:18px !important; line-height:1.6; } a.go { color:inherit; font-weight:650; text-decoration:none; } a.go:hover { text-decoration:underline; } .verse { display:none; }
-  footer { text-align:center; font-size:13.5px; color:var(--sub); border-top:1px solid var(--line); margin:0 var(--gut); padding:18px 0 22px; }
-  .back { display:none; }
+  #report { max-width:1040px; margin:auto; } .brand { display:flex; justify-content:space-between; font-weight:650; color:var(--navy); padding-bottom:12px; border-bottom:3px solid var(--navy); margin-bottom:34px; } .rh { display:flex; gap:10px; align-items:center; flex-wrap:wrap; } .rh h2 { flex:1; font-size:34px; letter-spacing:-.04em; white-space:nowrap; } .lead { font-size:18px; line-height:1.7; margin-top:16px; color:#2c3746; } #report h3 { font-size:19px; margin:42px 0 0; padding-bottom:10px; border-bottom:1px solid var(--navy); } #report .tb + p,#report h3 + p { margin-top:14px; } #report .note { margin-top:26px !important; line-height:1.65; } a.go { color:inherit; font-weight:650; text-decoration:none; } a.go:hover { text-decoration:underline; } .verse { display:none; }
 
-  @media (max-width:1240px) and (min-width:901px) { .board { grid-template-columns:290px minmax(0,1fr); height:auto; overflow:visible; } #list { height:0; min-height:100%; } #side { grid-column:1/-1; border-left:0 !important; border-top:1px solid var(--line); } #mid { overflow:visible; } .strip button { padding:0 13px; } .strip i { display:none; } }
+  footer { background:var(--fill); border-top:1px solid var(--line); font-size:14px; line-height:1.65; color:var(--sub); } footer > div { max-width:1680px; margin:auto; padding:36px var(--gut) 0; display:grid; grid-template-columns:1.1fr 1fr 1fr 2fr; gap:28px 48px; } footer b { display:block; color:var(--text); font-weight:650; margin-bottom:6px; } footer .logo { font-size:19px; } footer .vs { max-width:1680px; margin:30px auto 0; padding:18px var(--gut) 24px; } footer .vs::before { content:""; display:block; border-top:1px solid var(--line); margin-bottom:18px; }
+  .plain .strip,.plain #sort,.plain #csv { display:none; } .plain .row { margin-top:0; } .plain #date,.plain #diff { display:none; } .finding #stat,.finding .opt,.finding .row { display:none; }
+
+  @media (max-width:1400px) and (min-width:901px) { :root { --gut:24px; } .bar { gap:32px; } nav { gap:22px; } nav button { font-size:16px; } .hero > div { gap:48px; padding-top:44px; padding-bottom:40px; } .hero h1 { font-size:34px; } .ix { gap:28px; } .ix .v { font-size:30px; } .duo { gap:48px 40px; } footer > div { grid-template-columns:1fr 1fr 2fr; } footer > div > :first-child { display:none; } }
+  @media (max-width:1240px) and (min-width:901px) { .board { grid-template-columns:300px minmax(0,1fr); height:auto; overflow:visible; } #list { height:0; min-height:100%; } #side { grid-column:1/-1; border-left:0 !important; border-top:1px solid var(--navy); padding-left:0; } #mid { overflow:visible; padding-right:0; } .duo { grid-template-columns:minmax(0,1fr); } .bar { gap:22px; } nav { gap:17px; } nav button { font-size:15px; } .logo { font-size:19px; } .logo img { display:none; } .co { font-size:14px; } }
   @media (max-width:900px) {
-    :root { --gut:16px; } .bar { height:52px; } .logo { font-size:18px; flex:1; gap:9px; } .logo img { width:28px; height:28px; border-radius:7px; } .co { font-size:14px; }
-    nav { position:fixed; left:0; right:0; bottom:0; z-index:20; height:auto; gap:0; background:#fff; border-top:1px solid var(--line); padding:5px 8px calc(env(safe-area-inset-bottom) + 5px); } nav button,nav button.on { flex:1; height:50px; border:0; font-size:12px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; } nav svg { display:block; width:24px; height:24px; pointer-events:none; }
-    body { padding-bottom:calc(env(safe-area-inset-bottom) + 61px); } .wrap { padding-top:18px; }
-    .top { flex-wrap:wrap; margin-bottom:14px; } .top > div:first-child { flex:1 0 100%; } h1 { font-size:24px; } .top .btn { flex:1; height:44px; }
-    .strip { grid-template-columns:1fr 1fr; } .strip button { min-height:56px; padding:0 14px; gap:8px; } .strip button:nth-child(odd) { border-left:0; } .strip button:nth-child(n+3) { border-top:1px solid var(--line); } .strip i { display:none; } .strip b { font-size:15.5px; } .strip .k { display:none; }
-    .row { flex-wrap:wrap; margin:10px 0; } #stat { flex:1 0 100%; overflow-x:auto; margin:0 calc(var(--gut) * -1); padding:0 var(--gut); scrollbar-width:none; } #stat::-webkit-scrollbar { display:none; } .fl { flex:none; } .row .sp { display:none; } .row select { flex:1; } 
-    .board { display:block; height:auto; border-radius:14px; } .board > * + * { border-left:0; } #mid,#side { display:none; } #items { overflow:visible; }
-    body.open .top,body.open .strip,body.open .row,body.open #list { display:none; } body.open #mid,body.open #side { display:block; overflow:visible; } body.open .back { display:inline-flex; align-items:center; gap:7px; height:44px; font-weight:650; margin-top:-10px; } #mid { padding:16px 16px 20px; } #side { padding:20px 16px; border-top:1px solid var(--line); }
-    .hd h2 { font-size:21px; } .hd .pr2 b { font-size:21px; } .hd .pr2 b small { display:block; margin:0; font-size:14px; } #q { font-size:16px; }
-    #report .panel { padding:22px 16px; } .rh h2 { flex:1 0 100%; font-size:26px; } .lead { font-size:16px; } .dg { padding:20px 18px; } .opt select,.seg button,.lg button { min-height:40px; }
+    :root { --gut:18px; } .tick > div { height:34px; gap:16px; font-size:13px; } .tick .r { display:none; } .bar { height:54px; gap:0; } .logo { font-size:18px; flex:1; gap:9px; } .logo img { width:26px; height:26px; } .co { font-size:14px; } #fs { display:grid; place-items:center; width:44px; height:44px; margin:0 -10px 0 6px; color:var(--navy); } #fs svg { width:22px; }
+    nav { position:fixed; left:0; right:0; bottom:0; z-index:20; height:auto; gap:0; background:#fff; border-top:1px solid var(--line); padding:4px 4px calc(env(safe-area-inset-bottom) + 4px); } nav button,nav button.on { flex:1; min-width:0; height:50px; border:0; font-size:12px; letter-spacing:-.03em; color:var(--sub); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; } nav button.on { color:var(--navy); } nav button[data-v=find] { display:none; } nav svg { display:block; width:23px; height:23px; pointer-events:none; }
+    body { padding-bottom:calc(env(safe-area-inset-bottom) + 59px); } .wrap { padding-top:24px; padding-bottom:32px; }
+    .hero > div { grid-template-columns:minmax(0,1fr); padding:34px var(--gut) 30px; gap:34px; } .hero h1 { font-size:29px; } .hero .say { font-size:16px; margin-top:14px; } .cta { margin-top:24px; } .hero .btn { flex:1; padding:0; } .ix { gap:22px; } .ix .v { font-size:25px; } .ix .c { font-size:14px; } .ix .c b { display:block; }
+    .figs { grid-template-columns:1fr 1fr; } .figs > * { padding:13px 0 14px 16px; } .figs > :nth-child(odd) { border-left:0; padding-left:0; } .figs > :nth-child(n+3) { border-top:1px solid var(--line); } .figs b { font-size:25px; } .duo { grid-template-columns:minmax(0,1fr); gap:40px; margin-top:40px; } .duo > div { gap:40px; }
+    .top { flex-wrap:wrap; margin-bottom:16px; } .top > div:first-child { flex:1 0 100%; margin-bottom:8px; } .top h1 { font-size:25px; } .home .top h1 { font-size:22px; } .top > .seg,.top > select { flex:1; }
+    .strip { overflow-x:auto; gap:22px; margin:0 calc(var(--gut) * -1); padding:0 var(--gut); scrollbar-width:none; } .strip button { font-size:16px; margin-bottom:0; } #stat { overflow-x:auto; margin:0 calc(var(--gut) * -1); padding:0 calc(var(--gut) - 12px); scrollbar-width:none; } .strip::-webkit-scrollbar,#stat::-webkit-scrollbar { display:none; } .fl { flex:none; height:42px; } .row { display:block; margin:8px 0; } .row .sp,#csv { display:none; }
+    .board { display:block; height:auto; overflow:visible; } .board > * + * { border-left:0; } #mid,#side { display:none; } #items { overflow:visible; } .lh { padding-right:0; } .item { padding-right:0; }
+    body.open .top,body.open .strip,body.open .row,body.open #list { display:none; } body.open .board { border-top:0; } body.open .wrap { padding-top:8px; } body.open #mid,body.open #side { display:block; overflow:visible; } body.open .back { display:inline-flex; align-items:center; gap:7px; height:44px; font-weight:600; } #mid { padding:0 0 24px; } #side { padding:20px 0 12px; border-top:1px solid var(--navy); scroll-margin-top:60px; }
+    .hd h2 { font-size:22px; } .hd .pr2 b { font-size:23px; } .hd .pr2 b small { display:block; margin:0; font-size:15px; } #q { font-size:16px; } .tl > span { font-size:13px; white-space:nowrap; letter-spacing:-.03em; } .tl .low { margin-left:7px; } .tl .seg button { padding:0 11px; } .cells { grid-template-columns:minmax(0,1fr); }
+    .nowb { display:flex; gap:10px; align-items:center; width:100%; padding:13px 0; border-top:1px solid var(--line); font-size:14.5px; } .nowb u { margin-left:auto; color:var(--navy); text-underline-offset:4px; font-weight:600; }
+    .brand { margin-bottom:24px; } .rh h2 { flex:1 0 100%; font-size:27px; } .lead { font-size:16px; } .dg { padding:20px 18px; } .opt select,.seg button,.lg button { min-height:40px; } footer > div { grid-template-columns:minmax(0,1fr); padding-top:28px; gap:20px; } td .cd,.am { display:none; } .home td,.home th { padding-left:6px; padding-right:6px; }
   }
   @media print {
-    @page { size:A4; margin:14mm; } header,footer,.act,.top,dialog { display:none !important; } html,body { background:#fff; } body { display:block; padding:0; } .wrap { padding:0; max-width:none; }
-    #report { max-width:none; } #report .panel { border:0; border-radius:0; padding:0; } .brand { margin-bottom:14px; font-size:13px; } .rh h2 { font-size:28px; } #report .lead { font-size:14.5px; margin-top:8px; } #report h3 { font-size:15px; margin:20px 0 4px; break-after:avoid; } #report p { font-size:12.5px; } #report .note { font-size:11.5px; margin-top:10px; break-after:avoid; }
-    .verse { display:block; text-align:center; margin-top:14px; padding-top:12px; border-top:1px solid var(--line); color:var(--sub); break-inside:avoid; break-before:avoid; }
-    * { -webkit-print-color-adjust:exact; print-color-adjust:exact; } table { font-size:11.5px; } th { font-size:11px; } th,td { padding:6px; } .tb { overflow:visible; } tr { break-inside:avoid; } .rs { font-size:10px; padding:3px 5px; }
+    @page { size:A4; margin:14mm; } header,footer,.tick,.act,.top,dialog { display:none !important; } body { display:block; padding:0; } .wrap { padding:0; max-width:none; } #report { max-width:none; }
+    .brand { margin-bottom:16px; font-size:13px; padding-bottom:7px; } .rh h2 { font-size:27px; } #report .lead { font-size:14px; margin-top:8px; } #report h3 { font-size:15px; margin:20px 0 0; padding-bottom:5px; break-after:avoid; } #report p { font-size:12.5px; } #report .note { font-size:11.5px; margin-top:10px !important; break-after:avoid; }
+    .verse { display:block; text-align:center; margin-top:14px; padding-top:12px; border-top:1px solid var(--line); color:var(--sub); break-inside:avoid; break-before:avoid; } * { -webkit-print-color-adjust:exact; print-color-adjust:exact; } table { font-size:11.5px; line-height:1.35; } th { font-size:11px; } th,td { padding:4px 6px; } .tb { overflow:visible; } tr { break-inside:avoid; }
   }
-.seg button:disabled{opacity:.45;cursor:default}#diff{margin:8px 0 0}.vf{font-size:.66em}.nowb{display:none}@media(max-width:900px){.nowb{display:flex;gap:10px;align-items:center;width:100%;padding:12px 14px;margin:12px 0 4px;border-radius:12px;background:#f3f5f9;font-size:14px}.nowb u{margin-left:auto;color:var(--blue);text-decoration:none;font-weight:600}#side{scroll-margin-top:70px}}.st.n{--c:#6340b8}.yes{color:#14714f}#side a.more{display:flex}.rounding .strip,.rounding #sort,.rounding #date,.rounding #csv,.rounding #diff{display:none!important}.finding .strip,.finding #stat,.finding .opt,.finding #date,.finding #csv,.finding #diff{display:none!important}.far{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;font-size:14px;color:var(--sub)}.far:not(:empty){margin:10px 0}.bn{margin:8px 0 0}@media(max-width:900px){#ses{flex:1 0 100%}}@media(max-width:899px){.tl{white-space:nowrap;font-size:11px}}</style>
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; scroll-behavior:auto !important; } }
+</style>
 </head>
 <body>
+<div class="tick"><div id="tick"><span>Dream Box</span></div></div>
 <header><div class="bar">
-  <div class="logo"><img src="icon-192.png" alt=""><span>Dream Box <span class="vf">7.f</span></span></div>
+  <button class="logo" id="logo" aria-label="Dream Box 7.f 첫 화면"><img src="icon-192.png" alt=""><span>Dream Box <span class="vf">7.f</span></span></button>
   <nav id="nav" aria-label="화면">
+    <button data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z"/></svg>시장 요약</button>
     <button data-v="all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m3.5 16.5 5-5.5 4 3.5 8-8.5M15.5 6h5v5"/></svg>스크리너</button>
     <button data-v="mine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>관심종목</button>
     <button data-v="round"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 18C6 7 13 4.5 16 9.500c1.2 2.2 2.5 3 4.5 3M3.5 20.500h17"/></svg>5일 이평선</button>
@@ -116,16 +115,16 @@
     <button data-v="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3.5h8.5l4 4v13H6zM9 11h6.500M9 14h6.500M9 17h4"/></svg>리포트</button>
     <button data-v="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>종목 찾기</button>
   </nav>
-  <span class="co">EL Company</span>
+  <span class="co">EL Company</span><button id="fs" aria-label="종목 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
 </div></header>
+<section class="hero" id="hero" hidden></section>
 <div class="wrap">
-  <div class="top"><div><h1 id="title">매수 후보와 추적</h1><div class="info" id="info">불러오는 중…</div><p class="s" id="diff" hidden></p></div>
-    <button class="btn" id="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg>지수·주도섹터</button>
-    <button class="btn pr" id="rp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3.5h8.5l4 4v13H6zM9 12h6.500M9 16h6.5"/></svg>오늘 리포트</button></div>
+  <div class="top"><div><h1 id="title"></h1><div class="info" id="info">불러오는 중…</div><p class="s" id="diff" hidden></p></div>
+    <div class="seg" id="ses" role="group" aria-label="가격 기준"><button data-e="0">장마감</button><button data-e="1">저녁 8시</button></div><select id="date" aria-label="결과 날짜"></select></div>
+  <section id="home" hidden></section>
   <main id="screen">
     <div class="strip" id="strip"></div>
-    <div class="row"><div id="stat"></div><span class="sp"></span><div class="seg" id="ses" role="group" aria-label="가격 기준"><button data-e="0">장마감</button><button data-e="1">저녁 8시</button></div><select id="date" aria-label="결과 날짜"></select>
-      <button class="btn sm" id="csv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v11m-4.5-4.200L12 15.300l4.5-4.500M4 16v4h16v-4"/></svg>CSV</button></div>
+    <div class="row"><div id="stat"></div><span class="sp"></span><button class="btn" id="csv">CSV 내려받기</button></div>
     <div class="board">
       <section id="list"><div class="lh"><div class="ti"><h2>종목 목록</h2><span class="s" id="cnt"></span></div>
         <div class="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="q" type="search" placeholder="종목명 또는 코드 검색" aria-label="종목 검색"></div>
@@ -139,21 +138,28 @@
   <section id="report" hidden></section>
 </div>
 <dialog id="dlg"></dialog>
-<footer lang="en">You do not realize now what I am doing, but later you will understand. (John 13:7)</footer>
+<footer><div>
+  <div><p class="logo"><span>Dream Box <span class="vf">7.f</span></span></p><p>EL Company</p></div>
+  <div><b>자료 출처</b><p id="src">종목 시세 네이버 증권</p></div>
+  <div><b>가격 기준</b><p>장마감: 정규장 15:30 종가<br>저녁 8시: 애프터마켓 마지막 가격</p></div>
+  <div><b>투자 유의 사항</b><p>후보와 신호는 살펴볼 종목을 고르기 위한 참고 자료이며 매매 권유가 아닙니다. 과거 시험에서 후보를 다음 날 사서 추적이 끝날 때까지 보유하면 10건 중 7건꼴로 손실이었습니다. 투자 판단과 책임은 투자자 본인에게 있습니다.</p></div>
+</div><p class="vs" lang="en">You do not realize now what I am doing, but later you will understand. (John 13:7)</p></footer>
 <script>
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
 const won = (v) => v == null ? "-" : Number(v).toLocaleString("ko-KR");
 const pct = (v) => v == null ? "-" : (v > 0 ? "+" : "") + v + "%";
+const ixn = (v) => v == null ? "-" : v.toLocaleString("ko-KR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const P = (v) => `<span class="${v > 0 ? "up" : v < 0 ? "dn" : ""}">${pct(v)}</span>`;
 const md = (d) => d ? `${d.slice(5, 7)}.${d.slice(8, 10)}` : "-";
 const full = (s) => "20" + s.replace(/(..)(..)(..)/, "$1-$2-$3");
 const load0 = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-const getJSON = async (u) => { const r = await fetch(u + "?t=" + Date.now(), { cache: "no-store" }); if (!r.ok) throw new Error(r.status); return r.json(); };
+let FIX = null;
+const getJSON = async (u) => { const r = await fetch(u + "?t=" + Date.now(), { cache: "no-store" }); if (!r.ok) throw new Error(r.status); return FIX ? JSON.parse(await r.text(), FIX) : r.json(); };
 const phone = () => innerWidth <= 900;
 
-let eve = false, want = null, days0 = [], daysE = [], D = null, C = null, view = "all", cat = "전체", stat = "전체", mkt = "", q = "", sort = "sig", fresh = false, sel = null, days = false, span = innerWidth <= 900 ? 0 : 1;
+let eve = false, want = null, days0 = [], daysE = [], D = null, C = null, view = "home", cat = "전체", stat = "전체", mkt = "", q = "", sort = "sig", fresh = false, sel = null, days = false, span = innerWidth <= 900 ? 0 : 1;
 const mine = new Set(load0("buy-mine", []));
 const LINES = [["5일선", "#e0569b", "e5"], ["7.5", "#f08a1d", "m5"], ["20일선", "#d6a100", "e20"], ["7.1·7.2", "#2f9e5b", "a1", "b1"], ["7.3", "#2f6fd6", "a3", "b3"], ["7.4", "#a0652f", "a4", "b4"], ["60일선", "#7a4fb5", "e60"], ["150일선", "#8b8f8c", "s150"]];
 const on = new Set(load0("dream-lines", ["7.5", "20일선", "7.1·7.2", "7.3", "7.4"]));
@@ -176,39 +182,42 @@ const wait = (x) => x.신규 && x.등락률 >= 15 ? "15% 이상 올라 도지 �
 const lastSig = (x) => x.신호 ? D.기준일 : x.최근신호 || x.시작일;
 const GROUP = { "상승 중": (x) => x.상태 === "상승 중", "단기조정": (x) => x.상태.startsWith("단기조정"), "지지": (x) => x.상태.endsWith("지지") };
 const STAT = { "전체": () => true, ...GROUP, "이탈 주의": (x) => x.상태 === "전저점 이탈 주의", "추적 종료": (x) => x.상태 === "추적 종료" };
-const I = (p) => `<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></i>`;
 const CAT = {
-  "전체": [() => true],
-  "오늘 후보": [isNew, "k1", "오늘", I(`<path d="M12 4v3M12 17v3M4 12h3M17 12h3M6.5 6.500l2 2M15.5 15.500l2 2M6.5 17.500l2-2M15.5 8.500l2-2"/>`)],
-  "통과 종목": [(x) => x.시작신호 === "7.3 통과", "k2", "7.3 통과", I(`<path d="M4 13h16M7 19l5-14 5 14" opacity="0"/><path d="M4 12h16M12 20V5m-5 5 5-5 5 5"/>`)],
-  "지지 종목": [(x) => x.시작신호 === "7.3 지지", "k3", "7.3 지지", I(`<path d="M4 18h16M5 6l6 9 8-10M14 5h5v5"/>`)],
+  "전체": () => true,
+  "오늘 후보": isNew,
+  "7.3선 통과": (x) => x.시작신호 === "7.3 통과",
+  "7.3선 지지": (x) => x.시작신호 === "7.3 지지",
 };
 const SORT = { sig: (a, b) => lastSig(b).localeCompare(lastSig(a)), day: (a, b) => b.등락률 - a.등락률, ret: (a, b) => b.시작후 - a.시작후, amt: (a, b) => b.거래대금억 - a.거래대금억 };
 const starBtn = (x) => `<button class="star ${mine.has(x.코드) ? "on" : ""}" data-s="${esc(x.코드)}" aria-pressed="${mine.has(x.코드)}" aria-label="${esc(x.종목명)} 관심종목"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>`;
 
 const base = () => D.종목.filter((x) => view !== "mine" || mine.has(x.코드));
-const inCat = () => base().filter(CAT[cat][0]);
+const inCat = () => base().filter(CAT[cat]);
 const rows = () => inCat().filter((x) => STAT[stat](x) && (!mkt || market(x) === mkt) && (!fresh || x.신규) && (!q || x.종목명.toLowerCase().includes(q.toLowerCase()) || x.코드.includes(q))).sort(SORT[sort]);
 
+const day0 = () => D.기준일.replaceAll("-", ".");
+const TITLE = { home: "오늘의 분석 결과", all: "스크리너", mine: "관심종목", find: "종목 찾기", round: "5일 이평선", tri: "삼각수렴", report: "리포트" };
 function drawTop() {
-  $("#title").textContent = { all: "매수 후보와 추적", mine: "관심종목", find: "종목 찾기", round: "5일 이평선", tri: "삼각수렴", report: "리포트" }[view];
+  $("#title").textContent = TITLE[view];
   if (!D) return;
-  $("#info").innerHTML = `<span>${D.기준일.replaceAll("-", ".")} ${eve ? "저녁 8시 가격" : "장마감 종가"} 기준 · ${D.검색종목수.toLocaleString()}종목 분석</span><span class="tag">${view === "round" ? `오늘 닿음 ${rounds().filter((x) => x.상태 === "오늘 닿음").length}종목` : view === "tri" ? `오늘 돌파 ${tris().filter((x) => x.상태 === "오늘 돌파").length}종목` : `오늘 후보 ${D.종목.filter(isNew).length}종목`}</span>` +
-    D.지수.map((i) => `<span class="tag ${under(i) ? "lo" : "hi"}">${i.지수} 120일선 ${under(i) ? "아래" : "위"} ${pct(i.이평대비["120"])}</span>`).join("");
+  const live = D.종목.filter((x) => x.상태 !== "추적 종료").length;
+  $("#tick").innerHTML = D.지수.map((i) => `<span>${i.지수}<b>${ixn(i.종가)}</b>${P(i.등락률)}</span>`).join("") + `<span class="r">${day0()} ${eve ? "저녁 8시 가격" : "장마감 종가"} 기준</span>`;
+  $("#info").innerHTML = `<span>${day0()} ${eve ? "저녁 8시 가격" : "장마감 종가"} 기준</span><span>${{ round: `오늘 닿음 ${rounds().filter((x) => x.상태 === "오늘 닿음").length}종목`, tri: `오늘 돌파 ${tris().filter((x) => x.상태 === "오늘 돌파").length}종목`, find: `코스피·코스닥 ${won(D.검색종목수)}종목`, report: `${esc(D.생성시각)} 작성` }[view] || `오늘 후보 ${D.종목.filter(isNew).length}종목 · 추적 중 ${live}종목`}</span>`;
+  $("#src").innerHTML = `종목 시세 네이버 증권<br>지수 ${esc([...new Set(D.지수.map((i) => i.출처))].join("·") || "자료 없음")}`;
+  $("#date").value = D.기준일.replaceAll("-", "");
   $("#ses").querySelectorAll("button").forEach((b) => { b.classList.toggle("on", (b.dataset.e === "1") === eve); b.setAttribute("aria-pressed", (b.dataset.e === "1") === eve); });
   const no = !daysE.includes(D.기준일.replaceAll("-", "")); $("#ses [data-e='1']").disabled = no; $("#ses [data-e='1']").title = no ? "이날은 저녁 8시 결과가 없습니다" : "";
-  $("#diff").textContent = diffText().trim(); $("#diff").hidden = !eve;
+  $("#diff").textContent = diffText().trim(); $("#diff").hidden = !eve || view === "report";
 }
-function item(x) {
-  return `<div class="item ${sel === x.코드 ? "sel" : ""}" data-c="${esc(x.코드)}">${starBtn(x)}<button class="open"><span style="min-width:0"><span class="nm">${esc(x.종목명)}</span><span class="l2"><em class="k ${(x.신호 || x.시작신호) === "7.3 통과" ? "k2" : "k3"}">${esc((x.신호 || x.시작신호).slice(4))}</em>${md(lastSig(x))} ${lastSig(x) === x.시작일 ? "신호" : "재신호"}</span></span>
-    <span class="rt">${badge(x.상태)}<span>${isNew(x) && rest(x) ? REST : x.거래정지 ? "거래정지" : `${x.추적일수}일째 ${pct(x.시작후)}`}</span></span></button></div>`;
-}
+const quote = (x) => `<b>${won(x.종가)}</b><span>${P(x.등락률)}</span>`;
+const row = (x, nm2, rt) => `<div class="item ${sel === x.코드 ? "sel" : ""}" data-c="${esc(x.코드)}">${starBtn(x)}<button class="open"><span style="min-width:0"><span class="nm">${esc(x.종목명)}</span><span class="l2">${nm2}</span></span><span class="rt">${rt || quote(x)}</span></button></div>`;
+const item = (x) => row(x, `${badge(x.상태)} · ${x.거래정지 ? "거래정지" : isNew(x) ? `${esc(x.신호)} 신호${rest(x) ? ` · ${REST}` : ""}` : `${esc(x.시작신호)} ${x.추적일수}일째`}`, sort === "ret" ? `<b>${P(x.시작후)}</b><span class="s">후보일 뒤</span>` : sort === "amt" ? `<b>${won(x.거래대금억)}억</b><span>${P(x.등락률)}</span>` : "");
 function drawList() {
   if (view === "find") return drawFindList();
   if (view === "round") return drawRoundList();
   if (view === "tri") return drawTriList();
   const b = base(), c = inCat(), r = rows();
-  $("#strip").innerHTML = Object.entries(CAT).map(([k, [f, kc, tag, ic]]) => `<button data-k="${k}" class="${kc || ""} ${k === cat ? "on" : ""}" aria-pressed="${k === cat}">${ic || ""}${tag ? `<em class="k ${kc}">${tag}</em>` : ""}<b>${k}</b><span>${b.filter(f).length}종목</span></button>`).join("");
+$("#strip").innerHTML = Object.entries(CAT).map(([k, f]) => `<button data-k="${k}" class="${k === cat ? "on" : ""}" aria-pressed="${k === cat}"><b>${k}</b><span>${b.filter(f).length}</span></button>`).join("");
   $("#stat").innerHTML = Object.keys(STAT).map((k) => `<button class="fl ${k === stat ? "on" : ""}" data-f="${k}" aria-pressed="${k === stat}">${k}<b>${c.filter(STAT[k]).length}</b></button>`).join("");
   $("#mkt").querySelectorAll("button").forEach((z) => z.classList.toggle("on", z.dataset.m === mkt));
   $("#cnt").textContent = `${r.length}종목`;
@@ -251,7 +260,7 @@ function drawSide(x) {
     <div class="box">${nowText(x)}${w ? `<p>${w}</p>` : ""}${x.거래정지 ? "<p>거래정지 상태입니다.</p>" : ""}</div>
     <div class="box"><dl><dt>${eve && x.시작일 === D.기준일 ? "후보일 가격 (저녁 8시)" : "후보일 종가"}</dt><dd>${won(x.시작가)}원</dd><dt>후보일 뒤 등락</dt><dd>${P(x.시작후)}</dd><dt>추적 중 최고</dt><dd>${P(x.최고)}</dd><dt>추적</dt><dd>${x.추적일수}거래일</dd></dl></div>
     <ul class="ev">${evs(x).map((e, i) => `<li class="${e.sig && e.d === D.기준일 ? "new" : ""}"><span class="d">${md(e.d)}</span><b class="${e.sig ? "sg" : "st " + cls(e.t)}">${esc(e.t)}</b><span class="p">${won(e.p)}원</span><small>${esc(e.n)}</small></li>`).join("")}</ul>
-    ${C ? `<button class="btn sm more" id="days">${days ? "바뀐 날만 보기" : "매일 장마감 현황 보기"}</button>` : ""}`;
+    ${C ? `<button class="btn more" id="days">${days ? "바뀐 날만 보기" : "매일 장마감 현황 보기"}</button>` : ""}`;
   if ($("#days")) $("#days").onclick = () => { days = !days; drawSide(x); };
 }
 
@@ -273,29 +282,29 @@ function drawChart(x) {
   const band = (lo, hi, col) => { const L = S(lo), U = S(hi), J = L.map((_, i) => i).filter((i) => L[i] != null && U[i] != null); return J.length ? `<path d="M${J.map((i) => f(X(i)) + " " + f(Y(U[i]))).concat([...J].reverse().map((i) => f(X(i)) + " " + f(Y(L[i])))).join("L")}Z" fill="${col}" stroke="${col}" stroke-width="4" stroke-linejoin="round" opacity=".42"/>` : ""; };
   const last = c[m - 1], bx = B + 26 + vh; let g = "", k = "", fl = "", ax = "";
   const ex = 10 ** Math.floor(Math.log10((mx - mn) / 4)), st = [1, 2, 5, 10].map((z) => z * ex).find((z) => (mx - mn) / z <= 6);
-  for (let p = Math.ceil(mn / st) * st; p < mx; p += st) g += `<path d="M0 ${f(Y(p))}H${W - R}" stroke="#e6eaf2"/>` + (Math.abs(Y(p) - Y(last)) > 14 ? `<text x="${W - 2}" y="${f(Y(p) + 4)}" text-anchor="end" fill="#5d6880">${won(p)}</text>` : "");
+  for (let p = Math.ceil(mn / st) * st; p < mx; p += st) g += `<path d="M0 ${f(Y(p))}H${W - R}" stroke="#eceff3"/>` + (Math.abs(Y(p) - Y(last)) > 14 ? `<text x="${W - 2}" y="${f(Y(p) + 4)}" text-anchor="end" fill="#566171">${won(p)}</text>` : "");
   const vm = Math.max(...v, 1), bw = Math.max(1, step * .64);
-  c.forEach((z, i) => { const col = z >= o[i] ? "#d13a40" : "#2f6fd0", y1 = Y(Math.max(z, o[i])), y2 = Y(Math.min(z, o[i])), q = v[i] / vm * vh;
+  c.forEach((z, i) => { const col = z >= o[i] ? "#c8232c" : "#1a5cb8", y1 = Y(Math.max(z, o[i])), y2 = Y(Math.min(z, o[i])), q = v[i] / vm * vh;
     k += `<path d="M${f(X(i))} ${f(Y(h[i]))}V${f(Y(l[i]))}" stroke="${col}"/><rect x="${f(X(i) - bw / 2)}" y="${f(y1)}" width="${f(bw)}" height="${f(Math.max(1, y2 - y1))}" fill="${col}"/><rect x="${f(X(i) - bw / 2)}" y="${f(bx - q)}" width="${f(bw)}" height="${f(q)}" fill="${col}" opacity=".42"/>`; });
-  const nt = small ? 4 : 6; for (let j = 0; j < nt; j++) { const i = Math.round(j * (m - 1) / (nt - 1)); ax += `<text x="${f(j === 0 ? 0 : X(i))}" y="${H - 4}" text-anchor="${j === 0 ? "start" : j === nt - 1 ? "end" : "middle"}" fill="#5d6880">${day[i].slice(2, 4)}.${day[i].slice(4)}</text>`; }
+  const nt = small ? 4 : 6; for (let j = 0; j < nt; j++) { const i = Math.round(j * (m - 1) / (nt - 1)); ax += `<text x="${f(j === 0 ? 0 : X(i))}" y="${H - 4}" text-anchor="${j === 0 ? "start" : j === nt - 1 ? "end" : "middle"}" fill="#566171">${day[i].slice(2, 4)}.${day[i].slice(4)}</text>`; }
   const [shade, shape] = tz ? triShape(tz, C.날짜, a, m, X, Y) : ["", ""];
   const sg = (tz ? (tz.돌파일 ? [[tz.돌파일.slice(2).replaceAll("-", ""), "저항선 돌파"]] : []) : z0 ? z0.닿음.map((d) => [d.slice(2).replaceAll("-", ""), "7.1·7.2선에 닿음"]) : C.신호).map(([dd, kind]) => [day.indexOf(dd), dd, kind]).filter((z) => z[0] >= 0 && full(z[1]) <= D.기준일), start = tz ? tz.돌파일 : z0 ? firstTouch(z0) : x.시작일;
   let right = W - R;
   [...sg].reverse().forEach(([i, dd, kind], j, A) => { const xx = X(i), first = full(dd) === start, y = Y(l[i]) + 11;
-    fl += `<path d="M${f(xx)} ${f(y - 6)}l6 6-6 6-6-6z" fill="#6340b8" stroke="#fff" stroke-width="1.5"><title>${dd} ${esc(kind)}</title></path>`;
+    fl += `<path d="M${f(xx)} ${f(y - 6)}l6 6-6 6-6-6z" fill="#0b2341" stroke="#fff" stroke-width="1.5"><title>${dd} ${esc(kind)}</title></path>`;
     if (j && j < A.length - 1) return;
     const t = tz ? "돌파" : z0 ? (first ? "닿음" : "재닿음") : first || !start ? "신호" : "재신호", w = first ? 42 : 54, cx = Math.min(right - w / 2, Math.max(w / 2, xx)); right = cx - w / 2 - 6; if (cx < w / 2) return;
-    fl += `<path d="M${f(cx)} 26L${f(xx)} 36V${f(y - 7)}" fill="none" stroke="#6340b8" stroke-dasharray="3 3"/><rect x="${f(cx - w / 2)}" y="2" width="${w}" height="24" rx="6" fill="#6340b8"/><text x="${f(cx)}" y="18.5" text-anchor="middle" fill="#fff" font-weight="650">${t}</text>`; });
-  const low = tz ? (tz.상태 === "무너짐" || tz.수렴저점 < mn ? "" : `<path d="M0 ${f(Y(tz.수렴저점))}H${W - R}" stroke="#14714f" stroke-width="1.3" stroke-dasharray="5 4"/><text x="4" y="${f(Y(tz.수렴저점) + 16)}" fill="#14714f" font-weight="650" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">수렴 저점 ${won(tz.수렴저점)}</text>`) : z0 ? (z0.상태 === "추세 이탈" || z0.이탈선 < mn || z0.이탈선 > mx ? "" : `<path d="M0 ${f(Y(z0.이탈선))}H${W - R}" stroke="#14714f" stroke-width="1.4" stroke-dasharray="5 4"/><text x="4" y="${f(Y(z0.이탈선) - 6)}" fill="#14714f" font-weight="650" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">오늘 추세 이탈선 ${won(z0.이탈선)}</text>`) : x.전저점 > mn && x.상태 !== "추적 종료" ? `<path d="M0 ${f(Y(x.전저점))}H${W - R}" stroke="#161c2d" stroke-dasharray="3 4"/><text x="4" y="${f(Y(x.전저점) - 6)}" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">전저점 ${won(x.전저점)}</text>` : "";
+    fl += `<path d="M${f(cx)} 26L${f(xx)} 36V${f(y - 7)}" fill="none" stroke="#0b2341" stroke-dasharray="3 3"/><rect x="${f(cx - w / 2)}" y="2" width="${w}" height="24" rx="2" fill="#0b2341"/><text x="${f(cx)}" y="18.5" text-anchor="middle" fill="#fff" font-weight="650">${t}</text>`; });
+  const low = tz ? (tz.상태 === "무너짐" || tz.수렴저점 < mn ? "" : `<path d="M0 ${f(Y(tz.수렴저점))}H${W - R}" stroke="#0f6a49" stroke-width="1.3" stroke-dasharray="5 4"/><text x="4" y="${f(Y(tz.수렴저점) + 16)}" fill="#0f6a49" font-weight="650" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">수렴 저점 ${won(tz.수렴저점)}</text>`) : z0 ? (z0.상태 === "추세 이탈" || z0.이탈선 < mn || z0.이탈선 > mx ? "" : `<path d="M0 ${f(Y(z0.이탈선))}H${W - R}" stroke="#0f6a49" stroke-width="1.4" stroke-dasharray="5 4"/><text x="4" y="${f(Y(z0.이탈선) - 6)}" fill="#0f6a49" font-weight="650" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">오늘 추세 이탈선 ${won(z0.이탈선)}</text>`) : x.전저점 > mn && x.상태 !== "추적 종료" ? `<path d="M0 ${f(Y(x.전저점))}H${W - R}" stroke="#111b29" stroke-dasharray="3 4"/><text x="4" y="${f(Y(x.전저점) - 6)}" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">전저점 ${won(x.전저점)}</text>` : "";
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" font-size="12.5" role="img" aria-label="${esc(x.종목명)} 일봉 차트"><defs><clipPath id="cp"><rect y="${T - 8}" width="${W - R}" height="${B - T + 14}"/></clipPath></defs>${g}<g clip-path="url(#cp)">${[...use].reverse().map(([n, col, p, r]) => r ? band(p, r, col) : line(p, col, n === "7.5" ? 2.2 : 1.7)).join("")}${rb.map((r, i) => line(r, BOW[i], 1.4)).join("")}${shade}</g>${k}${low}${shape}${fl}${ax}
-    <rect x="${W - R + 2}" y="${f(Y(last) - 11)}" width="${R - 2}" height="22" rx="6" fill="#1a2138"/><text x="${W - 5}" y="${f(Y(last) + 4.5)}" text-anchor="end" fill="#fff" font-weight="600">${won(last)}</text><path id="cr" stroke="#5d6880" stroke-dasharray="2 3"/></svg><div class="tip" hidden></div>`;
+    <rect x="${W - R + 2}" y="${f(Y(last) - 11)}" width="${R - 2}" height="22" rx="2" fill="#0b2341"/><text x="${W - 5}" y="${f(Y(last) + 4.5)}" text-anchor="end" fill="#fff" font-weight="600">${won(last)}</text><path id="cr" stroke="#566171" stroke-dasharray="2 3"/></svg><div class="tip" hidden></div>`;
   const svg = el.firstChild, tip = el.lastChild, cr = svg.querySelector("#cr");
   svg.onpointermove = (e) => { const b = svg.getBoundingClientRect(), i = Math.max(0, Math.min(m - 1, Math.floor((e.clientX - b.left) / b.width * W / step))), r = i ? Math.round((c[i] / c[i - 1] - 1) * 1000) / 10 : null;
     cr.setAttribute("d", `M${X(i)} ${T}V${bx}`); tip.hidden = false; tip.innerHTML = `${full(day[i]).replaceAll("-", ".")}<br>시 ${won(o[i])} · 고 ${won(h[i])}<br>저 ${won(l[i])} · 종 <b>${won(c[i])}</b>${r == null ? "" : ` ${pct(r)}`}<br>거래량 ${won(v[i])}`;
     const w = tip.offsetWidth, px = X(i) / W * b.width; tip.style.transform = `translate(${px > b.width / 2 ? Math.max(0, px - w - 14) : px + 14}px,${T + 6}px)`; };
   svg.onpointerleave = () => { tip.hidden = true; cr.removeAttribute("d"); };
   $("#ft").innerHTML = `<span>${full(day[0]).replaceAll("-", ".")} – ${full(day[m - 1]).replaceAll("-", ".")}</span><span>${eve ? "마지막 날만 저녁 8시 가격, 지난 날은 정규장 종가" : "정규장 종가 · 거래량"}</span>`;
-  $("#far").innerHTML = far ? `<button class="btn sm" id="wd">${wide ? "주가 중심으로 보기" : "무지개선까지 보기"}</button>${x.무지개 && !wide ? `<span>${bowWhere(x.무지개)}</span>` : ""}` : "";
+  $("#far").innerHTML = far ? `<button class="btn" id="wd">${wide ? "주가 중심으로 보기" : "무지개선까지 보기"}</button>${x.무지개 && !wide ? `<span>${bowWhere(x.무지개)}</span>` : ""}` : "";
 }
 function drawLegend(x) {
   $("#lg").innerHTML = LINES.filter(([, , k]) => !C || C[k]).map(([n, col]) => `<button data-l="${n}" class="${on.has(n) || fixed(n) ? "" : "off"}" style="--c:${col}" aria-pressed="${on.has(n)}"><i></i>${n}</button>`).join("") +
@@ -312,7 +321,7 @@ function drawPage(x) {
     <h3 class="sub">현재가에서 각 선까지</h3><div class="cells">${[...x.선].sort((a, b) => b.값 - a.값).map((l) => `<div><b><i style="background:${(LINES.find((z) => z[0] === l.선) || [])[1]}"></i>${esc(l.선)}</b>${won(l.값)}<small>${l.거리 > 0 ? "위" : "아래"} ${Math.abs(l.거리)}%</small></div>`).join("")}</div>
     ${"무지개" in x ? `<h3 class="sub">무지개선</h3>${x.무지개 ? `<div class="cells"><div><b>맨 위</b>${won(x.무지개.위)}<small>${gap(x.무지개.위까지)}</small></div><div><b>맨 아래</b>${won(x.무지개.아래)}<small>${gap(x.무지개.아래까지)}</small></div><div><b>두께</b>${x.무지개.두께}%${x.무지개.두께20 == null ? "" : `<small>20일 전 ${x.무지개.두께20}%</small>`}</div></div><p class="s bn">두께는 7개 선 가운데 맨 위와 맨 아래 가격의 차이입니다.</p>` : `<p class="s bn">상장한 지 짧거나 긴 일봉을 받지 못해 계산하지 않았습니다.</p>`}` : ""}
     <h3 class="sub">흐름</h3><div class="cells"><div><b>20일선 5일 변화</b>${P(x.기울기20)}</div><div><b>60일선 5일 변화</b>${P(x.기울기60)}</div><div><b>20일 평균 거래대금</b>${won(x.거래대금억)}억</div></div>
-    <div class="links"><a class="btn sm" href="https://m.stock.naver.com/domestic/stock/${esc(x.코드)}/total" target="_blank" rel="noopener">네이버 증권</a><a class="btn sm" href="https://finance.daum.net/quotes/A${esc(x.코드)}" target="_blank" rel="noopener">다음 증권</a></div>`;
+    <div class="links"><a class="btn" href="https://m.stock.naver.com/domestic/stock/${esc(x.코드)}/total" target="_blank" rel="noopener">네이버 증권</a><a class="btn" href="https://finance.daum.net/quotes/A${esc(x.코드)}" target="_blank" rel="noopener">다음 증권</a></div>`;
   if ($(".nowb")) $(".nowb").onclick = () => $("#side").scrollIntoView({ behavior: "smooth" });
   $(".back").onclick = goBack;
   drawLegend(); ({ find: drawFindSide, round: drawRoundSide, tri: drawTriSide }[view] || drawSide)(x);
@@ -334,13 +343,6 @@ $("#mid").addEventListener("click", (e) => { const l = e.target.closest("[data-l
   else if (l) { const n = l.dataset.l; on.has(n) ? on.delete(n) : on.add(n); keep("dream-lines", [...on]); } if (p) span = +p.dataset.p; if (l || p) { drawLegend(); drawChart(x); } });
 document.addEventListener("click", (e) => { const s = e.target.closest("[data-s]"); if (!s) return; const c = s.dataset.s; mine.has(c) ? mine.delete(c) : mine.add(c); keep("buy-mine", [...mine]); document.querySelectorAll(`[data-s="${c}"]`).forEach((b) => { b.classList.toggle("on", mine.has(c)); b.setAttribute("aria-pressed", mine.has(c)); }); if (view === "mine") drawList(); });
 
-$("#mk").onclick = () => {
-  if (!D) return;
-  $("#dlg").innerHTML = `<div class="dg"><div class="ti"><h2>지수·주도섹터</h2><button class="x" aria-label="닫기">×</button></div><p class="s">${D.기준일.replaceAll("-", ".")} 정규장 종가 기준</p>
-    <div class="tb"><table><tr><th>지수</th><th>종가</th><th>등락</th><th>5일</th><th>20일선</th><th>60일선</th><th>120일선</th><th>150일선</th></tr>${D.지수.map((i) => `<tr><td>${i.지수}</td><td>${won(i.종가)}</td><td>${P(i.등락률)}</td><td>${P(i["5일"])}</td>${[20, 60, 120, 150].map((k) => `<td>${P(i.이평대비[k])}</td>`).join("")}</tr>`).join("")}</table></div>
-    <h3 class="sub">주도섹터</h3>${D.주도섹터.length ? `<div class="tb"><table><tr><th>업종</th><th>5일</th><th>20일</th><th class="l">업종 안 상위 종목</th></tr>${D.주도섹터.map((s) => `<tr><td>${esc(s.업종)}</td><td>${P(s["5일"])}</td><td>${P(s["20일"])}</td><td class="l">${s.종목.map((m) => esc(m.종목명) + " " + P(m.등락률)).join(", ")}</td></tr>`).join("")}</table></div>` : `<p class="s">이날 주도섹터 자료가 없습니다.</p>`}</div>`;
-  $("#dlg").showModal(); $("#dlg .x").onclick = () => $("#dlg").close();
-};
 $("#dlg").onclick = (e) => { if (e.target.id === "dlg") e.target.close(); };
 $("#csv").onclick = () => {
   if (!D) return;
@@ -348,6 +350,7 @@ $("#csv").onclick = () => {
   const t = [H, ...rows().map((x) => [`\t${x.코드}`, x.종목명, market(x), x.상태, x.신호, x.시작일, x.시작신호, x.시작가, x.종가, x.등락률, x.추적일수, x.시작후, x.최고, x.전저점, x.고점대비, x.무지개?.두께, isNew(x) && rest(x) ? "매수 쉬기" : "", ...(eve ? [x.장마감?.종가, x.시간외] : [])])].map((r) => r.map(z).join(",")).join("\r\n");
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + t], { type: "text/csv" })); a.download = `DreamBox_${D.기준일.replaceAll("-", "")}${eve ? "_저녁8시" : ""}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 };
+const PCX = { list: () => getJSON("look/index.json"), look: (c) => getJSON(`look/${c}.json`), cond: ["선 배열", "시장 전체 흐름", (z) => `조정 폭 (고점보다 ${Math.abs(z.조정)}% 아래)`] };
 let L = null, X = null, fq = "", seenF = load0("dream-find", []);
 const findRow = (code) => L && L.종목.find((r) => r[0] === code);
 const cur = () => looking() ? X : D.종목.find((r) => r.코드 === sel);
@@ -359,7 +362,7 @@ const inFind = () => {
 };
 async function openList() {
   if (L && L.기준일 === (D && D.기준일)) return;
-  try { L = await getJSON("look/index.json"); } catch { L = { 종목: [] }; }
+  try { L = await PCX.list(); } catch { L = { 종목: [] }; }
   if (looking()) draw();
 }
 function drawFindList() {
@@ -368,7 +371,7 @@ function drawFindList() {
   if (!L) { box.innerHTML = `<div class="empty">종목 목록을 불러오는 중…</div>`; $("#cnt").textContent = ""; return; }
   const r = inFind(), top = r.slice(0, 60);
   $("#cnt").textContent = fq ? `${r.length}종목` : r.length ? "최근 찾은 종목" : "";
-  box.innerHTML = top.map((z) => { const t = D.종목.find((x) => x.코드 === z[0] && x.상태 !== "추적 종료"); return `<div class="item ${sel === z[0] ? "sel" : ""}" data-c="${esc(z[0])}">${starBtn({ 코드: z[0], 종목명: z[1] })}<button class="open"><span style="min-width:0"><span class="nm">${esc(z[1])}</span><span class="l2">${esc(z[0])} · ${z[2] ? "코스닥" : "코스피"}</span></span><span class="rt">${t ? `${badge(t.상태)}<span>추적 ${t.추적일수}일째</span>` : ""}</span></button></div>`; }).join("") +
+  box.innerHTML = top.map((z) => { const t = D.종목.find((x) => x.코드 === z[0] && x.상태 !== "추적 종료"); return row({ 코드: z[0], 종목명: z[1] }, `${esc(z[0])} · ${z[2] ? "코스닥" : "코스피"}`, t ? `${badge(t.상태)}<span class="s">추적 ${t.추적일수}일째</span>` : " "); }).join("") +
     (r.length > 60 ? `<div class="empty">글자를 더 넣으면 범위가 좁혀집니다.</div>` : r.length ? "" : `<div class="empty">${!L.종목.length ? "종목 목록을 불러오지 못했습니다." : fq ? "찾는 종목이 없습니다. ETF와 우선주는 들어 있지 않습니다." : `종목 이름이나 코드를 넣어 주세요.<br>코스피·코스닥 보통주 ${L.종목.length.toLocaleString()}종목에서 찾습니다.`}</div>`);
 }
 async function drawFind() {
@@ -384,10 +387,10 @@ async function drawFind() {
   if (!r[3]) return msg(`<b>${esc(r[1])}</b><br>상장한 지 270거래일이 안 됐거나 이날 시세가 없어 계산하지 못했습니다.`);
   if (!X || X.코드 !== code || drawFind.v !== view) msg("불러오는 중…");
   drawFind.v = view;
-  let f; try { f = await getJSON(`look/${code}.json`); } catch { if (n === drawFind.n) msg("결과를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요."); return; }
+  let f; try { f = await PCX.look(code); } catch (er) { if (n === drawFind.n) msg(esc(er.say || "결과를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.")); return; }
   if (n !== drawFind.n || !looking()) return;
   if (view === "find") seenF = [code, ...seenF.filter((c) => c !== code)].slice(0, 20); keep("dream-find", seenF);
-  const e = eve && f.night, c = f.chart; X = e ? f.night.row : f.row;
+  const e = !f.done && eve && f.night, c = f.chart; X = e ? f.night.row : f.row;
   if (e) {
     for (const [k, v] of Object.entries(e.last)) c[k][c[k].length - 1] = v;
     if (c.무지개 && e.무지개.length) c.무지개.forEach((a, i) => { a[a.length - 1] = e.무지개[i]; });
@@ -406,9 +409,9 @@ function drawFindSide(x) {
     ${eve && x.장마감 ? `<div class="box">${nightText(x)}</div>` : ""}
     <div class="box">${nowText(x)}${w ? `<p>${w}</p>` : ""}${x.거래정지 ? "<p>거래정지 상태입니다.</p>" : ""}</div>
     <div class="box"><dl>${li("150일선", at(p["150일선"]))}${li("20일선과 60일선", p["20일선이60일선"] === "위" ? "20일선이 위" : "20일선이 아래")}${li("7.1·7.2선", `${at(p["7.1·7.2"])}, ${x.벌어짐 ? `${x.간격}% 벌어짐` : "합쳐짐"}`)}${li("7.3선", at(p["7.3"]))}${li("7.4선", at(p["7.4"]))}${li("강한 상승 배열", p.강한상승배열 ? "해당" : "아님")}${x.무지개 ? li("무지개선", x.무지개.아래까지 > 0 ? "아래" : x.무지개.위까지 < 0 ? "위" : "구간 안") : ""}</dl></div><p class="s bn">현재가가 각 선의 위, 구간 안, 아래 중 어디인지 나타냅니다.</p>
-    ${rnd(x.코드) ? `<a class="btn sm more" href="#r${esc(x.코드)}">5일 이평선: ${esc(rnd(x.코드).상태)}</a>` : ""}${tri(x.코드) ? `<a class="btn sm more" href="#t${esc(x.코드)}">삼각수렴: ${esc(tri(x.코드).상태)}</a>` : ""}
+    ${rnd(x.코드) ? `<a class="btn more" href="#r${esc(x.코드)}">5일 이평선: ${esc(rnd(x.코드).상태)}</a>` : ""}${tri(x.코드) ? `<a class="btn more" href="#t${esc(x.코드)}">삼각수렴: ${esc(tri(x.코드).상태)}</a>` : ""}
     <ul class="ev">${evs(x).map((e) => `<li><span class="d">${md(e.d)}</span><b class="${e.sig ? "sg" : "st " + cls(e.t)}">${esc(e.t)}</b><span class="p">${won(e.p)}원</span><small>${esc(e.n)}</small></li>`).join("")}</ul>
-    ${C ? `<button class="btn sm more" id="days">${days ? "바뀐 날만 보기" : "매일 장마감 현황 보기"}</button>` : ""}`;
+    ${C ? `<button class="btn more" id="days">${days ? "바뀐 날만 보기" : "매일 장마감 현황 보기"}</button>` : ""}`;
   if ($("#days")) $("#days").onclick = () => { days = !days; drawFindSide(x); };
 }
 let rq = "", three = false, rs = "전체";
@@ -426,8 +429,7 @@ function drawRoundList() {
   $("#mkt").querySelectorAll("button").forEach((z) => z.classList.toggle("on", z.dataset.m === mkt));
   $("#stat").innerHTML = RS.map((k) => `<button class="fl ${k === rs ? "on" : ""}" data-f="${k}" aria-pressed="${k === rs}">${k}<b>${k === "전체" ? b.length : b.filter((x) => x.상태 === k).length}</b></button>`).join("");
   $("#cnt").textContent = `${r.length}종목`;
-  box.innerHTML = r.map((x) => `<div class="item ${sel === x.코드 ? "sel" : ""}" data-c="${esc(x.코드)}">${starBtn(x)}<button class="open"><span style="min-width:0"><span class="nm">${esc(x.종목명)}</span><span class="l2">${met(x) === 3 ? `<em class="k k1">세 조건</em>` : ""}${md(lastTouch(x))} ${x.닿음.length > 1 ? "다시 닿음" : "닿음"}</span></span>
-    <span class="rt">${badge(x.상태)}<span>${x.일수 ? `${x.일수}일째 ${pct(x.시작후)}` : `${won(x.종가)}원 ${pct(x.등락률)}`}</span></span></button></div>`).join("") || `<div class="empty">${D.둥근 ? "해당하는 종목이 없습니다." : "이 결과에는 5일 이평선 분석이 없습니다."}</div>`;
+  box.innerHTML = r.map((x) => row(x, `${badge(x.상태)} · ${md(lastTouch(x))} ${x.닿음.length > 1 ? "다시 닿음" : "닿음"}${met(x) === 3 ? " · 세 조건" : ""}`)).join("") || `<div class="empty">${D.둥근 ? "해당하는 종목이 없습니다." : "이 결과에는 5일 이평선 분석이 없습니다."}</div>`;
   box.scrollTop = y;
 }
 function roundText(z) {
@@ -444,10 +446,10 @@ function drawRoundSide(x) {
     <div class="box">${roundText(z)}</div>
     ${low && under(low) ? `<div class="box rest"><p><b>매수 쉬기</b></p><p>${market(x)} 지수가 120일선 아래라 신규 매수를 쉬는 구간입니다.</p></div>` : ""}
     <div class="box"><dl>${li(out ? "이탈한 날 이탈선" : "추세 이탈선", won(z.이탈선) + "원")}${li("5일선", won(z["5일선"]) + "원")}${li("이탈선에서 5일선까지", P(z.여유))}</dl></div><p class="s bn">추세 이탈선은 7.1·7.2선의 아래쪽 끝이고 매일 바뀝니다. 5일선이 이 선 아래로 내려가면 추세가 끝난 것으로 봅니다.</p>
-    <div class="box"><p><b>세 조건 가운데 ${met(z)}개 맞음</b></p><dl>${li("선 배열", ok(z.조건.배열))}${li("시장 전체 흐름", ok(z.조건.시장))}${li(`조정 폭 (고점보다 ${Math.abs(z.조정)}% 아래)`, ok(z.조건.조정))}</dl></div><p class="s bn">마지막으로 닿은 날 기준입니다. 세 조건은 매수 규칙이 아니라 성적을 확인하는 중인 기준입니다. 과거에 닿은 종목 가운데 지지받은 것은 약 30%였습니다.</p>
+    <div class="box"><p><b>세 조건 가운데 ${met(z)}개 맞음</b></p><dl>${li(PCX.cond[0], ok(z.조건.배열))}${li(PCX.cond[1], ok(z.조건.시장))}${li(PCX.cond[2](z), ok(z.조건.조정))}</dl></div><p class="s bn">마지막으로 닿은 날 기준입니다. 세 조건은 매수 규칙이 아니라 성적을 확인하는 중인 기준입니다. 과거에 닿은 종목 가운데 지지받은 것은 약 30%였습니다.</p>
     <div class="box"><dl>${li("처음 닿은 날", md(firstTouch(z)))}${li("닿은 날 종가", won(z.시작가) + "원")}${li("그 뒤 등락", P(z.시작후))}${li("그 뒤 최고", P(z.최고))}${li("지난 거래일", z.일수 + "일")}</dl></div>
     ${z.닿음.length > 1 ? `<ul class="ev">${[...z.닿음].reverse().map((d, i, A) => `<li><span class="d">${md(d)}</span><b class="sg">${i === A.length - 1 ? "처음 닿음" : "다시 닿음"}</b></li>`).join("")}</ul>` : ""}
-    <a class="btn sm more" href="#f${esc(x.코드)}">다른 선까지 현재 상황 보기</a>`;
+    <a class="btn more" href="#f${esc(x.코드)}">다른 선까지 현재 상황 보기</a>`;
 }
 let tq = "", held = false, ts = "전체";
 const TS = ["전체", "오늘 돌파", "수렴 중", "돌파 유지", "무너짐"];
@@ -460,8 +462,7 @@ function drawTriList() {
   $("#mkt").querySelectorAll("button").forEach((z) => z.classList.toggle("on", z.dataset.m === mkt));
   $("#stat").innerHTML = TS.map((k) => `<button class="fl ${k === ts ? "on" : ""}" data-f="${k}" aria-pressed="${k === ts}">${k}<b>${k === "전체" ? b.length : b.filter((x) => x.상태 === k).length}</b></button>`).join("");
   $("#cnt").textContent = `${r.length}종목`;
-  box.innerHTML = r.map((x) => `<div class="item ${sel === x.코드 ? "sel" : ""}" data-c="${esc(x.코드)}">${starBtn(x)}<button class="open"><span style="min-width:0"><span class="nm">${esc(x.종목명)}</span><span class="l2">${x.위 ? `<em class="k k3">7.3 위</em>` : ""}${x.돌파일 ? `${md(x.돌파일)} 돌파` : `${x.기간}일째 수렴`}</span></span>
-    <span class="rt">${badge(x.상태)}<span>${!x.돌파일 ? `돌파까지 ${pct(x.돌파까지)}` : x.일수 ? `${x.일수}일째 ${pct(x.돌파후)}` : `${won(x.종가)}원 ${pct(x.등락률)}`}</span></span></button></div>`).join("") || `<div class="empty">${D.삼각 ? "해당하는 종목이 없습니다." : "이 결과에는 삼각수렴 분석이 없습니다."}</div>`;
+  box.innerHTML = r.map((x) => row(x, `${badge(x.상태)} · ${x.돌파일 ? `${md(x.돌파일)} 돌파` : `돌파까지 ${pct(x.돌파까지)}`}${x.위 ? " · 7.3선 위" : ""}`)).join("") || `<div class="empty">${D.삼각 ? "해당하는 종목이 없습니다." : "이 결과에는 삼각수렴 분석이 없습니다."}</div>`;
   box.scrollTop = y;
 }
 function triText(z) {
@@ -479,18 +480,49 @@ function drawTriSide(x) {
     <div class="box"><dl>${live ? li("다음 거래일 저항선", won(z.저항선) + "원") + li("돌파로 보는 가격", won(z.돌파가) + "원") : li("돌파한 날 저항선", won(z.저항선) + "원")}${li("수렴 저점", won(z.수렴저점) + "원")}${z.상태 === "무너짐" ? "" : li("수렴 저점까지", P(z.저점까지))}</dl></div><p class="s bn">저항선은 두 고점을 이은 선이라 날마다 조금씩 내려갑니다. 수렴 저점 아래로 마감하면 모양이 무너진 것으로 봅니다.</p>
     <div class="box"><dl>${li("첫째 고점", `${md(z.고점1)} ${won(z.고점1값)}원`)}${li("둘째 고점", `${md(z.고점2)} ${won(z.고점2값)}원`)}${li("수렴 기간", z.기간 + "거래일")}${li("수렴 폭", z.폭 + "%")}</dl><p>${esc(z.유형)}${z.유형.endsWith("수렴") ? live ? "하고 있습니다" : "했습니다" : "했습니다"}.</p></div>
     ${live ? "" : `<div class="box"><dl>${li("돌파한 날", md(z.돌파일))}${li("그날 가격", `${won(z.돌파일종가)}원 ${P(z.돌파등락)}`)}${z.거래량 == null ? "" : li("거래량 (20일 평균의)", z.거래량 + "배")}${z.일수 ? li("그 뒤 등락", P(z.돌파후)) + li("그 뒤 최고", P(z.최고)) : ""}</dl></div>`}
-    <p class="s bn">돌파는 매수 규칙이 아니라 살펴볼 신호입니다. 과거에는 돌파한 뒤 다시 밀린 경우가 더 많았습니다.</p>
-    <a class="btn sm more" href="#f${esc(x.코드)}">다른 선까지 현재 상황 보기</a>`;
+    <p class="s bn">${PCX.triNote || ""}돌파는 매수 규칙이 아니라 살펴볼 신호입니다. 과거에는 돌파한 뒤 다시 밀린 경우가 더 많았습니다.</p>
+    <a class="btn more" href="#f${esc(x.코드)}">다른 선까지 현재 상황 보기</a>`;
 }
 function triShape(z, all, a, m, X, Y) {
   const at = (d) => all.indexOf(d.slice(2).replaceAll("-", "")) - a, i1 = at(z.고점1), i2 = at(z.고점2), p = at(z.저점선[0]), q = at(z.저점선[2]), e = z.돌파일 ? at(z.돌파일) : m - 1, f = (v) => v.toFixed(1);
   if (i1 + a < 0 || e < 0) return ["", ""];
   const up = (i) => z.고점1값 + (z.고점2값 - z.고점1값) / (i2 - i1) * (i - i1), dn = (i) => z.저점선[1] + (q === p ? 0 : (z.저점선[3] - z.저점선[1]) / (q - p) * (i - p)), s = Math.max(i1, 0);
   let end = e; while (end > i2 && dn(end) > up(end)) end--;
-  const pt = (i, g) => `${f(X(i))} ${f(Y(g(i)))}`, c = "#6340b8";
+  const pt = (i, g) => `${f(X(i))} ${f(Y(g(i)))}`, c = "#6b3fa0";
   return [`<path d="M${pt(s, up)}L${pt(end, up)}L${pt(end, dn)}L${pt(s, dn)}Z" fill="${c}" opacity=".1"/>`,
     `<path d="M${pt(s, up)}L${pt(e, up)}M${pt(s, dn)}L${pt(end, dn)}" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/>` + [[i1, z.고점1값], [i2, z.고점2값]].filter(([i]) => i >= 0).map(([i, v]) => `<circle cx="${f(X(i))}" cy="${f(Y(v))}" r="4" fill="#fff" stroke="${c}" stroke-width="2"/>`).join("")];
 }
+function indexChart(i) {
+  const t = i.추이; if (!t) return "";
+  const W = 420, H = 190, B = H - 24, n = t.종가.length, all = [...t.종가, ...t["120일선"]].filter((v) => v != null), hi = Math.max(...all), lo = Math.min(...all), p = (hi - lo) * .06;
+  const X = (k) => k / (n - 1) * W, Y = (v) => 6 + (hi + p - v) / (hi - lo + 2 * p) * (B - 12), path = (a) => { let s = "", pen = false; a.forEach((v, k) => { if (v == null) { pen = false; return; } s += `${pen ? "L" : "M"}${X(k).toFixed(1)} ${Y(v).toFixed(1)}`; pen = true; }); return s; };
+  const d = (s) => full(s).replaceAll("-", ".");
+  return `<svg viewBox="0 0 ${W} ${H}" font-size="14" fill="#a9b8ca" role="img" aria-label="${i.지수} ${d(t.날짜[0])}부터 ${d(t.날짜.at(-1))}까지 종가와 120일선"><path d="M0 ${B}H${W}" stroke="#4a6080"/><path d="${path(t["120일선"])}" fill="none" stroke="#e0b34f" stroke-width="1.8" stroke-dasharray="5 4"/><path d="${path(t.종가)}" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><text y="${H - 4}">${d(t.날짜[0])}</text><text x="${W}" y="${H - 4}" text-anchor="end">${d(t.날짜.at(-1))}</text></svg>`;
+}
+function drawHome() {
+  const N = D.종목.filter(isNew).sort(SORT.amt), live = D.종목.filter((x) => x.상태 !== "추적 종료"), weak = D.지수.filter(under).map((i) => i.지수), T = rounds().filter((x) => x.상태 === "오늘 닿음"), B = tris().filter((x) => x.상태 === "오늘 돌파");
+  const both = D.지수.length > 1 && (weak.length === 0 || weak.length === D.지수.length), names2 = D.지수.map((i) => i.지수).join("와 ");
+  const head = !D.지수.length ? "오늘 시장에서 찾은 매수 후보" : both ? `${names2}이 모두 120일선 ${weak.length ? "아래" : "위"}에 있습니다` : `${(weak.length ? weak : D.지수.map((i) => i.지수)).join("·")} 지수가 120일선 ${weak.length ? "아래" : "위"}에 있습니다`;
+  const say = `${weak.length ? `정해 둔 규칙으로는 ${both ? "" : weak.join("·") + " 종목의 "}신규 매수를 쉬는 구간입니다. ` : ""}${won(D.검색종목수)}종목을 분석해 오늘 후보 ${N.length}종목을 찾았고, 앞서 찾은 종목을 포함해 ${live.length}종목을 추적하고 있습니다.`;
+  $("#hero").innerHTML = `<div><div><h1>${head}</h1><p class="say">${say}</p><div class="cta"><button class="btn pr" data-go="all" data-cat="오늘 후보">오늘 후보 보기</button><button class="btn" data-go="report">${eve ? "저녁" : "오늘"} 리포트</button></div></div>
+    <div class="ix">${D.지수.map((i) => `<div><h2>${i.지수}</h2><p class="v">${ixn(i.종가)}</p><p class="c"><b>${P(i.등락률)}</b>120일선 대비 ${pct(i.이평대비["120"])}</p>${indexChart(i)}</div>`).join("")}${D.지수.some((i) => i.추이) ? `<p class="key"><i></i>종가<i class="m"></i>120일선</p>` : ""}</div></div>`;
+  const fig = (k, v, go, a = "") => `${go ? `<button data-go="${go}" ${a}>` : "<div>"}<span>${k}</span><b>${v == null ? "-" : `${won(v)}<small>종목</small>`}</b>${go ? "</button>" : "</div>"}`;
+  const cd = (x) => `<td><b>${esc(x.종목명)}</b><span class="cd">${market(x)}</span></td>`, tail = (x) => `<td>${won(x.종가)}</td><td>${P(x.등락률)}</td>`;
+  const sec = (t, go, a, h, r, none) => `<section class="sec"><div class="ti"><h2>${t}</h2>${go ? `<button data-go="${go}" ${a}>전체 보기</button>` : ""}</div>${r.length ? `<div class="tb"><table><tr>${h}</tr>${r.join("")}</table></div>` : `<p class="none">${none}</p>`}</section>`;
+  $("#home").innerHTML = `<div class="figs">${fig("분석한 종목", D.검색종목수)}${fig("오늘 후보", N.length, "all", 'data-cat="오늘 후보"')}${fig("추적 중", live.length, "all")}${fig("추적 중 상승", live.filter(GROUP["상승 중"]).length, "all", 'data-stat="상승 중"')}${fig("5일 이평선 오늘 닿음", D.둥근 ? T.length : null, "round", 'data-f="오늘 닿음"')}${fig("삼각수렴 오늘 돌파", D.삼각 ? B.length : null, "tri", 'data-f="오늘 돌파"')}</div>
+    <div class="duo"><div>
+      ${sec("오늘 후보", "all", 'data-cat="오늘 후보"', `<th>종목</th><th class="l">신호</th><th>${priceName()}</th><th>등락률</th><th class="am">20일 평균 거래대금</th>`, N.slice(0, 10).map((x) => `<tr data-c="${esc(x.코드)}">${cd(x)}<td class="l">${esc(x.신호)}</td>${tail(x)}<td class="am">${won(Math.round(x.거래대금억))}억</td></tr>`), "오늘은 신호가 나온 종목이 없습니다.")}
+      ${sec("주도섹터", "", "", `<th>업종</th><th>5일</th><th>20일</th><th class="l">업종 안 상위 종목</th>`, D.주도섹터.map((s) => `<tr><td><b>${esc(s.업종)}</b></td><td>${P(s["5일"])}</td><td>${P(s["20일"])}</td><td class="l wr">${s.종목.map((m) => `${esc(m.종목명)} ${P(Math.round(m.등락률 * 10) / 10)}`).join(", ")}</td></tr>`), "이날 주도섹터 자료가 없습니다.")}
+    </div><div>
+      ${sec("5일 이평선 오늘 닿음", "round", "", `<th>종목</th><th>${priceName()}</th><th>등락률</th><th>고점 대비</th>`, T.slice(0, 7).map((x) => `<tr data-c="r${esc(x.코드)}">${cd(x)}${tail(x)}<td>${pct(x.조정)}</td></tr>`), D.둥근 ? "오늘 닿은 종목이 없습니다." : "이날 결과에는 이 분석이 없습니다.")}
+      ${sec("삼각수렴 오늘 돌파", "tri", "", `<th>종목</th><th>${priceName()}</th><th>등락률</th><th>거래량 (20일 평균의)</th>`, B.slice(0, 7).map((x) => `<tr data-c="t${esc(x.코드)}">${cd(x)}${tail(x)}<td>${x.거래량 == null ? "-" : `${x.거래량}배`}</td></tr>`), D.삼각 ? "오늘 돌파한 종목이 없습니다." : "이날 결과에는 이 분석이 없습니다.")}
+      ${sec("이동평균 대비 지수", "", "", `<th>지수</th><th>20일선</th><th>60일선</th><th>120일선</th><th>150일선</th>`, D.지수.map((i) => `<tr><td><b>${i.지수}</b></td>${[20, 60, 120, 150].map((k) => `<td>${P(i.이평대비[k])}</td>`).join("")}</tr>`), "이날 지수 자료를 받지 못했습니다.")}
+    </div></div>`;
+}
+const jump = (e) => { const g = e.target.closest("[data-go]"), c = e.target.closest("[data-c]");
+  if (c) { cat = stat = "전체"; mkt = q = ""; rs = ts = "전체"; return go(c.dataset.c); }
+  if (!g) return; const { go: v, cat: k, stat: s, f } = g.dataset; show(v, { cat: k, stat: s, f }); };
+$("#home").onclick = $("#hero").onclick = jump;
 function drawReport() {
   const S = D.종목, N = S.filter(isNew), chg = S.filter((x) => x.어제상태 && x.어제상태 !== x.상태 && x.상태 !== "추적 종료");
   const end = S.filter((x) => x.상태 === "추적 종료" && x.종료일 === D.기준일), warn = S.filter((x) => (x.상태 === "전저점 이탈 주의" || x.벌어짐) && x.상태 !== "추적 종료");
@@ -502,26 +534,26 @@ function drawReport() {
   $("#report").innerHTML = `<article class="panel"><p class="brand"><span>Dream Box <span class="vf">7.f</span></span><span>EL Company</span></p><div class="rh"><h2>${+D.기준일.slice(5, 7)}월 ${+D.기준일.slice(8)}일 ${eve ? "저녁 8시" : "장마감"} 매수 리포트</h2><button class="act btn" id="print">PDF 저장·인쇄</button></div>
     <p class="lead">${mv ? mv + "로 마감했습니다. " : ""}${eve ? `저녁 8시 가격으로 다시 계산했습니다. ` : ""}오늘 신호가 나온 후보는 ${N.length}종목이고, 추적 중인 ${live.length}종목 가운데 상승 중 ${cnt("상승 중")}, 단기조정 ${cnt("단기조정")}, 지지 ${cnt("지지")}종목입니다.${diffText()}</p>
     <h3>1. 지수</h3>${tb(`<th>지수</th><th>종가</th><th>등락</th><th>5일</th><th>20일선</th><th>60일선</th><th>120일선</th><th>150일선</th>`,
-      D.지수.map((i) => `<tr><td>${i.지수}</td><td>${won(i.종가)}</td><td>${P(i.등락률)}</td><td>${P(i["5일"])}</td>${[20, 60, 120, 150].map((k) => `<td>${P(i.이평대비[k])}</td>`).join("")}</tr>`), "이날 지수 자료를 받지 못했습니다.")}
+      D.지수.map((i) => `<tr><td>${i.지수}</td><td>${ixn(i.종가)}</td><td>${P(i.등락률)}</td><td>${P(i["5일"])}</td>${[20, 60, 120, 150].map((k) => `<td>${P(i.이평대비[k])}</td>`).join("")}</tr>`), "이날 지수 자료를 받지 못했습니다.")}
     ${weak.length ? `<p>${weak.join("·")} 지수가 120일선 아래라, 정해 둔 규칙으로는 ${weak.length === D.지수.length ? "" : weak.join("·") + " 종목의 "}신규 매수를 쉬는 구간입니다.</p>` : D.지수.length ? `<p>받은 지수는 모두 120일선 위입니다.</p>` : ""}
-    <h3>2. 주도섹터</h3>${tb(`<th>업종</th><th>5일</th><th>20일</th><th class="l">업종 안 상위 종목</th>`, D.주도섹터.map((s) => `<tr><td>${esc(s.업종)}</td><td>${P(s["5일"])}</td><td>${P(s["20일"])}</td><td class="l">${s.종목.map((m) => esc(m.종목명) + " " + P(m.등락률)).join(", ")}</td></tr>`), "이날 주도섹터 자료가 없습니다.")}
+    <h3>2. 주도섹터</h3>${tb(`<th>업종</th><th>5일</th><th>20일</th><th class="l">업종 안 상위 종목</th>`, D.주도섹터.map((s) => `<tr><td>${esc(s.업종)}</td><td>${P(s["5일"])}</td><td>${P(s["20일"])}</td><td class="l wr">${s.종목.map((m) => esc(m.종목명) + " " + P(m.등락률)).join(", ")}</td></tr>`), "이날 주도섹터 자료가 없습니다.")}
     <h3>3. 오늘 신호가 나온 매수 후보</h3>${tb(`<th>종목</th><th class="l">신호</th><th>${priceName()}</th><th>등락</th><th>전저점까지</th><th>7.5선까지</th>`, N.map((x) => `<tr>${nm(x)}<td class="l">${esc(x.신호)}${x.신규 ? (wait(x) ? ", " + wait(x) : "") : " (추적 중)"}${rest(x) ? " " + REST : ""}</td><td>${won(x.종가)}</td><td>${P(x.등락률)}</td><td>${pct(x.전저점까지)}</td><td>${pct((x.선.find((l) => l.선 === "7.5") || {}).거리)}</td></tr>`), "오늘은 신호가 나온 종목이 없습니다.")}
     <h3>4. 상태가 바뀐 종목</h3>${tb(`<th>종목</th><th class="l">어제</th><th class="l">오늘</th><th>${priceName()}</th><th>등락</th><th>고점 대비</th>`, chg.map((x) => `<tr>${nm(x)}<td class="l">${esc(x.어제상태)}</td><td class="l">${badge(x.상태)}</td><td>${won(x.종가)}</td><td>${P(x.등락률)}</td><td>${pct(x.고점대비)}</td></tr>`), "상태가 바뀐 종목이 없습니다.")}
     <h3>5. 주의할 종목</h3>${tb(`<th>종목</th><th class="l">이유</th><th>${priceName()}</th><th>후보일 뒤</th>`, warn.map((x) => `<tr>${nm(x)}<td class="l">${[x.상태 === "전저점 이탈 주의" ? "전저점 이탈" : "", x.벌어짐 ? `7.1·7.2선 간격 ${x.간격}%` : ""].filter(Boolean).join(", ")}</td><td>${won(x.종가)}</td><td>${P(x.시작후)}</td></tr>`), "주의할 종목이 없습니다.")}
     <h3>6. 오늘 추적을 마친 종목</h3>${tb(`<th>종목</th><th>추적</th><th>후보일 뒤</th><th>추적 중 최고</th>`, end.map((x) => `<tr>${nm(x)}<td>${x.추적일수}일</td><td>${P(x.시작후)}</td><td>${P(x.최고)}</td></tr>`), "추적을 마친 종목이 없습니다.")}
     <h3>7. 추적 중인 전체 종목</h3>${tb(`<th>종목</th><th class="l">상태</th><th>${priceName()}</th><th>등락</th><th>추적</th><th>후보일 뒤</th>`, live.map((x) => `<tr>${nm(x)}<td class="l">${esc(x.상태)}</td><td>${won(x.종가)}</td><td>${P(x.등락률)}</td><td>${x.추적일수}일</td><td>${P(x.시작후)}</td></tr>`), "추적 중인 종목이 없습니다.")}
-    <p class="note">자료: 종목은 네이버 증권 시세를 ${eve ? "저녁 8시(애프터마켓 마지막 가격) 기준으로 계산하고 지난 날은 정규장 종가를 썼으며" : "정규장 15:30 종가 기준으로 계산"}, 지수${eve ? "와 주도섹터는 정규장 기준, 지수 출처는" : "는"} ${[...new Set(D.지수.map((i) => i.출처))].join("·") || "자료 없음"}. ${D.검색종목수.toLocaleString()}종목 검색, ${esc(D.생성시각)} 작성${D.되짚음 ? "(지난 날짜를 되짚어 만든 리포트)" : ""}. 과거 시험에서 후보 다음 날 사서 추적 종료까지 보유하면 10건 중 7건꼴로 손실이었습니다. 후보는 확인 대상이며 매수 신호나 매도 기준이 아닙니다.</p><p class="verse" lang="en">${$("footer").textContent}</p></article>`;
+    <p class="note">자료: 종목은 네이버 증권 시세를 ${eve ? "저녁 8시(애프터마켓 마지막 가격) 기준으로 계산하고 지난 날은 정규장 종가를 썼으며" : "정규장 15:30 종가 기준으로 계산"}, 지수${eve ? "와 주도섹터는 정규장 기준, 지수 출처는" : "는"} ${[...new Set(D.지수.map((i) => i.출처))].join("·") || "자료 없음"}. ${D.검색종목수.toLocaleString()}종목 검색, ${esc(D.생성시각)} 작성${D.되짚음 ? "(지난 날짜를 되짚어 만든 리포트)" : ""}. 과거 시험에서 후보 다음 날 사서 추적 종료까지 보유하면 10건 중 7건꼴로 손실이었습니다. 후보는 확인 대상이며 매수 신호나 매도 기준이 아닙니다.</p><p class="verse" lang="en">${$(".vs").textContent}</p></article>`;
   $("#print").onclick = () => print();
 }
 
 let fromList = false, origin = null;
-const go = (h) => { if (h && !location.hash) origin = { view, y: scrollY }; fromList = !!h && !location.hash; if (phone() || !h || origin?.view === "report") location.hash = h; else { history.replaceState(null, "", location.pathname + "#" + h); route(); } if (!h) route(); };
+const go = (h) => { if (h && !location.hash) origin = { view, y: scrollY }; fromList = !!h && !location.hash; if (phone() || !h || origin?.view === "report" || origin?.view === "home") location.hash = h; else { history.replaceState(null, "", location.pathname + "#" + h); route(); } if (!h) route(); };
 function route() {
-  const h = decodeURIComponent(location.hash.slice(1)), fd = h.match(/^([frt])(\d{6})$/), rp = h.match(/^report-(\d{8})$/);
-  if (rp) { view = "report"; if (D && D.기준일.replaceAll("-", "") !== rp[1]) return load(rp[1]); }
+  const h = decodeURIComponent(location.hash.slice(1)), fd = h.match(/^([frt])(\d{6})$/), rp = h.match(/^report-(\d{8})(-8)?$/);
+  if (rp) { view = "report"; const e = !!rp[2] && daysE.includes(rp[1]); if (D && (D.기준일.replaceAll("-", "") !== rp[1] || e !== eve)) { want = e; return load(rp[1]); } }
   const code = /^\d{6}$/.test(h) && D && D.종목.some((x) => x.코드 === h) ? h : null; let y = null;
   if (fd) { const v = { f: "find", r: "round", t: "tri" }[fd[1]]; if (view !== v) $("#items").scrollTop = 0; view = v; sel = fd[2]; if (D && days0[0] && D.기준일.replaceAll("-", "") !== days0[0]) return load(); }
-  else if (code) { if (view === "report") { origin = { view, y: scrollY }; fromList = true; view = "all"; cat = stat = "전체"; mkt = q = $("#q").value = ""; } sel = code; }
+  else if (code) { if (view === "report" || view === "home") { origin = { view, y: scrollY }; fromList = true; view = "all"; cat = stat = "전체"; mkt = q = $("#q").value = ""; } sel = code; }
   else if (!h && origin) { view = origin.view; y = origin.y; origin = null; fromList = false; if (phone()) sel = null; }
   draw();
   if ((code || fd) && phone()) scrollTo(0, 0);
@@ -529,11 +561,12 @@ function route() {
 }
 function draw() {
   document.querySelectorAll("#nav button").forEach((b) => b.classList.toggle("on", b.dataset.v === view));
-  $("#screen").hidden = view === "report"; $("#report").hidden = view !== "report"; $("#rp").hidden = view === "report"; drawTop();
-  if (view === "report") document.body.classList.remove("open");
-  document.body.classList.toggle("finding", view === "find"); document.body.classList.toggle("rounding", picked()); $("#q").value = { find: fq, round: rq, tri: tq }[view] ?? q;
+  const flat = view === "home" || view === "report"; $("#screen").hidden = flat; $("#report").hidden = view !== "report"; $("#home").hidden = $("#hero").hidden = view !== "home"; drawTop();
+  if (flat) document.body.classList.remove("open"); document.body.classList.toggle("home", view === "home"); document.body.classList.toggle("rep", view === "report"); if (PCX.show) PCX.show();
+  document.body.classList.toggle("finding", view === "find"); document.body.classList.toggle("plain", looking()); $("#q").value = { find: fq, round: rq, tri: tq }[view] ?? q;
   $("#fresh").checked = view === "tri" ? held : view === "round" ? three : fresh; $("#fresh").nextSibling.textContent = view === "tri" ? "7.3선 위에서 수렴한 종목만" : view === "round" ? "세 조건 모두 맞는 종목만" : "오늘 처음 나온 종목만";
   if (!D) return;
+  if (view === "home") return drawHome();
   if (view === "report") return drawReport();
   if (looking()) openList();
   if (view === "round" && !phone() && !location.hash && !rRows().some((x) => x.코드 === sel)) sel = rRows()[0]?.코드 || null;
@@ -543,10 +576,10 @@ function draw() {
   const s = $(".item.sel"), b = $("#items"); if (s && !phone() && (s.offsetTop - b.offsetTop < b.scrollTop || s.offsetTop - b.offsetTop > b.scrollTop + b.clientHeight - 80)) b.scrollTop = s.offsetTop - b.offsetTop - 80;
 }
 const clearHash = () => { if (location.hash) history.replaceState(null, "", location.pathname); origin = null; fromList = false; };
-const show = (v) => { clearHash(); const lk = v === "find" || v === "round" || v === "tri"; if (phone() || lk || looking()) sel = null; view = v; cat = stat = "전체"; mkt = ""; rs = ts = "전체"; if (lk && D && days0[0] && D.기준일.replaceAll("-", "") !== days0[0]) load(); else draw(); scrollTo(0, 0); if (v === "find" && !phone()) $("#q").focus(); };
+const show = (v, o = {}) => { clearHash(); const lk = v === "find" || v === "round" || v === "tri"; if (phone() || lk || looking()) sel = null; view = v; cat = o.cat || "전체"; stat = o.stat || "전체"; mkt = ""; rs = ts = o.f || "전체"; if (lk && D && days0[0] && D.기준일.replaceAll("-", "") !== days0[0]) load(); else draw(); scrollTo(0, 0); if (v === "find" && !phone()) $("#q").focus(); };
 const pick = () => { if (location.hash) clearHash(); draw(); };
 $("#nav").onclick = (e) => { const b = e.target.closest("button"); if (b) show(b.dataset.v); };
-$("#rp").onclick = () => show("report");
+$("#logo").onclick = () => show("home"); $("#fs").onclick = () => { show("find"); $("#q").focus(); };
 $("#strip").onclick = (e) => { const b = e.target.closest("button"); if (b) { cat = b.dataset.k; stat = "전체"; $("#items").scrollTop = 0; pick(); } };
 $("#stat").onclick = (e) => { const b = e.target.closest("button"); if (b) { if (view === "round") rs = b.dataset.f; else if (view === "tri") ts = b.dataset.f; else stat = b.dataset.f; $("#items").scrollTop = 0; pick(); } };
 $("#mkt").onclick = (e) => { const b = e.target.closest("button"); if (b) { mkt = b.dataset.m; pick(); } };
@@ -555,12 +588,12 @@ $("#fresh").onchange = (e) => { if (view === "round") three = e.target.checked; 
 $("#sort").onchange = (e) => { sort = e.target.value; $("#items").scrollTop = 0; if (D) drawList(); };
 $("#items").onclick = (e) => { const c = e.target.closest("[data-c]"); if (c && !e.target.closest(".star")) go((PRE[view] || "") + c.dataset.c); };
 addEventListener("hashchange", route);
-let rz = 0; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (D && C && view !== "report" && cur()) drawChart(cur()); }, 150); });
+let rz = 0; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (D && C && !$("#screen").hidden && cur()) drawChart(cur()); }, 150); });
 
 async function load(day) {
   const d = day || days0[0], e = want !== false && daysE.includes(d), r = load.n = (load.n || 0) + 1;
   try { const got = await getJSON(`${e ? "evening/" : ""}data/${d || "latest"}.json`); if (r !== load.n) return; D = got; eve = e; route(); }
-  catch { if (r === load.n) { D = null; $("#info").textContent = "결과를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요."; } }
+  catch { if (r === load.n) { D = null; $("#info").textContent = PCX.fail || "결과를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요."; } }
 }
 async function start() {
   const dates = (p) => getJSON(p + "data/index.json").then((r) => r.dates, () => []);
