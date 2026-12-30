@@ -55,6 +55,7 @@
   .item { display:grid; grid-template-columns:34px minmax(0,1fr) auto; column-gap:4px; align-items:center; border-bottom:1px solid var(--line); padding:0 16px 0 0; min-height:68px; cursor:pointer; } .item:hover { background:var(--fill); } .item.sel { background:#e8ecf2; }
   .star { width:34px; height:44px; display:grid; place-items:center; color:#a3adba; } .star svg { width:19px; } .star.on { color:#c08a00; } .star.on svg { fill:currentColor; }
   .open { display:contents; text-align:left; } .nm { font-size:16px; font-weight:650; letter-spacing:-.02em; display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .nl { display:flex; align-items:center; gap:7px; min-width:0; } .rt0 { flex:none; font-size:12px; font-weight:600; line-height:18px; padding:0 5px; border:1px solid transparent; border-radius:3px; color:var(--sub); white-space:nowrap; } .rt0.a { background:var(--navy); color:#fff; } .rt0.b { border-color:var(--navy); color:var(--navy); }
   .l2 { display:block; margin-top:2px; font-size:13.5px; color:var(--sub); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .rt { text-align:right; white-space:nowrap; font-size:14px; } .rt > * { display:block; } .rt b { font-size:16px; font-weight:600; letter-spacing:-.02em; } .rt .st { font-size:14px; }
   .st { font-weight:600; color:var(--c,#3c4757); white-space:nowrap; } .st.u { --c:#c8232c; } .st.h { --c:#0f6a49; } .st.w { --c:#8a5600; } .st.e { --c:#566171; } .st.n { --c:var(--navy); } .rs { font-weight:600; color:#8a5600; white-space:nowrap; } .yes { color:#0f6a49; }
 
@@ -216,7 +217,9 @@ function drawTop() {
   $("#diff").textContent = diffText().trim(); $("#diff").hidden = !eve || view === "report";
 }
 const quote = (x) => `<b>${won(x.종가)}</b><span>${P(x.등락률)}</span>`;
-const row = (x, nm2, rt) => `<div class="item ${sel === x.코드 ? "sel" : ""}" data-c="${esc(x.코드)}">${starBtn(x)}<button class="open"><span style="min-width:0"><span class="nm">${esc(x.종목명)}</span><span class="l2">${nm2}</span></span><span class="rt">${rt || quote(x)}</span></button></div>`;
+const rsc = (v) => v >= 80 ? "a" : v >= 70 ? "b" : "";
+const tag = (x) => x.RS === undefined ? "" : `<em class="rt0 ${rsc(x.RS)}">RS ${x.RS ?? "자료 없음"}</em>`;
+const row = (x, nm2, rt) => `<div class="item ${sel === x.코드 ? "sel" : ""}" data-c="${esc(x.코드)}">${starBtn(x)}<button class="open"><span style="min-width:0"><span class="nl"><span class="nm">${esc(x.종목명)}</span>${tag(x)}</span><span class="l2">${nm2}</span></span><span class="rt">${rt || quote(x)}</span></button></div>`;
 const item = (x) => row(x, `${badge(x.상태)} · ${x.거래정지 ? "거래정지" : isNew(x) ? `${esc(x.신호)} 신호${rest(x) ? ` · ${REST}` : ""}` : `${esc(x.시작신호)} ${x.추적일수}일째`}`, sort === "ret" ? `<b>${P(x.시작후)}</b><span class="s">후보일 뒤</span>` : sort === "amt" ? `<b>${won(x.거래대금억)}억</b><span>${P(x.등락률)}</span>` : "");
 function drawList() {
   if (view === "find") return drawFindList();
@@ -351,8 +354,8 @@ document.addEventListener("click", (e) => { const s = e.target.closest("[data-s]
 $("#dlg").onclick = (e) => { if (e.target.id === "dlg") e.target.close(); };
 $("#csv").onclick = () => {
   if (!D) return;
-  const H = ["코드", "종목명", "시장", "상태", "오늘신호", "후보일", "후보신호", "후보일종가", eve ? "저녁8시가격" : "종가", "등락률", "추적일수", "후보일뒤등락", "추적중최고", "전저점", "고점대비", "무지개선두께", "매수쉬기", ...(eve ? ["장마감종가", "장마감뒤등락"] : [])], z = (v) => `"${String(v ?? "").replaceAll('"', '""')}"`;
-  const t = [H, ...rows().map((x) => [`\t${x.코드}`, x.종목명, market(x), x.상태, x.신호, x.시작일, x.시작신호, x.시작가, x.종가, x.등락률, x.추적일수, x.시작후, x.최고, x.전저점, x.고점대비, x.무지개?.두께, isNew(x) && rest(x) ? "매수 쉬기" : "", ...(eve ? [x.장마감?.종가, x.시간외] : [])])].map((r) => r.map(z).join(",")).join("\r\n");
+  const H = ["코드", "종목명", "시장", "상태", "오늘신호", "후보일", "후보신호", "후보일종가", eve ? "저녁8시가격" : "종가", "등락률", "추적일수", "후보일뒤등락", "추적중최고", "전저점", "고점대비", "무지개선두께", "RS점수", "매수쉬기", ...(eve ? ["장마감종가", "장마감뒤등락"] : [])], z = (v) => `"${String(v ?? "").replaceAll('"', '""')}"`;
+  const t = [H, ...rows().map((x) => [`\t${x.코드}`, x.종목명, market(x), x.상태, x.신호, x.시작일, x.시작신호, x.시작가, x.종가, x.등락률, x.추적일수, x.시작후, x.최고, x.전저점, x.고점대비, x.무지개?.두께, x.RS, isNew(x) && rest(x) ? "매수 쉬기" : "", ...(eve ? [x.장마감?.종가, x.시간외] : [])])].map((r) => r.map(z).join(",")).join("\r\n");
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + t], { type: "text/csv" })); a.download = `DreamBox_${D.기준일.replaceAll("-", "")}${eve ? "_저녁8시" : ""}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 };
 const PCX = { list: () => getJSON("look/index.json"), look: (c) => getJSON(`look/${c}.json`), cond: ["선 배열", "시장 전체 흐름", (z) => `조정 폭 (고점보다 ${Math.abs(z.조정)}% 아래)`] };
@@ -427,9 +430,9 @@ async function drawInfo(x) {
   if (!(key in INFO)) { if (PCX.info) el.innerHTML = `<p class="s">종목개요와 CAN SLIM을 계산하는 중…</p>`; try { INFO[key] = await (PCX.info || ((c) => getJSON(`info/${c}.json`)))(code); } catch { INFO[key] = null; } }
   const z = INFO[key]; if (!el.isConnected) return; if (!z) { el.innerHTML = ""; return; }
   const o = z.개요, s = z.섹터, S = z.캔슬림, n = S.filter((k) => k.판정 === "충족").length, no = S.filter((k) => k.판정 === "자료 없음").length;
-  el.innerHTML = `<dl class="ab">${o ? `<dt>종목개요</dt><dd>${esc(o)}</dd>` : ""}<dt>섹터</dt><dd>${s ? `<b>${esc(s.업종)}</b>${s.순위 ? ` 강도 ${s.전체}개 업종 중 ${s.순위}위 · 5일 ${P(s["5일"])} · 20일 ${P(s["20일"])}` : ""}` : "분류된 업종이 없습니다."}</dd></dl>
+  el.innerHTML = `<dl class="ab">${o ? `<dt>종목개요</dt><dd>${esc(o)}</dd>` : ""}<dt>섹터</dt><dd>${s ? `<b>${esc(s.업종)}</b>${s.순위 ? ` 강도 ${s.전체}개 업종 중 ${s.순위}위 · 5일 ${P(s["5일"])} · 20일 ${P(s["20일"])}` : ""}` : "분류된 업종이 없습니다."}</dd>${z.RS === undefined ? "" : `<dt>RS 점수</dt><dd>${z.RS == null ? "자료 없음" : `<em class="rt0 ${rsc(z.RS)}">${z.RS}점</em> ${z.RS >= 80 ? "80점 이상" : z.RS >= 70 ? "70점 이상" : "70점 미만"} · 1년 상승률 상위 ${z.상위}%`}</dd>`}</dl>
     <div class="sh"><b>CAN SLIM</b><span class="s">7개 중 ${n}개 충족${no ? `, 자료 없음 ${no}개` : ""} · ${md(z.기준일)} 장마감 기준</span><button id="slim" aria-expanded="${more}">${more ? "접기" : "자세히"}</button></div>
-    <ul class="slim ${more ? "all" : ""}">${S.map((k) => `<li class="${k.판정 === "충족" ? "ok" : k.판정 === "미달" ? "" : "na"}"><b>${k.글자}</b><span>${k.이름}</span><em>${k.판정}</em>${more ? `<p>${esc(k.글)}</p>` : ""}</li>`).join("")}</ul>${more ? `<p class="s bn">윌리엄 오닐의 종목 선정 기준을 자동으로 계산한 참고 자료이며 매수 신호가 아닙니다. 신제품과 경영진 변화는 판단하지 않습니다.</p>` : ""}`;
+    <ul class="slim ${more ? "all" : ""}">${S.map((k) => `<li class="${k.판정 === "충족" ? "ok" : k.판정 === "미달" ? "" : "na"}"><b>${k.글자}</b><span>${k.이름}</span><em>${k.판정}</em>${more ? `<p>${esc(k.글)}</p>` : ""}</li>`).join("")}</ul>${more ? `<p class="s bn">윌리엄 오닐의 종목 선정 기준을 자동으로 계산한 참고 자료이며 매수 신호가 아닙니다. 신제품과 경영진 변화는 판단하지 않습니다.</p>${z.RS === undefined ? "" : `<p class="s bn">RS 점수는 최근 3·6·9·12개월 상승률을 40·20·20·20%로 더해 코스피·코스닥 종목과 비교한 1~99점입니다. 공개된 근사식이라 미국 IBD의 점수와 똑같지 않고, 상장 1년 미만이거나 감자·재상장 등으로 가격이 제한폭을 넘게 바뀐 종목은 계산하지 않습니다. 저녁 8시 화면에도 장마감 점수를 씁니다.</p>`}` : ""}`;
   $("#slim").onclick = () => { more = !more; keep("dream-slim", more); drawInfo(x); };
 }
 let rq = "", three = false, rs = "전체";
