@@ -1,5 +1,5 @@
-const CACHE = "dreambox-v17";
-const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "fonts/PretendardVariable.woff2"];
+const CACHE = "dreambox-v18";
+const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "el-bottari.png", "fonts/PretendardVariable.woff2"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("dreambox-") && k !== CACHE).map((k) => caches.delete(k)))));
